@@ -164,6 +164,17 @@ test.describe("everywhere", () => {
     await expect(page.locator(".result-name")).toHaveText(["The Bear", "Fleabag"]);
   });
 
+  test("a list still being typed is not flagged, and an empty item in one is named", async ({ page }) => {
+    await typeQuery(page, "genre:drama, ");
+    // Waiting for its next value: nothing marked, nothing said.
+    await expect(bar(page).locator(".cs-mark")).toHaveCount(0);
+    await expect(page.locator(".cs-notice")).toBeHidden();
+    await page.keyboard.type("comedy,, thriller ");
+    await expect(bar(page).locator(".cs-term")).toHaveCount(0);
+    await expect(bar(page).locator(".cs-mark").first()).toBeVisible();
+    await expect(page.locator(".cs-notice")).toContainText("an empty item in the list — left out");
+  });
+
   test("underlines what the parser found fault with once it is typed, and names it", async ({ page }) => {
     await typeQuery(page, "kind:");
     // An empty value at the caret is still being typed: not marked, not named.
