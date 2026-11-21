@@ -48,6 +48,8 @@
     --_hover: var(--cs-hover, light-dark(#eef0f4, #2b2d32));
     --_selected: var(--cs-selected, light-dark(#e2e7fb, #333a5c));
     --_notice: var(--cs-notice, light-dark(#7a4b00, #f2c27a));
+    --_correction: var(--cs-correction, light-dark(#2847b8, #a9b8ff));
+    --_correction-change: var(--cs-correction-change, light-dark(#fbe7b5, #4a3a17));
     --_shadow: var(--cs-shadow, 0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080));
   }
 }

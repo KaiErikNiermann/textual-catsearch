@@ -39,7 +39,14 @@ const KEY = /^\w[\w-]*$/u;
 
 /** The query with its slips fixed, or `null` when there is nothing to fix. */
 export function correct<Row>(source: string, schema: Schema<Row>, vocab: Vocabulary | null = null): Correction | null {
-  const changes = new Reader(source, schema, vocab ?? new Vocabulary()).changes();
+  return applied(source, new Reader(source, schema, vocab ?? new Vocabulary()).changes());
+}
+
+/**
+ * `changes` made to `source`, in order; `null` when there are none. For a bar that holds some
+ * changes back, such as those in the clause being typed.
+ */
+export function applied(source: string, changes: readonly Change[]): Correction | null {
   if (changes.length === 0) return null;
   let text = "";
   let at = 0;

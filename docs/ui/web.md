@@ -50,6 +50,7 @@ Only `schema` is required.
 | `implicitAccept` | `true` | with `ghost`, a space at the end or leaving the bar takes the preview |
 | `highlight` | see below | what is drawn in the text |
 | `notices` | `true` | the line under the bar naming what the parser noticed |
+| `corrections` | `true` | "Did you mean …?" on that line, see [Did you mean](#did-you-mean) |
 | `classes` | the `cs-*` names | replace any class name the bar uses, see [Styling](#styling) |
 | `onQuery` | none | `(query, source) => void`: what the bar means changed |
 | `onSubmit` | none | `(query, source) => void`: Enter, when it took no completion |
@@ -92,6 +93,10 @@ Nothing is previewed for an empty value (`format:`, `genre:drama, `), where the 
 ## Notices
 
 The line under the bar names the diagnostic under the caret, else every distinct one, as `query.notice` words them (`nope: not a field — searched as text`). It and the underline leave out what is still being typed: a span that ends at the caret, an open quote or bracket while the caret is at the end, and a list waiting for its next value (`genre:a, ` with the caret after the space). An empty item further in (`genre:a,,b`) is a slip, and is marked. In strip mode the strip takes the line while it has completions. `bar.diagnostics` gives what is marked.
+
+## Did you mean
+
+With `corrections` on, the line under the bar offers the query with its slips fixed, from `correct` in `catsearch`, and marks what would change: `gnere:dramma` offers `genre:drama`. It fixes a key or a value one or two keystrokes from one the schema takes (values from what completion offers for the field, so a value that matches nothing on offer is the signal), and each reported slip with an obvious fix: an unquoted reserved character, an empty item, a partly quoted value, `none+x`, an open quote or bracket, a stray `)`, a dangling `OR`. A `,` and `+` mixed in one list gets no offer, since which grouping was meant is a guess. Click or tap it, or press Tab when no completion is on offer, to take it. While you type, the clause under the caret, and an open quote, bracket, `OR` or list just before the caret, are left alone until they are done. The offer takes the notice's place on the line, and the notice becomes its tooltip. The dropdown hangs below the line, so it never covers it.
 
 ## Category tabs
 
@@ -144,7 +149,7 @@ Every value comes from a `--cs-*` custom property, set on the bar or on any ance
 }
 ```
 
-To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`: any of `root`, `field`, `editor`, `dropdown`, `option`, `optionLabel`, `optionDetail`, `chin`, `strip`, `counter`, `notice`, `key`, `term`, `termKey`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost`. `DEFAULT_CLASSES` has the defaults. State is in attributes the bar keeps anyway: `aria-selected="true"` on the highlighted option, `data-kind` (`field` or `value`) on each option, `data-completions` on the host, `data-ghost` on the preview.
+To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`: any of `root`, `field`, `editor`, `dropdown`, `option`, `optionLabel`, `optionDetail`, `chin`, `strip`, `counter`, `notice`, `key`, `term`, `termKey`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost`, `correction`, `correctionText`, `correctionChange`. `DEFAULT_CLASSES` has the defaults. State is in attributes the bar keeps anyway: `aria-selected="true"` on the highlighted option, `data-kind` (`field` or `value`) on each option, `data-completions` on the host, `data-ghost` on the preview.
 
 | Property | Default |
 | --- | --- |
@@ -172,6 +177,7 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 | `--cs-connective`, `--cs-group` | `light-dark(#8a4b00, #ffb86b)`, `light-dark(#5b606b, #a3a7b0)` |
 | `--cs-free`, `--cs-free-ink` | `light-dark(#eef6f1, #1f2c25)`, `light-dark(#1d4d33, #b8e3c8)` |
 | `--cs-mark`, `--cs-notice` | `light-dark(#b45309, #f2c27a)`, `light-dark(#7a4b00, #f2c27a)` |
+| `--cs-correction`, `--cs-correction-change` | `light-dark(#2847b8, #a9b8ff)`: the offered query; `light-dark(#fbe7b5, #4a3a17)`: behind each change |
 | `--cs-hover`, `--cs-selected` | `light-dark(#eef0f4, #2b2d32)`, `light-dark(#e2e7fb, #333a5c)` |
 | `--cs-shadow` | `0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080)` |
 

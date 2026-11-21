@@ -44,7 +44,7 @@ from textual_catsearch.schema import (
 )
 from textual_catsearch.text import fold
 
-__all__ = ["Change", "Correction", "correct", "distance", "nearest"]
+__all__ = ["Change", "Correction", "applied", "correct", "distance", "nearest"]
 
 Reason = Literal["field", "value"] | Fault
 """Why a change is offered: a near-miss ``field`` or ``value``, or the fault it fixes."""
@@ -92,15 +92,21 @@ def correct[Row](
     source: str, schema: Schema[Row], vocab: Vocabulary | None = None
 ) -> Correction | None:
     """The query with its slips fixed, or ``None`` when there is nothing to fix."""
-    reader = _Reader(source, schema, vocab or Vocabulary())
-    changes = reader.changes()
+    return applied(source, _Reader(source, schema, vocab or Vocabulary()).changes())
+
+
+def applied(source: str, changes: Sequence[Change]) -> Correction | None:
+    """``changes`` made to ``source``, in order; ``None`` when there are none.
+
+    For a bar that holds some changes back, such as those in the clause being typed.
+    """
     if not changes:
         return None
     text, at = "", 0
     for change in changes:
         text += source[at : change.start] + change.insert
         at = change.end
-    return Correction(text + source[at:], changes)
+    return Correction(text + source[at:], tuple(changes))
 
 
 def distance(a: str, b: str) -> int:

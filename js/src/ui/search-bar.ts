@@ -8,8 +8,12 @@
  */
 
 import { apply, suggest } from "../complete.ts";
+import { applied, correct } from "../correct.ts";
+import type { Change, Correction, Reason } from "../correct.ts";
+import { activeSpan } from "../lexer.ts";
+import { rstrip, strip } from "../unicode.ts";
 import { parse } from "../parser.ts";
-import { describe, noticeOf } from "../query.ts";
+import { Fault, describe, noticeOf } from "../query.ts";
 import type { Diagnostic, Query } from "../query.ts";
 import { Vocabulary } from "../schema.ts";
 import type { Schema } from "../schema.ts";
@@ -62,6 +66,9 @@ export interface SearchBarClasses {
   readonly free: string;
   readonly mark: string;
   readonly ghost: string;
+  readonly correction: string;
+  readonly correctionText: string;
+  readonly correctionChange: string;
 }
 
 export const DEFAULT_CLASSES: SearchBarClasses = {
@@ -87,6 +94,9 @@ export const DEFAULT_CLASSES: SearchBarClasses = {
   free: "cs-free",
   mark: "cs-mark",
   ghost: "cs-ghost",
+  correction: "cs-correction",
+  correctionText: "cs-correction-text",
+  correctionChange: "cs-correction-change",
 };
 
 export interface SearchBarOptions<Row> {
@@ -121,6 +131,13 @@ export interface SearchBarOptions<Row> {
    * Default true. In strip mode the strip shares the line, as the Textual bar's hint line does.
    */
   readonly notices?: boolean;
+  /**
+   * "Did you mean …?" on the line under the bar: the query with its slips fixed (a near-miss key
+   * or value, an unquoted reserved character, an empty item, an open quote …), its changes
+   * marked. Clicking it, or Tab with no completion on offer, takes it. The clause being typed
+   * is left alone until it is done. Default true.
+   */
+  readonly corrections?: boolean;
   /** Replace any of the class names; the rest stay the defaults. */
   readonly classes?: Partial<SearchBarClasses>;
   /** What the bar means changed: `source` is the text (with the preview, if one is shown). */
@@ -140,6 +157,9 @@ const ON: Required<Highlight> = { keys: true, terms: true, connectives: true, gr
 
 /** Each bar's element ids are its own, so two bars on one page do not share any. */
 const ids = { next: 0 };
+
+/** What a query still being typed has open at its end, rather than wrong. */
+const STILL_OPEN: ReadonlySet<Reason> = new Set([Fault.DANGLING_OR, Fault.EMPTY_ITEM, Fault.UNCLOSED_GROUP, Fault.UNCLOSED_QUOTE]);
 
 /** `aria-autocomplete`: a list of completions, an inline preview, both, or neither. */
 function autocomplete(list: boolean, inline: boolean): string {
@@ -161,6 +181,7 @@ export class SearchBar<Row> {
   readonly #ghostOn: boolean;
   readonly #implicitAccept: boolean;
   readonly #noticesOn: boolean;
+  readonly #correctionsOn: boolean;
   readonly #fields: readonly string[] | undefined;
   readonly #limit: number;
   readonly #onQuery: ((query: Query<Row>, source: string) => void) | undefined;
@@ -169,6 +190,9 @@ export class SearchBar<Row> {
   readonly #strip: HTMLUListElement;
   readonly #counter: HTMLElement;
   readonly #notice: HTMLElement;
+  readonly #correctionLine: HTMLElement;
+  readonly #correctionButton: HTMLButtonElement;
+  #correction: Correction | null = null;
   readonly #chin: HTMLElement;
   readonly #id: string;
   readonly #abort = new AbortController();
@@ -195,6 +219,7 @@ export class SearchBar<Row> {
     this.#ghostOn = options.ghost ?? false;
     this.#implicitAccept = options.implicitAccept ?? true;
     this.#noticesOn = options.notices ?? true;
+    this.#correctionsOn = options.corrections ?? true;
     this.#fields = options.fields === undefined ? undefined : [...options.fields];
     this.#limit = options.limit ?? 8;
     this.#onQuery = options.onQuery;
@@ -212,8 +237,13 @@ export class SearchBar<Row> {
     this.#strip = element("ul", c.strip);
     this.#counter = element("span", c.counter);
     this.#notice = element("p", c.notice);
+    this.#correctionLine = element("p", c.correction);
+    this.#correctionButton = element("button", c.correctionText);
     this.#build(field, options);
-    host.replaceChildren(field, ...(this.#mode === "strip" || this.#noticesOn ? [this.#chin] : []));
+    const chin = this.#mode === "strip" || this.#noticesOn || this.#correctionsOn;
+    // The dropdown hangs under the whole bar, chin included, so it never covers the line that
+    // says what is wrong or offers the fix.
+    host.replaceChildren(field, ...(chin ? [this.#chin] : []), ...(this.#mode === "dropdown" ? [this.#dropdown] : []));
     this.#listen();
     this.#draw(options.value ?? "", (options.value ?? "").length);
     this.#refresh(false);
@@ -252,8 +282,11 @@ export class SearchBar<Row> {
     this.#counter.ariaHidden = "true";
     this.#counter.hidden = true;
     if (this.#mode !== "none") editor.setAttribute("aria-controls", this.#list.id);
-    field.append(editor, ...(this.#mode === "dropdown" ? [this.#dropdown] : []));
-    this.#chin.append(...(this.#mode === "strip" ? [this.#strip, this.#counter] : []), this.#notice);
+    field.append(editor);
+    this.#correctionButton.type = "button";
+    this.#correctionLine.hidden = true;
+    this.#correctionLine.append("Did you mean ", this.#correctionButton, "?");
+    this.#chin.append(...(this.#mode === "strip" ? [this.#strip, this.#counter] : []), this.#notice, this.#correctionLine);
   }
 
   get #list(): HTMLUListElement {
@@ -298,6 +331,13 @@ export class SearchBar<Row> {
     on(editor, "beforeinput", (event) => {
       if (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak") event.preventDefault();
     });
+    // As for the lists: the press keeps focus in the editor, the click takes the correction.
+    on(this.#correctionButton, "pointerdown", (event) => {
+      event.preventDefault();
+    });
+    on(this.#correctionButton, "click", () => {
+      this.#takeCorrection();
+    });
     for (const list of [this.#dropdown, this.#strip]) {
       // Mouse and touch alike: `pointerdown` with the default prevented keeps focus (and the
       // phone keyboard) in the editor, where `click` would blur it first.
@@ -337,8 +377,14 @@ export class SearchBar<Row> {
 
   #key(event: KeyboardEvent): void {
     if ((this.#walk !== null && this.#walking(event)) || this.#commits(event)) return;
-    // Closed, every other key keeps its default: Tab moves focus.
-    if (this.#options.length === 0) return;
+    if (this.#options.length === 0) {
+      // Nothing to complete: Tab takes a correction on offer, else moves focus as ever.
+      if (event.key === "Tab" && !event.shiftKey && this.#correction !== null) {
+        event.preventDefault();
+        this.#takeCorrection();
+      }
+      return;
+    }
     switch (event.key) {
       case "Tab": {
         event.preventDefault();
@@ -548,18 +594,69 @@ export class SearchBar<Row> {
     items[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
   }
 
-  /** The line under the bar: the diagnostic under the caret, else the parser's summary. The
-   * strip, when it has candidates, takes the line instead, as the Textual hint line does. */
+  /**
+   * The line under the bar: a correction on offer, else the diagnostic under the caret, else the
+   * parser's summary (which a correction keeps as its tooltip). The strip, when it has
+   * candidates, takes the line instead, as the Textual hint line does.
+   */
   #paintNotice(): void {
-    if (!this.#noticesOn) return;
     const stripShown = this.#mode === "strip" && this.#options.length > 0;
+    this.#correction = this.#correctionsOn ? this.#offer() : null;
     const shown = this.diagnostics;
     const caret = this.#caret();
     const here = shown.find((d) => d.start <= caret && caret <= d.end);
-    let text = "";
-    if (!stripShown) text = here === undefined ? noticeOf(shown) : describe(here);
+    const notice = here === undefined ? noticeOf(shown) : describe(here);
+    const correcting = this.#correction !== null && !stripShown;
+    this.#paintCorrection(correcting ? this.#correction : null, notice);
+    const text = !stripShown && !correcting && this.#noticesOn ? notice : "";
     if (this.#notice.textContent !== text) this.#notice.textContent = text;
     this.#notice.hidden = text === "";
+  }
+
+  /** The correction for the text, less any change in the clause still being typed. */
+  #offer(): Correction | null {
+    const text = this.text;
+    const found = correct(text, this.#schema, this.#vocabulary);
+    if (found === null || !this.#focused()) return found;
+    const caret = this.#caret();
+    const [start, end] = activeSpan(text, caret);
+    if (start === end && caret !== text.length) return found;
+    // A change touching the clause at the caret waits until the clause is done, and so does the
+    // close of something still open only spaces before a caret at the end: `kind:tv OR `,
+    // `genre:a, `, `(kind:tv`. A finished clause's own fix (a typo, a quote) shows at once.
+    const atEnd = caret === text.length;
+    const open = (c: Change): boolean =>
+      (c.start <= end && start <= c.end) || (atEnd && STILL_OPEN.has(c.reason) && strip(text.slice(c.end, caret)) === "");
+    return applied(text, found.changes.filter((c) => !open(c)));
+  }
+
+  #paintCorrection(correction: Correction | null, notice: string): void {
+    this.#correctionLine.hidden = correction === null;
+    if (correction === null) return;
+    const c = this.#classes;
+    // Shown without trailing spaces, which would read as a gap before the `?`; taken whole.
+    const shown = rstrip(correction.text);
+    const parts: Node[] = [];
+    let at = 0;
+    for (const [start, end] of correction.spans) {
+      const stop = Math.min(end, shown.length);
+      if (stop <= start) continue; // a deletion, or trailing space: nothing to mark
+      parts.push(document.createTextNode(shown.slice(at, start)));
+      const mark = element("mark", c.correctionChange);
+      mark.textContent = shown.slice(start, stop);
+      parts.push(mark);
+      at = stop;
+    }
+    parts.push(document.createTextNode(shown.slice(at)));
+    this.#correctionButton.replaceChildren(...parts);
+    this.#correctionButton.title = notice === "" ? "Tab to take it" : `${notice} · Tab to take it`;
+  }
+
+  #takeCorrection(): void {
+    const correction = this.#correction;
+    if (correction === null) return;
+    this.set(correction.text);
+    this.focus();
   }
 
   #paintGhost(): void {

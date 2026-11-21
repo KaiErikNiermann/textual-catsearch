@@ -175,6 +175,35 @@ test.describe("everywhere", () => {
     await expect(page.locator(".cs-notice")).toContainText("an empty item in the list — left out");
   });
 
+  test("offers a correction for a mistyped key and value, and a click takes it", async ({ page }) => {
+    await typeQuery(page, "gnere:dramma ");
+    const offer = page.locator(".cs-correction");
+    await expect(offer).toBeVisible();
+    await expect(offer.getByRole("button")).toHaveText("genre:drama");
+    await expect(offer.locator(".cs-correction-change")).toHaveText(["genre", "drama"]);
+    await offer.getByRole("button").click();
+    await expect(bar(page)).toHaveText("genre:drama ");
+    await expect(bar(page)).toBeFocused();
+    await expect(offer).toBeHidden();
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:drama"]);
+  });
+
+  test("leaves the clause being typed alone, and offers nothing for what is right", async ({ page }) => {
+    await typeQuery(page, "genre:dram");
+    // A prefix of drama, at the caret: nothing to correct.
+    await expect(page.locator(".cs-correction")).toBeHidden();
+    await page.keyboard.type("a kind:tv OR ");
+    await expect(page.locator(".cs-correction")).toBeHidden();
+  });
+
+  test("a switched-off did-you-mean offers nothing", async ({ page }) => {
+    await page.getByText("Features").click();
+    await page.getByLabel("Did you mean").uncheck();
+    await typeQuery(page, "gnere:dramma ");
+    await expect(page.locator(".cs-correction")).toBeHidden();
+    await expect(page.locator(".cs-notice")).toContainText("gnere: not a field");
+  });
+
   test("underlines what the parser found fault with once it is typed, and names it", async ({ page }) => {
     await typeQuery(page, "kind:");
     // An empty value at the caret is still being typed: not marked, not named.
@@ -292,6 +321,15 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await page.keyboard.press("Tab");
     await expect(bar(page)).toHaveText("genre:drama + comedy ");
     await expect(page.locator(".result-name")).toHaveText(["The Bear", "Fleabag"]);
+  });
+
+  test("Tab takes a correction when there is nothing to complete", async ({ page }) => {
+    await typeQuery(page, "cast:O.Connor ");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".cs-correction").getByRole("button")).toHaveText('cast:"O.Connor"');
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText('cast:"O.Connor" ');
+    await expect(bar(page)).toBeFocused();
   });
 
   test("keeps the caret in place when the bar redraws its chips", async ({ page }) => {

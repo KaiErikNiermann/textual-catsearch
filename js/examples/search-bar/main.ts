@@ -114,6 +114,7 @@ function chosen(value: string): SearchBarOptions<Title> {
     completions,
     ghost: on("ghost"),
     notices: on("notices"),
+    corrections: on("corrections"),
     highlight: {
       keys: on("keys"),
       terms: on("terms"),

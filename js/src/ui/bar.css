@@ -1,16 +1,13 @@
 /* The bar, what it draws in the text, the dropdown, and the chin under it (strip and notice). */
 @layer catsearch {
   .cs-bar {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
     gap: var(--_space-2);
     color: var(--_ink);
     font-family: var(--cs-font);
-  }
-
-  .cs-field {
-    position: relative;
-    isolation: isolate;
   }
 
   /* One line that scrolls sideways under the caret, never wraps. */
@@ -210,6 +207,40 @@
     white-space: nowrap;
   }
 
+  /* "Did you mean …?": the corrected query as a button, its changes marked. One line; a long
+     query ends in an ellipsis rather than wrapping the chin. */
+  .cs-correction {
+    display: flex;
+    align-items: baseline;
+    min-inline-size: 0;
+    margin: 0;
+    color: var(--_ink-secondary);
+    white-space: pre;
+  }
+
+  .cs-correction-text {
+    min-block-size: var(--_chin-height);
+    min-inline-size: 0;
+    padding: 0;
+    overflow: hidden;
+    border: none;
+    background: none;
+    color: var(--_correction);
+    font: inherit;
+    font-family: var(--_font-mono);
+    text-decoration: underline;
+    text-overflow: ellipsis;
+    text-underline-offset: var(--_space-1);
+    cursor: pointer;
+  }
+
+  .cs-correction-change {
+    border-radius: var(--_radius-chip);
+    background: var(--_correction-change);
+    color: inherit;
+    font-weight: var(--_weight-strong);
+  }
+
   /* Single-line labels centred on their capitals, where the engine can. Only centring: without it
      the labels sit on their line box. */
   @supports (text-box: trim-both cap alphabetic) {
@@ -234,7 +265,8 @@
       min-block-size: var(--_row-touch);
     }
 
-    .cs-chin {
+    .cs-chin,
+    .cs-correction-text {
       min-block-size: var(--_row-touch);
     }
   }
