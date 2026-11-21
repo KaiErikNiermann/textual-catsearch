@@ -7,8 +7,9 @@ import { QUOTE, activeSpan, lex, separated } from "../lexer.ts";
 import { parse } from "../parser.ts";
 import { Fault } from "../query.ts";
 import type { Diagnostic } from "../query.ts";
+import { unquoted } from "../schema.ts";
 import type { Schema } from "../schema.ts";
-import { strip, stripChars } from "../unicode.ts";
+import { lstrip, rstrip, strip, stripChars } from "../unicode.ts";
 
 /** One part of a term's value: a value, or the comma (and any space) between two. */
 export interface ValuePart {
@@ -78,12 +79,12 @@ export function settled(diagnostics: readonly Diagnostic[], caret: number, typed
 
 /**
  * What has been typed of the value at the end of `token`, without quotes or padding: the text
- * after its last unquoted `:`, then after its last unquoted `,`. Empty for `format:`,
+ * after its last unquoted `:`, then after its last unquoted `,` or `+`. Empty for `format:`,
  * `genre:drama,` and `genre:drama, `, so the bar previews nothing there.
  */
 export function typedValue(token: string): string {
   const afterKey = token.slice(separated(token, ":").at(-1)?.[0] ?? 0);
-  const segment = afterKey.slice(separated(afterKey, ",").at(-1)?.[0] ?? 0);
+  const segment = afterKey.slice(separated(afterKey, ",+").at(-1)?.[0] ?? 0);
   return stripChars(strip(segment), QUOTE);
 }
 
@@ -100,26 +101,37 @@ function keyEnd(raw: string): number {
   return -1;
 }
 
-/** Does the schema read `key` (`kind:`, `sequel-of.year:`) as a field, not as text? */
-function isKey<Row>(key: string, schema: Schema<Row>): boolean {
-  // An unknown key reads as text and says so; the bare field's own key (`title:`) is a key.
+/**
+ * The separators of the field `key` names (`kind:`, `sequel-of.year:`), or `null` when the schema
+ * reads it as text. An unknown key reads as text and says so; the bare field's own key (`title:`)
+ * is a key. `+` separates unless the field spells its values with it (a regex field).
+ */
+function separatorsOf<Row>(key: string, schema: Schema<Row>): string | null {
   const query = parse(`${key}x`, schema);
-  return query.terms.length === 1 && query.diagnostics.every((d) => d.fault !== Fault.UNKNOWN_FIELD);
+  const [term] = query.terms;
+  if (term === undefined || query.terms.length > 1 || query.diagnostics.some((d) => d.fault === Fault.UNKNOWN_FIELD)) return null;
+  const spec = schema.field(term.field);
+  return spec !== undefined && unquoted(spec).includes("+") ? "," : ",+";
 }
 
-/** A term's value cut at its unquoted commas, each comma keeping the space after it. */
-function valueParts(value: string): ValuePart[] {
+/** A term's value cut at its unquoted separators (`,`, and `+` unless the field claims it),
+ * each separator keeping the space after it. */
+function valueParts(value: string, seps: string): ValuePart[] {
   const parts: ValuePart[] = [];
   let at = 0;
-  for (const [a, b] of separated(value, ",")) {
+  for (const [a, b] of separated(value, seps)) {
     if (a > at) parts.push({ kind: "separator", text: value.slice(at, a) });
+    // Padding on either side of a value belongs to the separator beside it: `a + b` is the
+    // values `a` and `b` and the separator ` + `.
     const segment = value.slice(a, b);
-    const padding = segment.length - segment.trimStart().length;
-    if (padding > 0) parts.push({ kind: "separator", text: segment.slice(0, padding) });
-    if (padding < segment.length) parts.push({ kind: "value", text: segment.slice(padding) });
+    const left = segment.length - lstrip(segment).length;
+    const right = left === segment.length ? 0 : segment.length - rstrip(segment).length;
+    if (left > 0) parts.push({ kind: "separator", text: segment.slice(0, left) });
+    if (left < segment.length) parts.push({ kind: "value", text: segment.slice(left, segment.length - right) });
+    if (right > 0) parts.push({ kind: "separator", text: segment.slice(segment.length - right) });
     at = b;
   }
-  // Separators between neighbours merge, so `, ` is one part.
+  // Separators between neighbours merge, so ` + ` is one part.
   return parts.reduce<ValuePart[]>((out, part) => {
     const last = out.at(-1);
     if (last?.kind === "separator" && part.kind === "separator") out[out.length - 1] = { kind: "separator", text: last.text + part.text };
@@ -204,12 +216,13 @@ class Painter<Row> {
     const body = this.#leads(start, end);
     const valueEnd = this.#closers(body, end);
     const keyAt = keyEnd(this.#text.slice(body, valueEnd));
-    const key = keyAt > 0 && isKey(this.#text.slice(body, body + keyAt), this.#schema) ? keyAt : -1;
+    const seps = keyAt > 0 ? separatorsOf(this.#text.slice(body, body + keyAt), this.#schema) : null;
+    const key = seps === null ? -1 : keyAt;
     if (key < 0) {
       this.#push("free", valueEnd);
     } else if (this.#attaches(start, end, body + key, valueEnd)) {
       const text = this.#text.slice(body, valueEnd);
-      this.#out.push({ kind: "term", text, start: body, end: valueEnd, marked: false, key, values: valueParts(text.slice(key)) });
+      this.#out.push({ kind: "term", text, start: body, end: valueEnd, marked: false, key, values: valueParts(text.slice(key), seps ?? ",") });
       this.#at = valueEnd;
     } else {
       this.#push("key", body + key);

@@ -9,7 +9,7 @@ import { describe, expect, it } from "vitest";
 import { Fault, diagnostic, parse } from "../src/index.ts";
 import { paint, settled, typedValue } from "../src/ui/index.ts";
 import type { Piece } from "../src/ui/index.ts";
-import { CATALOG } from "./harness/schemas.ts";
+import { CATALOG, DYNAMIC } from "./harness/schemas.ts";
 
 function drawn(text: string, editing: number | null = null, marks: readonly (readonly [number, number])[] = []): string[] {
   return paint(text, CATALOG, { editing, marks }).map((p) => `${p.kind}${p.marked ? "!" : ""}:${p.text}`);
@@ -40,6 +40,24 @@ describe("paint", () => {
       { kind: "value", text: "comedy" },
     ]);
     expect(terms().map((t) => t.text)).toEqual(["genre:drama, comedy", 'cast:"Ada", "Grace"']);
+  });
+
+  it("draws an all-of list as one term, its + between the values", () => {
+    const [term] = paint("genre:drama+comedy", CATALOG);
+    expect(term?.kind === "term" ? term.values : []).toEqual([
+      { kind: "value", text: "drama" },
+      { kind: "separator", text: "+" },
+      { kind: "value", text: "comedy" },
+    ]);
+  });
+
+  it("keeps + inside the value of a field that spells its values with it", () => {
+    const [term] = paint("re:a+b,c", DYNAMIC);
+    expect(term?.kind === "term" ? term.values : []).toEqual([
+      { kind: "value", text: "a+b" },
+      { kind: "separator", text: "," },
+      { kind: "value", text: "c" },
+    ]);
   });
 
   it("keeps a list open while the caret is in the space after its comma", () => {
@@ -106,6 +124,51 @@ function d(fault: Fault, end: number): ReturnType<typeof diagnostic> {
   return diagnostic(fault, "", 0, end);
 }
 
+/** Every way to write a two-value list: quoted or not, `,` or `+`, spaces either side. */
+const FIRSTS = ["drama", '"drama"', '"sci fi"', '"a,b"', '"a+b"'];
+const SECONDS = ["x", '"x"', '"y z"'];
+const SEPARATORS = [",", "+"];
+const SPACINGS = [
+  ["", ""],
+  ["", " "],
+  [" ", ""],
+  [" ", " "],
+  ["", "  "],
+] as const;
+const WRAPS = [
+  ["", ""],
+  ["-", ""],
+  ["(", ")"],
+  ["-(", ")"],
+] as const;
+const MATRIX = FIRSTS.flatMap((first) =>
+  SECONDS.flatMap((second) =>
+    SEPARATORS.flatMap((sep) => SPACINGS.flatMap(([before, after]) => WRAPS.map(([open, close]) => ({ first, second, sep, before, after, open, close })))),
+  ),
+);
+
+describe("a list draws as one chip however it is written", () => {
+  it.each(MATRIX)("$open genre: $first [$before] $sep [$after] $second $close", ({ first, second, sep, before, after, open, close }) => {
+    const clause = `genre:${first}${before}${sep}${after}${second}`;
+    const text = `${open}${clause}${close} dune`;
+    const terms = paint(text, CATALOG).filter((p) => p.kind === "term");
+    expect(terms.map((t) => t.text)).toEqual([clause]);
+    const [term] = terms;
+    expect(term?.kind === "term" ? term.values : []).toEqual([
+      { kind: "value", text: first },
+      { kind: "separator", text: `${before}${sep}${after}` },
+      { kind: "value", text: second },
+    ]);
+  });
+
+  it.each(MATRIX.filter((m) => m.open === ""))("keeps genre: $first [$before] $sep [$after] $second open while the caret is in it", ({ first, second, sep, before, after }) => {
+    const clause = `genre:${first}${before}${sep}${after}${second}`;
+    for (const caret of [6, 6 + first.length, clause.length]) {
+      expect(paint(clause, CATALOG, { editing: caret }).filter((p) => p.kind === "term")).toEqual([]);
+    }
+  });
+});
+
 describe("settled", () => {
   it("leaves out a span ending at the caret and what is still open at the end", () => {
     expect(settled([d(Fault.EMPTY_VALUE, 5)], 5, 5)).toEqual([]);
@@ -125,6 +188,8 @@ describe("typedValue", () => {
     ["format:", ""],
     ["genre:drama,", ""],
     ["genre:drama, ", ""],
+    ["genre:drama+", ""],
+    ["genre:drama+co", "co"],
     ['cast:"', ""],
     ["kind:m", "m"],
     ['cast:"le gu', "le gu"],

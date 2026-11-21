@@ -59,7 +59,7 @@ Only `schema` is required.
 | Switch | Default | Draws |
 | --- | --- | --- |
 | `keys` | on | a known key (`kind:`) as a code chip while its value is typed |
-| `terms` | on | a key and its finished value as one chip: `kind:movie`, and a whole list, `genre:drama, comedy`, with its values and commas apart inside it |
+| `terms` | on | a key and its finished value as one chip: `kind:movie`, and a whole list, `genre:drama, comedy` or `genre:drama+comedy`, with its values and separators apart inside it |
 | `connectives` | on | `OR` and `\|` |
 | `grouping` | on | group brackets and the `-` or `!` that negates |
 | `freeText` | off | the words searched as text, including a key the schema does not know (`nope:x`) |
@@ -81,7 +81,7 @@ A clause attaches into one chip when its value is not empty, the parser found no
 
 During a Tab walk, Enter keeps what is filled in and Escape closes the list; any other key ends the walk and then acts. A sole completion has nowhere to walk, so the next Tab moves on to what follows it: `gen`, Tab, `genre:`, Tab, its first value. With nothing on offer, Tab moves focus as usual. On a touch screen, tapping a completion takes it and keeps the keyboard up.
 
-After a value in a comma list, the next value is offered without the ones already in the list: after `genre:drama, ` the genres are offered, less `drama`.
+After a value in a list, the next value is offered without the ones already in the list: after `genre:drama, ` or `genre:drama+` the genres are offered, less `drama`.
 
 ## Preview
 

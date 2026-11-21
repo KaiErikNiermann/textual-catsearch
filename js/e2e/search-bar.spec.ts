@@ -153,6 +153,17 @@ test.describe("everywhere", () => {
     await expect(page.locator(".result-name")).toHaveText(["Dune", "Dune: Part Two", "Arrival"]);
   });
 
+  test("an all-of list offers the next value after +, draws one chip, and needs every value", async ({ page }) => {
+    await typeQuery(page, "genre:drama+");
+    // The genres on offer, less the one the list already holds.
+    await expect(labels(page).first()).toBeVisible();
+    await expect(labels(page).filter({ hasText: /^drama$/u })).toHaveCount(0);
+    await page.keyboard.type("comedy ");
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:drama+comedy"]);
+    await expect(bar(page).locator(".cs-term .cs-value")).toHaveText(["drama", "comedy"]);
+    await expect(page.locator(".result-name")).toHaveText(["The Bear", "Fleabag"]);
+  });
+
   test("underlines what the parser found fault with once it is typed, and names it", async ({ page }) => {
     await typeQuery(page, "kind:");
     // An empty value at the caret is still being typed: not marked, not named.
@@ -259,6 +270,17 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await page.keyboard.press("Escape");
     await expect(page.getByRole("listbox", { name: "Completions" })).toBeHidden();
     await expect(bar(page)).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("each member of a list completes against its field, spaces and all", async ({ page }) => {
+    await typeQuery(page, "genre:dra + comedy ");
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:dra + comedy"]);
+    // Back into the first member, after `dra`.
+    for (let i = 0; i < "+ comedy ".length + 1; i++) await page.keyboard.press("ArrowLeft");
+    await expect(labels(page)).toHaveText(["drama"]);
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText("genre:drama + comedy ");
+    await expect(page.locator(".result-name")).toHaveText(["The Bear", "Fleabag"]);
   });
 
   test("keeps the caret in place when the bar redraws its chips", async ({ page }) => {
