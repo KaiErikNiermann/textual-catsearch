@@ -161,10 +161,13 @@ class CompletingInput(TextInput):
         id: str | None = None,
         classes: str | None = None,
         implicit_accept: bool = False,
+        on_tab: Callable[[], bool] | None = None,
     ) -> None:
         super().__init__(value=value, placeholder=placeholder, id=id, classes=classes)
         self._suggester = suggester
         self._implicit_accept = implicit_accept
+        # Asked first on tab; True means it was taken (the query bar takes a correction there).
+        self._on_tab = on_tab
         self._walk: _Walk | None = None
         self._announced: str | None = None
 
@@ -312,6 +315,11 @@ class CompletingInput(TextInput):
         and each tab after that steps to the next candidate, rewriting in place. The caret
         lands at the end, ready to carry on typing.
         """
+        live = self._live_walk()
+        chosen = live is not None and live.chosen
+        if delta > 0 and not chosen and self._on_tab is not None and self._on_tab():
+            self._walk = None
+            return
         if (walk := self._live_walk() or self._fresh_walk()) is None:
             self._walk = None
             return

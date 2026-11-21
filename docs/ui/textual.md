@@ -91,6 +91,7 @@ The app never reads the bar's text. It asks `event.query` for the rows it keeps,
 | `limit` | `40` | how many candidates Tab can walk through (`WALK_LIMIT`) |
 | `implicit_accept` | `True` | a space typed at the end, or leaving the bar, takes the previewed completion |
 | `show_notices` | `True` | underline diagnostics in the text and report them on the hint line |
+| `corrections` | `True` | offer "did you mean" on the hint line, see [Did you mean](#did-you-mean) |
 | `name`, `id`, `classes`, `disabled` | as for any Textual widget | passed to `Widget` |
 
 Pass the vocabulary again, rebuilt, whenever the rows change (see [Updating the vocabulary](#updating-the-vocabulary)).
@@ -104,6 +105,7 @@ These properties and methods are the rest of the API:
 | `parsed` | `source`, parsed into a `Query` |
 | `picks` | the candidates Tab is walking, as a tuple of `Suggestion`; empty when there are none |
 | `diagnostics` | the diagnostics the bar marks, as a tuple of `Diagnostic` |
+| `correction` | the `Correction` the hint line offers, or `None` |
 | `vocabulary` | the values on offer; assigning swaps them and starts the offer over |
 | `input` | the `CompletingInput` inside the bar |
 | `pin`, `unpin`, `pinned` | category tabs, see [Category tabs](#category-tabs) |
@@ -144,9 +146,14 @@ With `implicit_accept=False` neither the space nor leaving the bar takes the pre
 
 Under the field is a one-line `Static` with the class `catsearch--hint`. It shows, in order of priority:
 
-1. The candidate strip, when there are candidates: `↹` and up to six labels at once (`HINT_WIDTH`), the active one reversed, the window scrolling with the selection, and `n/total` when there is more than one. For `format:` it reads `↹ hardcover  paperback  ebook  1/3`.
-2. When there are none and the caret sits on a marked span, a `?` and the diagnostic for that span, such as `? nosuch: not a field — searched as text`.
-3. Otherwise, a `?` and the summary of the marked diagnostics (`notice_of`).
+1. "did you mean" with the corrected query, when one is offered and nothing is typed at the caret (see [Did you mean](#did-you-mean)).
+2. The candidate strip, when there are candidates: `↹` and up to six labels at once (`HINT_WIDTH`), the active one reversed, the window scrolling with the selection, and `n/total` when there is more than one. For `format:` it reads `↹ hardcover  paperback  ebook  1/3`.
+3. When there are none and the caret sits on a marked span, a `?` and the diagnostic for that span, such as `? nosuch: not a field — searched as text`.
+4. Otherwise, a `?` and the summary of the marked diagnostics (`notice_of`).
+
+### Did you mean
+
+With `corrections` (on by default) the bar offers the query with its slips fixed, from `correct`: a key or value one or two keystrokes from one the schema takes (`gnere:dramma` offers `genre:drama`), and each reported slip with an obvious fix, such as an unquoted reserved character, an empty list item, an open quote or bracket. The hint line reads `did you mean genre:drama?  ↹`, each change in `catsearch--correction-change`. Tab takes it when nothing is typed at the caret, where the candidates would only be every field name; once something is typed, tab completes it as before, and the offer comes back when that clause is done. The clause under the caret is never corrected while it is being typed. `bar.correction` gives what is offered.
 4. Otherwise, nothing.
 
 Candidates win over notices, so a diagnostic shows once the bar has nothing to offer: after a space following a bad clause the strip lists field names again, and the notice returns when the caret is on the clause or the text has no completions.
@@ -221,12 +228,14 @@ The assignment starts the offer over, so the strip and the preview reflect the n
 
 ### Styling
 
-The bar sets its look in `DEFAULT_CSS`: a one-row field with no border on the `$panel` background (`$panel-lighten-1` while focused), a hint line in `$text-muted`, and `$warning` for diagnostics and notices. An app's own CSS takes precedence over a widget's `DEFAULT_CSS`, so override with the same selectors. The two component classes style text the bar draws itself:
+The bar sets its look in `DEFAULT_CSS`: a one-row field with no border on the `$panel` background (`$panel-lighten-1` while focused), a hint line in `$text-muted`, `$warning` for diagnostics and notices, and `$accent` with bold underlined changes for a correction. An app's own CSS takes precedence over a widget's `DEFAULT_CSS`, so override with the same selectors. The component classes style text the bar draws itself:
 
 | Selector | Styles |
 | --- | --- |
 | `SearchBar > .catsearch--diagnostic` | the span of text a diagnostic is about, in the field |
 | `SearchBar > .catsearch--notice` | the hint line when it reports a diagnostic |
+| `SearchBar > .catsearch--correction` | a correction offered on the hint line |
+| `SearchBar > .catsearch--correction-change` | each change in it |
 | `SearchBar > CompletingInput` | the field; `:focus` for the focused state |
 | `SearchBar > .catsearch--hint` | the hint line, which holds the candidate strip and the notices |
 
@@ -239,7 +248,7 @@ class Styled(App[None]):
     """
 ```
 
-The first two are the component classes the widget declares in `COMPONENT_CLASSES` (`catsearch--diagnostic`, `catsearch--notice`); the last two are an ordinary child type and class and are styled like any other widget.
+The first four are the component classes the widget declares in `COMPONENT_CLASSES` (`catsearch--diagnostic`, `catsearch--notice`, `catsearch--correction`, `catsearch--correction-change`); the last two are an ordinary child type and class and are styled like any other widget.
 
 ## CompletingInput
 

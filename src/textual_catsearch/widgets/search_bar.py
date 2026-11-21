@@ -34,6 +34,8 @@ from textual.widget import Widget
 from textual.widgets import Input, Static
 
 from textual_catsearch.complete import Suggestion, suggest
+from textual_catsearch.correct import Correction, correct
+from textual_catsearch.lexer import active_span
 from textual_catsearch.parser import parse
 from textual_catsearch.query import Diagnostic, Fault, Query, notice_of
 from textual_catsearch.schema import Schema, Vocabulary
@@ -113,11 +115,19 @@ class SearchBar[Row](Widget):
     already filtered by the preview, and dropping it would contradict them. ``fields`` narrows
     which field names are offered. ``show_notices`` puts the parser's diagnostics — an unknown
     field, a ``year:soon`` — on the hint line when there are no candidates to show.
+    ``corrections`` puts "did you mean" there before them: the query with its slips fixed
+    (:func:`~textual_catsearch.correct`), taken with tab when there is nothing to complete.
     """
 
-    COMPONENT_CLASSES: ClassVar[set[str]] = {"catsearch--diagnostic", "catsearch--notice"}
+    COMPONENT_CLASSES: ClassVar[set[str]] = {
+        "catsearch--diagnostic",
+        "catsearch--notice",
+        "catsearch--correction",
+        "catsearch--correction-change",
+    }
     """``catsearch--diagnostic`` styles the text a diagnostic is about, in the input;
-    ``catsearch--notice`` the hint line when it reports one."""
+    ``catsearch--notice`` the hint line when it reports one; ``catsearch--correction`` a
+    correction offered there, and ``catsearch--correction-change`` each change in it."""
 
     DEFAULT_CSS = """
     SearchBar {
@@ -129,6 +139,12 @@ class SearchBar[Row](Widget):
     }
     SearchBar > .catsearch--notice {
         color: $warning;
+    }
+    SearchBar > .catsearch--correction {
+        color: $accent;
+    }
+    SearchBar > .catsearch--correction-change {
+        text-style: bold underline;
     }
     SearchBar > CompletingInput {
         height: 1;
@@ -164,6 +180,7 @@ class SearchBar[Row](Widget):
         limit: int = WALK_LIMIT,
         implicit_accept: bool = True,
         show_notices: bool = True,
+        corrections: bool = True,
         name: str | None = None,
         id: str | None = None,
         classes: str | None = None,
@@ -175,12 +192,14 @@ class SearchBar[Row](Widget):
         self._fields = fields
         self._limit = limit
         self._show_notices = show_notices
+        self._corrections = corrections
         self._announced: str | None = None
         self._input = CompletingInput(
             self._suggest,
             value=value,
             placeholder=placeholder,
             implicit_accept=implicit_accept,
+            on_tab=self._take_correction,
         )
         self._spans = _Spans()
         self._input.highlighter = self._spans
@@ -230,6 +249,18 @@ class SearchBar[Row](Widget):
         self._input.cursor_position = len(text)
 
     @property
+    def correction(self) -> Correction | None:
+        """The query with its slips fixed, as the hint line offers it; ``None`` when none.
+
+        The clause being typed is left alone until it is done (see :func:`correct`'s caret).
+        """
+        if not self._corrections:
+            return None
+        text = self._input.value
+        caret = self._input.cursor_position if self._input.has_focus else None
+        return correct(text, self.schema, self._vocabulary, caret)
+
+    @property
     def vocabulary(self) -> Vocabulary:
         return self._vocabulary
 
@@ -261,6 +292,24 @@ class SearchBar[Row](Widget):
         """Rewrite the query so nothing pins ``field`` (the "all" tab), other clauses intact."""
         rewritten = without(self.parsed, field, among=among)
         self.value = f"{rewritten} " if rewritten else ""
+
+    def _correction_first(self) -> bool:
+        """Does a correction come before the candidates, on the hint line and for tab?
+
+        When nothing is typed at the caret: the candidates are then every field name, which
+        says less than "did you mean". Once something is typed, completing it comes first.
+        """
+        text, caret = self._input.value, self._input.cursor_position
+        start, end = active_span(text, caret)
+        nothing = not self._suggest(text, caret)
+        return self.correction is not None and (nothing or start == end)
+
+    def _take_correction(self) -> bool:
+        """Tab: take the correction on offer when it comes first. True when it was taken."""
+        if not self._correction_first() or (found := self.correction) is None:
+            return False
+        self.value = found.text
+        return True
 
     def focus(self, scroll_visible: bool = True) -> SearchBar[Row]:
         """Focusing the bar focuses the text field in it."""
@@ -310,7 +359,9 @@ class SearchBar[Row](Widget):
         hint = self.query_one(".catsearch--hint", Static)
         caret = self._input.cursor_position
         here = next((d for d in shown if d.start <= caret <= d.end), None)
-        if picks := self._input.picks:
+        if self._correction_first() and (found := self.correction) is not None:
+            hint.update(self._correction_hint(found))
+        elif picks := self._input.picks:
             hint.update(completion_hint(picks, self._input.index))
         elif here is not None:  # the caret is on it: say what is wrong with this one
             hint.update(Text(f"? {printable(here.render())}", style=self._notice_style))
@@ -318,6 +369,23 @@ class SearchBar[Row](Widget):
             hint.update(Text(f"? {printable(notice)}", style=self._notice_style))
         else:
             hint.update("")
+
+    def _correction_hint(self, found: Correction) -> Text:
+        """``did you mean <query>?  ↹``, each change marked. Text pieces, never markup."""
+        style = self.get_component_rich_style("catsearch--correction", partial=True)
+        changed = self.get_component_rich_style("catsearch--correction-change", partial=True)
+        shown = found.text.rstrip()
+        hint = Text.assemble(("did you mean ", "dim"))
+        at = 0
+        for start, end in found.spans:
+            stop = min(end, len(shown))
+            if stop <= start:
+                continue
+            hint.append(printable(shown[at:start]), style)
+            hint.append(printable(shown[start:stop]), style + changed)
+            at = stop
+        hint.append(printable(shown[at:]), style)
+        return hint.append("?  ", "dim").append("↹", "dim")
 
     @property
     def _notice_style(self) -> Style:

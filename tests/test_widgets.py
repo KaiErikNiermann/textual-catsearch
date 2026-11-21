@@ -674,3 +674,49 @@ def test_a_label_is_shown_as_it_is_never_as_markup(label: str) -> None:
         assert label in hint.plain
         assert not any(span.style and "link" in str(span.style) for span in hint.spans)
     assert label in Cycle([label]).render().plain
+
+
+# --- did you mean ---------------------------------------------------------------------------
+async def test_a_slip_is_offered_corrected_and_tab_takes_it() -> None:
+    """After `gnere:horror ` nothing is typed at the caret, so "did you mean" comes before the
+    list of every field name, and tab takes it."""
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "gnere:horror ")
+        assert "did you mean genre:horror?" in _hint(app)
+        await pilot.press("tab")
+        await pilot.pause()
+        assert bar.value == "genre:horror "
+        assert "did you mean" not in _hint(app)
+
+
+async def test_the_clause_being_typed_is_not_corrected() -> None:
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "gnere:horr")
+        assert bar.correction is None
+        assert "did you mean" not in _hint(app)
+
+
+async def test_once_something_is_typed_completion_comes_first() -> None:
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "gnere:horror ki")
+        assert bar.correction is not None  # the finished clause has its fix
+        assert "kind:" in _hint(app)  # but the hint is completing `ki`
+        await pilot.press("tab")
+        await pilot.pause()
+        assert bar.value == "gnere:horror kind:"
+
+
+async def test_corrections_can_be_switched_off() -> None:
+    class Off(Browse):
+        def compose(self) -> ComposeResult:
+            yield SearchBar(SCHEMA, VOCAB, value=self.value, id="bar", corrections=False)
+            yield DataTable[str](id="rows")
+
+    app = Off()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "gnere:horror ")
+        assert bar.correction is None
+        assert "did you mean" not in _hint(app)
