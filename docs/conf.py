@@ -1,7 +1,7 @@
 """Sphinx configuration for the textual-catsearch documentation.
 
-Furo with the same chrome as the LangCheck docs: a split sidebar brand, a Ctrl+K command palette
-(``_ext/command_palette.py`` writes its index) and a small layer of token-driven CSS. The web
+Furo styled as the LangCheck docs: ``_static/custom.css`` is that site's stylesheet, with its split
+sidebar brand and Ctrl+K command palette (``_ext/command_palette.py`` writes its index). The web
 example is built by Vite into ``_build/html/search-bar/`` after Sphinx runs (``make html``, and the
 Pages workflow); the demo page embeds it from there.
 """
@@ -64,34 +64,23 @@ source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
 html_theme = "furo"
 html_title = project
 html_static_path = ["_static"]
-# Order is cascade order: tokens first, then Furo's own elements, then this site's components.
-html_css_files = ["css/tokens.css", "css/furo.css", "css/components.css"]
-# The palette is an ES module: it imports the vendored ninja-keys bundle and reads the index the
-# command_palette extension writes. The demo script sizes and themes the embedded example.
+# custom.css is the LangCheck docs' stylesheet (fonts, admonitions, sidebar, brand row, palette
+# theme); css/ holds only what is this site's own, the embedded example's frame.
+html_css_files = ["custom.css", "css/tokens.css", "css/demo.css"]
+# The palette is an ES module: it imports the ninja-keys bundle (esbuild writes it to
+# _static/vendor/ from the npm package, see the Makefile) and reads the index the command_palette
+# extension writes. The demo script sizes and themes the embedded example.
 html_js_files = [
     ("command-palette.js", {"type": "module"}),
+    ("sidebar-shadow.js", {"defer": "defer"}),
     ("demo-embed.js", {"type": "module"}),
 ]
 
-_fonts = '"IBM Plex Sans", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif'
-_mono = '"JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace'
-_shared = {"font-stack": _fonts, "font-stack--headings": _fonts, "font-stack--monospace": _mono}
-# Furo's own tokens: set here, Furo writes them into its theme blocks, so they follow its toggle.
 html_theme_options = {
     "navigation_with_keys": True,
     "source_repository": "https://github.com/KaiErikNiermann/textual-catsearch/",
     "source_branch": "master",
     "source_directory": "docs/",
-    "light_css_variables": {
-        **_shared,
-        "color-brand-primary": "#4752c4",
-        "color-brand-content": "#4752c4",
-    },
-    "dark_css_variables": {
-        **_shared,
-        "color-brand-primary": "#8b93f8",
-        "color-brand-content": "#8b93f8",
-    },
 }
 
 html_sidebars = {
@@ -110,6 +99,7 @@ repo_url = "https://github.com/KaiErikNiermann/textual-catsearch"
 # Project links for the sidebar brand row (_templates/sidebar/brand.html) and the palette.
 html_context = {
     "repo_url": repo_url,
-    "release_url": f"{repo_url}/releases",
+    "release_url": f"{repo_url}/releases/tag/v{release}",
+    "npm_url": "https://www.npmjs.com/package/catsearch",
     "issues_url": f"{repo_url}/issues",
 }
