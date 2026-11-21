@@ -268,7 +268,9 @@ from textual_catsearch.widgets.completing import field_suggester
 class Form(App[None]):
     def compose(self) -> ComposeResult:
         vocab = SCHEMA.vocabulary(BOOKS)
-        yield CompletingInput(field_suggester(SCHEMA, "author", vocab), placeholder="author", id="author")
+        yield CompletingInput(
+            field_suggester(SCHEMA, "author", vocab), placeholder="author", id="author"
+        )
         yield TextInput(placeholder="title", id="title")
         yield Cycle(["paperback", "hardcover", "ebook"], id="format")
 

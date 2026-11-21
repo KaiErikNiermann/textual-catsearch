@@ -25,7 +25,8 @@ def documented_python() -> set[str]:
 def exported_typescript() -> set[str]:
     """What `catsearch` and `catsearch/ui` export."""
     source = "".join(
-        (ROOT / "js" / "src" / path).read_text(encoding="utf-8") for path in ("index.ts", "ui/index.ts")
+        (ROOT / "js" / "src" / path).read_text(encoding="utf-8")
+        for path in ("index.ts", "ui/index.ts")
     )
     return {
         name.strip()
