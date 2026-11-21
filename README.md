@@ -118,18 +118,9 @@ parse("status:500,502 http.status:503 -userId:7", SCHEMA)
 - A key `make` declines, or one that cannot be a key (`[A-Za-z0-9_][A-Za-z0-9_.-]*`), reads as text with an `unknown-field` diagnostic, as without `dynamic`.
 - The data's keys complete after the declared names: pass them as `Vocabulary(keys=(VocabEntry("status", uses), ...))`. Values complete through the field `make` returns, as for any field.
 
-## Widgets
-
-- `SearchBar(schema, vocabulary, *, value, placeholder, fields, limit, implicit_accept, show_notices)` is the drop-in: a completing input plus the candidate strip under it. It posts `SearchBar.Changed(source, query)` whenever what the bar means changes and `SearchBar.Submitted` on enter. `pin(field, value, among=…)` and `pinned(field, among)` implement category tabs as edits to the query, so pressing a tab shows its syntax in the bar. With `show_notices`, each diagnostic's span is underlined in the text (style it with the `catsearch--diagnostic` component class) and the hint line names the one under the caret; what is still being typed (a value ending at the caret, a quote or bracket still open at the end) is not marked. `SearchBar.diagnostics` gives what is marked.
-- `CompletingInput(suggester, *, implicit_accept)` is the input on its own, completing against any `(text, caret) -> Sequence[Suggestion]` function. `field_suggester(schema, field, vocab)` builds one that completes a whole form field against one field's values.
-- `TextInput` is a Textual `Input` whose ctrl/alt+backspace delete the word to the left.
-- `Cycle(values)` is a ←/→ picker over a short list.
-
-`query_one` isinstance-checks, so it cannot take `SearchBar[Book]`; cast the result: `cast("SearchBar[Book]", self.query_one(SearchBar))`.
-
 ## Without a terminal
 
-Everything under the widgets is pure and usable on its own — for a CLI, shell completion, or tests:
+Everything above is pure and usable on its own, with no UI and no Textual import: for a CLI, shell completion, a web backend or tests.
 
 ```python
 from textual_catsearch import parse, render, suggest
@@ -143,6 +134,10 @@ suggest("by:le", 5, SCHEMA, vocab)  # completions for the token under the caret
 `render` is the inverse of `parse` (`parse(render(e)) == e`, checked by property tests), so queries can be edited as trees and written back out.
 
 <!-- docs:guide:end -->
+
+## Widgets
+
+The Textual widgets are `SearchBar` (a completing input plus a candidate strip, posting `SearchBar.Changed` with the parsed query), `CompletingInput` (the input on its own, for form fields), `TextInput` and `Cycle`. They are documented in the [Textual UI guide](docs/ui/textual.md).
 
 ## On the web
 

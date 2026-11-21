@@ -99,5 +99,6 @@ Offsets in the TypeScript version (`Diagnostic.start`, `Suggestion.start`, the c
 
 ## Next
 
-- [Usage guide](usage.md): the query syntax, the field kinds, dynamic fields and the widgets.
+- [The query language](usage.md): the syntax, the field kinds and dynamic fields.
+- [UI](../ui/index.md): the Textual widgets, in [full](../ui/textual.md).
 - [Python API](../reference/python.md) and [TypeScript API](../reference/typescript.md).

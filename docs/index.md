@@ -17,7 +17,7 @@ It comes in two forms that answer every query the same way:
 :link: guide/quickstart
 :link-type: doc
 
-`textual-catsearch`: the query language plus a `SearchBar` widget that previews the leading completion, takes it on Tab and walks the others on Tab again.
+`textual-catsearch`: the query language plus [Textual widgets](ui/textual.md): a `SearchBar` that previews the leading completion, takes it on Tab and walks the others on Tab again.
 :::
 
 :::{grid-item-card} TypeScript, for the web
@@ -29,11 +29,12 @@ It comes in two forms that answer every query the same way:
 
 ::::
 
-The two are held to the same answers by a shared spec: golden fixtures generated from the Python package, and a differential test that asks both implementations every case Hypothesis generates (see the [developer guide](guide/development.md)).
+The language is pure and has no UI; the [UI section](ui/index.md) holds the premade parts built on it. The two implementations are held to the same answers by a shared spec: golden fixtures generated from the Python package, and a differential test that asks both implementations every case Hypothesis generates (see the [developer guide](guide/development.md)).
 
 - [Install](guide/install.md) either package, then follow the [quickstart](guide/quickstart.md).
 - Try the language in the [demo](demo.md).
-- Read the [usage guide](guide/usage.md) for the full syntax and the field kinds.
+- Read [the query language](guide/usage.md) for the full syntax and the field kinds.
+- Use the premade [UI](ui/index.md): the Textual widgets, in [full](ui/textual.md).
 - Look names up in the [Python](reference/python.md) and [TypeScript](reference/typescript.md) API references.
 
 ```{toctree}
@@ -49,9 +50,18 @@ demo
 ```{toctree}
 :hidden:
 :maxdepth: 2
-:caption: Guide
+:caption: The language
 
 guide/usage
+```
+
+```{toctree}
+:hidden:
+:maxdepth: 2
+:caption: UI
+
+ui/index
+ui/textual
 ```
 
 ```{toctree}
