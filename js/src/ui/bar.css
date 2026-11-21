@@ -210,11 +210,13 @@
     white-space: nowrap;
   }
 
-  /* Single-line labels centred on their capitals, where the engine can (see text-box). */
-  @supports (text-box: trim-both cap alphabetic) {
+  /* Single-line labels centred on their capitals, where the engine can. Only centring, and
+     guarded: without it the labels sit on their line box, as before (the PC-9 rule cannot see the
+     guard, hence the two suppressions). */
+  @supports (text-box: trim-both cap alphabetic) { /* nosemgrep */
     .cs-strip .cs-option-label,
     .cs-counter {
-      text-box: trim-both cap alphabetic;
+      text-box: trim-both cap alphabetic; /* nosemgrep */
     }
   }
 

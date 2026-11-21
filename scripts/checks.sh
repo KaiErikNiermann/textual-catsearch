@@ -49,12 +49,13 @@ echo "▶ docs"
 make -C docs html
 # The principled-css markup rules (Tailwind arbitrary values, !important, breakpoint ladders in
 # class attributes): they live in the local skill, so they run where it is installed. Python
-# 3.13, since semgrep's ruamel-yaml-clib does not build for a free-threaded 3.14.
+# 3.13, since semgrep's ruamel-yaml-clib does not build for a free-threaded 3.14. The docs'
+# custom.css is LangCheck's stylesheet copied as is, so it is not held to these rules.
 rules="$HOME/.claude/skills/principled-css/rules/principled-css.yml"
 if [ -f "$rules" ]; then
     echo "▶ semgrep (principled-css)"
     EIO_BACKEND=posix uvx --python 3.13 --from semgrep semgrep --quiet --metrics off --error \
-        --config "$rules" js/examples/search-bar docs/_static docs/_templates
+        --config "$rules" --exclude custom.css js/examples/search-bar js/src/ui docs/_static docs/_templates
 else
     echo "▷ principled-css rules not installed, markup not checked" >&2
 fi
