@@ -25,6 +25,7 @@ from textual_catsearch import (
     Term,
     active_span,
     apply,
+    correct,
     fold,
     lex,
     parse,
@@ -215,6 +216,19 @@ def _quote(case: Case) -> Json:
     return quote(case["value"], case.get("extra", ""))
 
 
+def _correct(case: Case) -> Json:
+    found = correct(case["source"], schema(_name(case)), vocabulary(_name(case)))
+    if found is None:
+        return None
+    return {
+        "text": found.text,
+        "changes": [
+            {"start": c.start, "end": c.end, "insert": c.insert, "reason": str(c.reason)}
+            for c in found.changes
+        ],
+    }
+
+
 def _suggest(case: Case) -> Json:
     name = _name(case)
     fields = case.get("fields")
@@ -290,6 +304,7 @@ OPS: Mapping[str, Callable[[Case], Json]] = {
     "render": _render,
     "quote": _quote,
     "suggest": _suggest,
+    "correct": _correct,
     "rank": _rank,
     "vocabulary": _vocabulary,
     "completions": _completions,

@@ -11,6 +11,7 @@ only parses and evaluates queries (a CLI) does not pay for importing it.
 from typing import TYPE_CHECKING, Any
 
 from textual_catsearch.complete import Suggestion, apply, rank_values, suggest
+from textual_catsearch.correct import Correction, correct
 from textual_catsearch.evaluate import holds
 from textual_catsearch.lexer import Token, active_span, lex
 from textual_catsearch.parser import parse
@@ -36,6 +37,7 @@ __all__ = [
     "NOTHING",
     "And",
     "CompletingInput",
+    "Correction",
     "CustomField",
     "Cycle",
     "Diagnostic",
@@ -61,6 +63,7 @@ __all__ = [
     "Vocabulary",
     "active_span",
     "apply",
+    "correct",
     "fold",
     "holds",
     "lex",

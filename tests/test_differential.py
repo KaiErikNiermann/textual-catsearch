@@ -117,6 +117,7 @@ def test_parse_agrees(oracle: Oracle, named: tuple[SchemaName, str], empty_as_te
     name, source = named
     _same(oracle, {"op": "parse", "schema": name, "source": source, "emptyAsText": empty_as_text})
     _same(oracle, {"op": "match", "schema": name, "source": source})
+    _same(oracle, {"op": "correct", "schema": name, "source": source})
 
 
 @_SETTINGS
@@ -126,6 +127,7 @@ def test_matching_rows_that_carry_the_values_agrees(
 ) -> None:
     name, source = named
     _same(oracle, {"op": "match", "schema": name, "source": source})
+    _same(oracle, {"op": "correct", "schema": name, "source": source})
 
 
 @_SETTINGS

@@ -1,0 +1,243 @@
+/**
+ * Corrections: the query with its slips fixed, for a bar's "did you mean". The TypeScript side
+ * of `textual_catsearch.correct`, which says why each rule is what it is.
+ *
+ * Near-miss keys (`gnere:` → `genre:`) and values (`genre:horor` → `horror`) are swapped for the
+ * nearest the schema takes; each reported slip with an obvious fix is fixed as the parser read
+ * it. A `,` and `+` mixed in one list gets no correction. Offsets are UTF-16 code units.
+ */
+
+import { QUOTE, lex, separated } from "./lexer.ts";
+import { normalizeQuotes, parse, stepped } from "./parser.ts";
+import { Fault, NOTHING } from "./query.ts";
+import { quote, valuesOf } from "./render.ts";
+import { Vocabulary, unquoted } from "./schema.ts";
+import type { Field, Schema, VocabEntry } from "./schema.ts";
+import { fold } from "./text.ts";
+import { casefold, compareCodePoints, lstrip, strip, stripChars } from "./unicode.ts";
+
+/** Why a change is offered: a near-miss `field` or `value`, or the fault it fixes. */
+export type Reason = "field" | "value" | Fault;
+
+/** Replace `[start, end)` of the text as typed with `insert`. */
+export interface Change {
+  readonly start: number;
+  readonly end: number;
+  readonly insert: string;
+  readonly reason: Reason;
+}
+
+/** The corrected query, the changes that make it in order, and where each landed in `text`. */
+export interface Correction {
+  readonly text: string;
+  readonly changes: readonly Change[];
+  readonly spans: readonly (readonly [number, number])[];
+}
+
+const REWRITTEN: readonly Fault[] = [Fault.NONE_AND_VALUE, Fault.EMPTY_ITEM, Fault.PARTLY_QUOTED, Fault.RESERVED];
+const KEY = /^\w[\w-]*$/u;
+
+/** The query with its slips fixed, or `null` when there is nothing to fix. */
+export function correct<Row>(source: string, schema: Schema<Row>, vocab: Vocabulary | null = null): Correction | null {
+  const changes = new Reader(source, schema, vocab ?? new Vocabulary()).changes();
+  if (changes.length === 0) return null;
+  let text = "";
+  let at = 0;
+  const spans: (readonly [number, number])[] = [];
+  for (const change of changes) {
+    text += source.slice(at, change.start);
+    spans.push([text.length, text.length + change.insert.length]);
+    text += change.insert;
+    at = change.end;
+  }
+  return { text: text + source.slice(at), changes, spans };
+}
+
+/**
+ * Edits from `a` to `b`, counted in code points: insert, delete, replace, or swap two
+ * neighbours (optimal string alignment).
+ */
+export function distance(a: string, b: string): number {
+  const x = [...a];
+  const y = [...b];
+  const rows: number[][] = [Array.from({ length: y.length + 1 }, (_, j) => j)];
+  for (let i = 1; i <= x.length; i++) {
+    const prev = rows[i - 1] ?? [];
+    const row = [i, ...Array.from({ length: y.length }, () => 0)];
+    for (let j = 1; j <= y.length; j++) {
+      const cost = x[i - 1] === y[j - 1] ? 0 : 1;
+      let best = Math.min((prev[j] ?? 0) + 1, (row[j - 1] ?? 0) + 1, (prev[j - 1] ?? 0) + cost);
+      if (i > 1 && j > 1 && x[i - 1] === y[j - 2] && x[i - 2] === y[j - 1]) best = Math.min(best, (rows[i - 2]?.[j - 2] ?? 0) + 1);
+      row[j] = best;
+    }
+    rows.push(row);
+  }
+  return rows.at(-1)?.at(-1) ?? 0;
+}
+
+/**
+ * The candidate a slip of the keyboard away from `word`, compared folded: one edit for up to
+ * four characters, two beyond; the closest, then the most used, then the first in code-point
+ * order. `null` when nothing is that close, and for an exact match.
+ */
+export function nearest(word: string, candidates: readonly VocabEntry[]): string | null {
+  const needle = fold(word);
+  const limit = [...needle].length <= 4 ? 1 : 2;
+  let best: { d: number; uses: number; value: string } | null = null;
+  for (const entry of candidates) {
+    const d = distance(needle, fold(entry.value));
+    if (d === 0 || d > limit) continue;
+    const better =
+      best === null ||
+      d < best.d ||
+      (d === best.d && (entry.uses > best.uses || (entry.uses === best.uses && compareCodePoints(entry.value, best.value) < 0)));
+    if (better) best = { d, uses: entry.uses, value: entry.value };
+  }
+  return best?.value ?? null;
+}
+
+/** How long the run of group openers leading a token is (`(`, `-(`, `!(`), and how many. */
+function leads(raw: string): readonly [number, number] {
+  let i = 0;
+  let opens = 0;
+  for (;;) {
+    const j = "-!".includes(raw.charAt(i)) && raw.charAt(i) !== "" && raw.charAt(i + 1) === "(" ? i + 1 : i;
+    if (raw.charAt(j) !== "(") return [i, opens];
+    i = j + 1;
+    opens++;
+  }
+}
+
+/** How many `)` end the text, unless it ends inside an open quote, where they are text. */
+function closers(raw: string): number {
+  if ((raw.split(QUOTE).length - 1) % 2) return 0;
+  let n = 0;
+  while (n < raw.length && raw.charAt(raw.length - 1 - n) === ")") n++;
+  return n;
+}
+
+/** Is the value unquoted, or quoted whole? A value quoted in part is reported elsewhere. */
+function whole(core: string): boolean {
+  return !core.includes(QUOTE) || (core.startsWith(QUOTE) && core.endsWith(QUOTE) && core.split(QUOTE).length === 3);
+}
+
+/** Does `word` match anything on offer, compared as the field compares it? */
+function offered<Row>(spec: Field<Row>, word: string, pool: readonly VocabEntry[]): boolean {
+  if (spec.kind === "text") return pool.some((entry) => fold(entry.value).includes(fold(word)));
+  if (spec.kind === "enum") {
+    const wanted = fold(spec.normalize === null ? word : spec.normalize(word));
+    return pool.some((entry) => fold(entry.value) === wanted);
+  }
+  return pool.some((entry) => fold(entry.value) === fold(word));
+}
+
+/** Walks the tokens as the parser does, keeping the depth that decides which `)` close. */
+class Reader<Row> {
+  readonly #source: string;
+  readonly #schema: Schema<Row>;
+  readonly #vocab: Vocabulary;
+  readonly #diagnostics;
+
+  constructor(source: string, schema: Schema<Row>, vocab: Vocabulary) {
+    this.#source = source;
+    this.#schema = schema;
+    this.#vocab = vocab;
+    this.#diagnostics = parse(source, schema).diagnostics;
+  }
+
+  /** What the parser reported about this token: a key, a character, or all of it. */
+  #faultsIn(start: number, end: number): Set<Fault> {
+    return new Set(this.#diagnostics.filter((d) => start <= d.start && d.end <= end).map((d) => d.fault));
+  }
+
+  /** The changes inside one token: one layer, the bluntest slip first. */
+  #token(at: number, raw: string, lead: number, closes: number, strays: number, faults: Set<Fault>): Change[] {
+    const end = raw.length - closes;
+    if (faults.has(Fault.STRAY_CLOSE) && strays > 0) return [{ start: at + end, end: at + end + strays, insert: "", reason: Fault.STRAY_CLOSE }];
+    if (faults.has(Fault.UNCLOSED_QUOTE)) return [{ start: at + raw.length, end: at + raw.length, insert: QUOTE, reason: Fault.UNCLOSED_QUOTE }];
+    const clause = raw.slice(lead, end);
+    const sign = clause.startsWith("-") || clause.startsWith("!") ? 1 : 0;
+    const colon = separated(clause, ":")[0]?.[1] ?? clause.length;
+    if (colon >= clause.length) return [];
+    const head = clause.slice(sign, colon);
+    const start = at + lead;
+    const out: Change[] = [];
+    let [, spec] = stepped(head, this.#schema);
+    if (spec === undefined && faults.has(Fault.UNKNOWN_FIELD) && KEY.test(head)) {
+      const best = nearest(head, this.#keys());
+      if (best === null) return [];
+      out.push({ start: start + sign, end: start + colon, insert: best, reason: "field" });
+      spec = this.#schema.field(best);
+    }
+    if (spec === undefined || faults.has(Fault.MIXED_LIST)) return out;
+    const valueAt = start + colon + 1;
+    const value = clause.slice(colon + 1);
+    const fixed = REWRITTEN.find((f) => faults.has(f));
+    return fixed === undefined ? [...out, ...this.#nearValues(spec, valueAt, value)] : [...out, ...this.#rewritten(clause, spec, valueAt, value, fixed)];
+  }
+
+  #keys(): VocabEntry[] {
+    return [...this.#schema.fields.values()].flatMap((spec) => [spec.name, ...spec.aliases].map((name) => ({ value: name, uses: 0 })));
+  }
+
+  /** The value written out as the parser read it: what quoting or a dropped item fixes. */
+  #rewritten(clause: string, spec: Field<Row>, at: number, value: string, fault: Fault): Change[] {
+    const read = parse(clause, this.#schema).terms;
+    const [first] = read;
+    if (first?.field !== spec.name || read.length !== 1) return [];
+    // `none+x` can never hold; `none,x` was meant.
+    const t = fault === Fault.NONE_AND_VALUE ? { ...first, every: false } : first;
+    const written = valuesOf(t, this.#schema);
+    return written === value ? [] : [{ start: at, end: at + value.length, insert: written, reason: fault }];
+  }
+
+  /** Each value that matches nothing on offer, swapped for the nearest that does. */
+  #nearValues(spec: Field<Row>, at: number, value: string): Change[] {
+    if (spec.kind !== "text" && spec.kind !== "enum" && spec.kind !== "flag") return [];
+    const pool = this.#schema.completions(spec.name, this.#vocab).map(([entry]) => entry);
+    if (pool.length === 0) return [];
+    const extra = unquoted(spec);
+    const out: Change[] = [];
+    const spans = separated(value, extra.includes("+") ? "," : ",+");
+    for (const [lo, hi] of spans) {
+      const segment = value.slice(lo, hi);
+      const core = strip(segment);
+      if (core === "" || !whole(core)) continue;
+      const word = stripChars(core, QUOTE);
+      if (casefold(word) === NOTHING || offered(spec, word, pool)) continue;
+      const best = nearest(word, pool);
+      if (best === null) continue;
+      const left = lo + segment.length - lstrip(segment).length;
+      out.push({ start: at + left, end: at + left + core.length, insert: quote(best, extra), reason: "value" });
+    }
+    return out;
+  }
+
+  changes(): Change[] {
+    const out: Change[] = [];
+    let depth = 0;
+    let before = 0;
+    const tokens = lex(normalizeQuotes(this.#source));
+    for (const token of tokens) {
+      const raw = this.#source.slice(token.start, token.end);
+      const faults = this.#faultsIn(token.start, token.end);
+      if (token.body.isFree("OR") || token.body.isFree("|")) {
+        if (faults.has(Fault.DANGLING_OR)) out.push({ start: before, end: token.end, insert: "", reason: Fault.DANGLING_OR });
+        before = token.end;
+        continue;
+      }
+      const [lead, opens] = leads(raw);
+      const closes = closers(raw.slice(lead));
+      depth += opens;
+      const taken = Math.min(closes, depth);
+      depth -= taken;
+      out.push(...this.#token(token.start, raw, lead, closes, closes - taken, faults));
+      before = token.end;
+    }
+    if (depth > 0 && this.#diagnostics.some((d) => d.fault === Fault.UNCLOSED_GROUP)) {
+      const end = this.#source.length;
+      out.push({ start: end, end, insert: ")".repeat(depth), reason: Fault.UNCLOSED_GROUP });
+    }
+    return out.toSorted((a, b) => a.start - b.start || a.end - b.end);
+  }
+}

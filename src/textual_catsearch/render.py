@@ -65,6 +65,19 @@ def _wrapped(value: str) -> str:
     return f"{QUOTE}{value.replace(QUOTE, QUOTE * 2)}{QUOTE}"
 
 
+def values_of[Row](term: Term, schema: Schema[Row]) -> str:
+    """A clause's values as written after its ``key:``, each quoted where it has to be.
+
+    ``none`` leads, so ``tag:horror,none`` and ``tag:none,horror`` write back as one spelling:
+    the flag is a property of the clause and does not sit anywhere among the values.
+    """
+    spec = schema.field(term.field)
+    extra = "" if spec is None else unquoted(spec)
+    return ("+" if term.every else ",").join(
+        (*((NOTHING,) if term.absent else ()), *(quote(v, extra) for v in term.values))
+    )
+
+
 def render[Row](expr: Expr, schema: Schema[Row]) -> str:
     """An expression, written back out in the language it was parsed from.
 
@@ -112,13 +125,7 @@ class _Renderer[Row]:
 
     def _term(self, term: Term) -> str:
         sign = "-" if term.negated else ""
-        spec = self.schema.field(term.field)
-        extra = "" if spec is None else unquoted(spec)
-        # `none` leads, so `tag:horror,none` and `tag:none,horror` write back as one spelling —
-        # the flag is a property of the clause and does not sit anywhere among the values.
-        body = ("+" if term.every else ",").join(
-            (*((NOTHING,) if term.absent else ()), *(quote(v, extra) for v in term.values))
-        )
+        body = values_of(term, self.schema)
         # A path always writes its key out, the bare field included: the bare form has no room
         # for one, and `parent.name:x` written bare would come back asking about this row.
         if term.via or term.field != self.schema.bare:

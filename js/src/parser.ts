@@ -125,7 +125,7 @@ const SINGLE_QUOTED_VALUE = new RegExp(
 );
 
 /** `field:'value'` rewritten to `field:"value"` before lexing, outside double quotes only. */
-function normalizeQuotes(source: string): string {
+export function normalizeQuotes(source: string): string {
   let counted = 0;
   let quotes = 0;
   return source.replaceAll(SINGLE_QUOTED_VALUE, (whole: string, key: string, value: string, at: number) => {

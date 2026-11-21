@@ -54,6 +54,16 @@ Everything below is importable from `textual_catsearch`. The widgets import Text
 .. autoclass:: Suggestion
 ```
 
+## Did you mean
+
+A query with its slips fixed: near-miss keys and values, and each reported slip that has an obvious fix. Each change is one edit to the text as typed: a `textual_catsearch.correct.Change` with `start`, `end`, `insert` and `reason` (`"field"` or `"value"` for a near miss, else the `Fault` it fixes).
+
+```{eval-rst}
+.. autofunction:: correct
+.. autoclass:: Correction
+   :members: spans
+```
+
 ## Editing queries
 
 The transforms behind category tabs: each returns new query text.

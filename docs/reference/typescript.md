@@ -89,6 +89,15 @@ Trees are plain readonly objects tagged by `kind`, built by functions rather tha
 | `separated` | (internal) | split a value on a separator outside quotes, as spans |
 | `Guarded` | `lexer.Guarded` | a value as quoted and free runs, so separators inside quotes are plain characters |
 
+## Did you mean
+
+| export | Python | shape |
+| --- | --- | --- |
+| `correct` | `correct` | `correct(source, schema, vocab?): Correction \| null`: the query with its slips fixed |
+| `Correction` | `Correction` | `{ text, changes, spans }`; `spans` are where each change landed in `text` |
+| `Change` | `correct.Change` | `{ start, end, insert, reason }`, offsets into the text as typed |
+| `Reason` | `correct.Reason` | `"field" \| "value"` for a near miss, or the `Fault` a change fixes |
+
 ## UI
 
 Exported from `catsearch/ui`, which needs a DOM; the guide is [Web search bar](../ui/web.md).

@@ -9,6 +9,7 @@ import { createHash } from "node:crypto";
 import {
   activeSpan,
   apply,
+  correct,
   describe as describeDiagnostic,
   fold,
   lex,
@@ -242,6 +243,21 @@ function parseOp(c: Case): Json {
   };
 }
 
+function correctOp(c: Case): Json {
+  const source = str(c["source"]);
+  const found = correct(source, schema(c), vocabularyOf(nameOf(c)));
+  if (found === null) return null;
+  return {
+    text: found.text,
+    changes: found.changes.map((ch) => ({
+      start: toCodePoints(source, ch.start),
+      end: toCodePoints(source, ch.end),
+      insert: ch.insert,
+      reason: ch.reason,
+    })),
+  };
+}
+
 function suggestOp(c: Case): Json {
   const source = str(c["source"]);
   const name = nameOf(c);
@@ -295,6 +311,7 @@ const OPS: Readonly<Record<string, (c: Case) => Json>> = {
   render: (c) => render(decodeExpr(c["expr"] ?? null), schema(c)),
   quote: (c) => quote(str(c["value"]), typeof c["extra"] === "string" ? c["extra"] : ""),
   suggest: suggestOp,
+  correct: correctOp,
   rank: (c) =>
     rankValues(
       schema(c),

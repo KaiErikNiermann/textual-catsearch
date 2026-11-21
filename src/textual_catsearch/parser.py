@@ -109,7 +109,7 @@ def _reader(unit: Unit | None) -> Callable[[str], tuple[float, float]]:
 _SINGLE_QUOTED_VALUE = re.compile(r"(?<!\S)([A-Za-z][\w.-]*):'([^'\"]*)'(?=\s|$)")
 
 
-def _normalize_quotes(source: str) -> str:
+def normalize_quotes(source: str) -> str:
     """Rewrite ``field:'value'`` to ``field:"value"`` before lexing.
 
     :func:`lex` deliberately gives ``'`` no special meaning — that is what keeps ``Don't Look
@@ -146,7 +146,7 @@ def parse[Row](source: str, schema: Schema[Row], *, empty_as_text: bool = False)
     the name, so a thing actually called "Person: Someone" would come out as "Someone". With
     the flag set it degrades to literal text instead, the same answer an unknown field gets.
     """
-    normalized = _normalize_quotes(source)
+    normalized = normalize_quotes(source)
     items, stray = _items(lex(normalized))
     reader = _Reader(items, schema, empty_as_text=empty_as_text)
     expr = reader.group(closing=False)
@@ -270,7 +270,7 @@ def _items(tokens: Sequence[Token]) -> tuple[tuple[Item, ...], tuple[Diagnostic,
 def open_groups(source: str) -> int:
     """How many groups are still open at the end of ``source``, counted the way :func:`parse`
     counts them — so a ``)`` that would be read as text is not taken for a closer."""
-    items, _ = _items(lex(_normalize_quotes(source)))
+    items, _ = _items(lex(normalize_quotes(source)))
     return sum(1 if i.sym is Sym.OPEN else -1 if i.sym is Sym.CLOSE else 0 for i in items)
 
 

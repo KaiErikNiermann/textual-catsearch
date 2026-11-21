@@ -85,12 +85,19 @@ function written<Row>(expr: Expr, schema: Schema<Row>): readonly [string, number
   }
 }
 
-function renderTerm<Row>(t: Term, schema: Schema<Row>): string {
-  const sign = t.negated ? "-" : "";
+/**
+ * A clause's values as written after its `key:`, each quoted where it has to be. `none` leads,
+ * so `tag:horror,none` and `tag:none,horror` write back as one spelling.
+ */
+export function valuesOf<Row>(t: Term, schema: Schema<Row>): string {
   const spec = schema.field(t.field);
   const extra = spec === undefined ? "" : unquoted(spec);
-  // `none` leads, so `tag:horror,none` and `tag:none,horror` write back as one spelling.
-  const body = [...(t.absent ? [NOTHING] : []), ...t.values.map((v) => quote(v, extra))].join(t.every ? "+" : ",");
+  return [...(t.absent ? [NOTHING] : []), ...t.values.map((v) => quote(v, extra))].join(t.every ? "+" : ",");
+}
+
+function renderTerm<Row>(t: Term, schema: Schema<Row>): string {
+  const sign = t.negated ? "-" : "";
+  const body = valuesOf(t, schema);
   // A path always writes its key out, the bare field included.
   if (t.via.length > 0 || t.field !== schema.bare) return `${sign}${[...t.via, t.field].join(".")}:${body}`;
   const bare = `${sign}${t.values.map((v) => loose(v)).join(",")}`;
