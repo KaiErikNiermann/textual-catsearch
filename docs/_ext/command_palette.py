@@ -61,7 +61,8 @@ FALLBACK_CAPTION = "Pages"
 # (html_context key, label) for the project links appended to the palette.
 PROJECT_LINKS: tuple[tuple[str, str], ...] = (
     ("repo_url", "GitHub repository"),
-    ("release_url", "Releases"),
+    ("release_url", "Release notes"),
+    ("npm_url", "npm package"),
     ("issues_url", "Issue tracker"),
 )
 

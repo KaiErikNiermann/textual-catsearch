@@ -85,22 +85,22 @@ const searchAction = (searchUrl, query) => ({
 const wireSearchBox = (palette) => {
   for (const form of document.querySelectorAll('.sidebar-search-container')) {
     const input = form.querySelector('.sidebar-search');
-    if (!input || form.querySelector('.cs-search-hint')) {
+    if (!input || form.querySelector('.lc-search-hint')) {
       continue;
     }
 
     const hint = document.createElement('span');
-    hint.className = 'cs-search-hint';
+    hint.className = 'lc-search-hint';
     hint.setAttribute('aria-hidden', 'true');
-    for (const key of [IS_APPLE ? 'Cmd' : 'Ctrl', 'K']) {
+    for (const key of [IS_APPLE ? '⌘' : 'CTRL', 'K']) {
       if (hint.childElementCount > 0) {
         const plus = document.createElement('span');
-        plus.className = 'cs-kbd-plus';
+        plus.className = 'lc-kbd-plus';
         plus.textContent = '+';
         hint.append(plus);
       }
       const kbd = document.createElement('kbd');
-      kbd.className = 'cs-kbd';
+      kbd.className = 'lc-kbd';
       kbd.textContent = key;
       hint.append(kbd);
     }
