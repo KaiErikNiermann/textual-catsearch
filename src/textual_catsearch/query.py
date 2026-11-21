@@ -55,6 +55,8 @@ class Fault(enum.StrEnum):
     INVALID_VALUE = "invalid-value"  # `re:(a)\1` — a value its field's own check turned down
     MIXED_LIST = "mixed-list"  # `tag:a,b+c` — any-of and all-of in one list; `+` read as text
     NONE_AND_VALUE = "none-and-value"  # `tag:none+horror` — nothing and something at once
+    EMPTY_ITEM = "empty-item"  # `tag:a,`, `tag:a,,b`, `tag:a + -b` — an item with nothing in it
+    PARTLY_QUOTED = "partly-quoted"  # `tag:a"b"c` — quotes inside a value, read as one value
 
 
 @dataclass(frozen=True, slots=True)
@@ -100,6 +102,8 @@ WORDING: dict[Fault, str] = {
     Fault.INVALID_VALUE: "{text}: {reason}",
     Fault.MIXED_LIST: "{text}: , and + in one list — group them: (key:a,b) key:c+d",
     Fault.NONE_AND_VALUE: "{text}: none and a value at once — matches nothing",
+    Fault.EMPTY_ITEM: "{text}: an empty item in the list — left out",
+    Fault.PARTLY_QUOTED: "{text}: quotes inside a value — read as one value",
     Fault.TOO_NESTED: f"more than {MAX_GROUPS} nested groups — the rest read as text",
 }
 

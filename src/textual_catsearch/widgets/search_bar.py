@@ -48,7 +48,9 @@ OPEN_WHILE_TYPING = frozenset({Fault.UNCLOSED_QUOTE, Fault.UNCLOSED_GROUP})
 """Faults every quote or group has until it is closed: not worth marking while still at the end."""
 
 
-def settled(diagnostics: tuple[Diagnostic, ...], caret: int, typed: int) -> tuple[Diagnostic, ...]:
+def settled(
+    diagnostics: tuple[Diagnostic, ...], caret: int, typed: int, text: str | None = None
+) -> tuple[Diagnostic, ...]:
     """The diagnostics that are not just the text still being typed.
 
     ``kind:`` is an empty value for exactly as long as the caret sits after its colon, and every
@@ -56,6 +58,10 @@ def settled(diagnostics: tuple[Diagnostic, ...], caret: int, typed: int) -> tupl
     keystroke, so a span ending at the caret, an open quote or group while the caret is at the
     end, and anything in the previewed completion rather than the typed text are left out.
     When the bar is not focused nothing is being typed: pass a caret past the end (``typed + 1``).
+
+    With ``text``, a list's empty last item is still being typed too while only spaces lie
+    between it and a caret at the end: ``genre:a, `` is waiting for its next value. An empty
+    item further in (``genre:a,,b``) is a slip, and is marked.
     """
     return tuple(
         d
@@ -63,6 +69,13 @@ def settled(diagnostics: tuple[Diagnostic, ...], caret: int, typed: int) -> tupl
         if d.end <= typed
         and d.end != caret
         and not (d.fault in OPEN_WHILE_TYPING and caret == typed)
+        and not (
+            d.fault is Fault.EMPTY_ITEM
+            and text is not None
+            and caret == typed
+            and not text[d.end : caret].strip()
+            and text[d.start : d.end].rstrip()[-1:] in (",", "+")
+        )
     )
 
 
@@ -186,7 +199,7 @@ class SearchBar[Row](Widget):
         """What the bar marks: the parse's diagnostics, less what is still being typed."""
         typed = len(self._input.value)
         caret = self._input.cursor_position if self._input.has_focus else typed + 1
-        return settled(self.parsed.diagnostics, caret, typed)
+        return settled(self.parsed.diagnostics, caret, typed, self._input.value)
 
     # --- what the bar means --------------------------------------------------------------
     @property

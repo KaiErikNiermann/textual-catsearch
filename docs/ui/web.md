@@ -91,7 +91,7 @@ Nothing is previewed for an empty value (`format:`, `genre:drama, `), where the 
 
 ## Notices
 
-The line under the bar names the diagnostic under the caret, else every distinct one, as `query.notice` words them (`nope: not a field — searched as text`). It and the underline leave out what is still being typed: a span that ends at the caret, and an open quote or bracket while the caret is at the end. In strip mode the strip takes the line while it has completions. `bar.diagnostics` gives what is marked.
+The line under the bar names the diagnostic under the caret, else every distinct one, as `query.notice` words them (`nope: not a field — searched as text`). It and the underline leave out what is still being typed: a span that ends at the caret, an open quote or bracket while the caret is at the end, and a list waiting for its next value (`genre:a, ` with the caret after the space). An empty item further in (`genre:a,,b`) is a slip, and is marked. In strip mode the strip takes the line while it has completions. `bar.diagnostics` gives what is marked.
 
 ## Category tabs
 

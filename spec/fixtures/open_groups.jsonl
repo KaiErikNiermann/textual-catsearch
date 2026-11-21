@@ -751,6 +751,8 @@
 {"case": {"op": "open_groups", "source": "genre:horror -is:watched"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "1/3"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:u "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:horror,, gore "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "empty-item"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:movie genre:horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "ctrl+backspace"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "enter"}, "expect": 0}

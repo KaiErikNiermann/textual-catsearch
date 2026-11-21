@@ -72,9 +72,18 @@ const OPEN_WHILE_TYPING: ReadonlySet<Fault> = new Set([Fault.UNCLOSED_QUOTE, Fau
  * is unclosed until its `)` is typed. Marking those would flash a warning on every keystroke, so
  * a span ending at the caret, and an open quote or group while the caret is at the end, are left
  * out. `typed` is the text's length; when nobody is typing, pass a caret past it (`typed + 1`).
+ * With `text`, a list's empty last item is still being typed too while only spaces lie between it
+ * and a caret at the end: `genre:a, ` is waiting for its next value. An empty item further in
+ * (`genre:a,,b`) is a slip, and is marked.
  */
-export function settled(diagnostics: readonly Diagnostic[], caret: number, typed: number): Diagnostic[] {
-  return diagnostics.filter((d) => d.end <= typed && d.end !== caret && !(caret === typed && OPEN_WHILE_TYPING.has(d.fault)));
+export function settled(diagnostics: readonly Diagnostic[], caret: number, typed: number, text?: string): Diagnostic[] {
+  const waiting = (d: Diagnostic): boolean =>
+    d.fault === Fault.EMPTY_ITEM &&
+    text !== undefined &&
+    caret === typed &&
+    strip(text.slice(d.end, caret)) === "" &&
+    /[,+]$/u.test(rstrip(text.slice(d.start, d.end)));
+  return diagnostics.filter((d) => d.end <= typed && d.end !== caret && !(caret === typed && OPEN_WHILE_TYPING.has(d.fault)) && !waiting(d));
 }
 
 /**

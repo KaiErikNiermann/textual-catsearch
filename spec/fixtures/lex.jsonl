@@ -159,7 +159,7 @@
 {"case": {"op": "lex", "source": "held"}, "expect": [{"end": 4, "runs": [["held", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Se7en"}, "expect": [{"end": 5, "runs": [["Se7en", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Person: Someone"}, "expect": [{"end": 7, "runs": [["Person:", false]], "start": 0}, {"end": 15, "runs": [["Someone", false]], "start": 8}]}
-{"case": {"op": "lex", "source": "\"\""}, "expect": [{"end": 2, "runs": [], "start": 0}]}
+{"case": {"op": "lex", "source": "\"\""}, "expect": [{"end": 2, "runs": [["", true]], "start": 0}]}
 {"case": {"op": "lex", "source": "\""}, "expect": [{"end": 1, "runs": [], "start": 0}]}
 {"case": {"op": "lex", "source": ":::"}, "expect": [{"end": 3, "runs": [[":::", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "year:abc"}, "expect": [{"end": 8, "runs": [["year:abc", false]], "start": 0}]}
@@ -751,6 +751,8 @@
 {"case": {"op": "lex", "source": "genre:horror -is:watched"}, "expect": [{"end": 12, "runs": [["genre:horror", false]], "start": 0}, {"end": 24, "runs": [["-is:watched", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "1/3"}, "expect": [{"end": 3, "runs": [["1/3", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "is:u "}, "expect": [{"end": 4, "runs": [["is:u", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "genre:horror,, gore "}, "expect": [{"end": 19, "runs": [["genre:horror,,", false], ["gore", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "empty-item"}, "expect": [{"end": 10, "runs": [["empty-item", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "kind:movie genre:horror"}, "expect": [{"end": 10, "runs": [["kind:movie", false]], "start": 0}, {"end": 23, "runs": [["genre:horror", false]], "start": 11}]}
 {"case": {"op": "lex", "source": "ctrl+backspace"}, "expect": [{"end": 14, "runs": [["ctrl+backspace", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "enter"}, "expect": [{"end": 5, "runs": [["enter", false]], "start": 0}]}

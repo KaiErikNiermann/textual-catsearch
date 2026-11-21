@@ -423,7 +423,8 @@ function named<Row>(
   via: readonly string[],
 ): ReadClause {
   const [split, every, mixed] = listOf(value, spec);
-  const pieces = split.map((p) => p.strip()).filter((p) => p.text.length > 0);
+  const items = split.map((p) => p.strip());
+  const pieces = items.filter((p) => p.text.length > 0);
   if (pieces.length === 0) {
     // `kind:` mid-typing constrains nothing, unless the string names something.
     const kept = emptyAsText ? term(schema.bare, { values: [body], negated }) : null;
@@ -432,7 +433,26 @@ function named<Row>(
   const absent = pieces.some((p) => saysNothing(p));
   const keptValues = pieces.filter((p) => !saysNothing(p)).map((p) => p.text);
   const made = typedTerm(spec, keptValues, negated, absent, via, every);
-  return { term: made, faults: noticedAbout(token, spec, pieces, made, body, mixed) };
+  return { term: made, faults: [...noticedAbout(token, spec, pieces, made, body, mixed), ...misspelt(token, split, pieces, body)] };
+}
+
+/**
+ * What the list's spelling lost or bent, said rather than done quietly: an empty item
+ * (`tag:a,`, `tag:a,,b`, the `+` left over in `tag:a + -b`) is left out, and a value with quotes
+ * inside it (`tag:a"b"c`) is read as one value. A doubled quote inside quotes is the escape.
+ */
+function misspelt(token: Token, items: readonly Guarded[], pieces: readonly Guarded[], body: string): Diagnostic[] {
+  const found: Diagnostic[] = [];
+  if (pieces.length < items.length) found.push(diagnostic(Fault.EMPTY_ITEM, body, token.start, token.end));
+  // `items` as split, before stripping, which drops an empty quoted run at an edge: the only
+  // trace of the `""` in `""+`.
+  if (items.some((item) => item.strip().text !== "" && partlyQuoted(item))) found.push(diagnostic(Fault.PARTLY_QUOTED, body, token.start, token.end));
+  return found;
+}
+
+/** Is part of this value quoted and part not (`a"b"c`, `"a"b`, `a""b`)? */
+function partlyQuoted(piece: Guarded): boolean {
+  return piece.runs.some(([, quoted]) => quoted) && piece.runs.some(([text, quoted]) => text !== "" && !quoted);
 }
 
 /**

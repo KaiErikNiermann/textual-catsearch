@@ -580,7 +580,7 @@ export class SearchBar<Row> {
     const query = parse(text, this.#schema);
     // Nobody is typing: a caret past the end, so nothing counts as still being typed.
     const at = typing ? caret : text.length + 1;
-    const marks = this.#draws.diagnostics ? settled(query.diagnostics, at, text.length) : [];
+    const marks = this.#draws.diagnostics ? settled(query.diagnostics, at, text.length, text) : [];
     const pieces = paint(text, this.#schema, { diagnostics: query.diagnostics, editing: typing ? caret : null, marks: marks.map((d) => [d.start, d.end] as const) });
     this.editor.replaceChildren(...pieces.map((piece) => this.#node(piece)));
     this.#paintGhost();
@@ -673,7 +673,7 @@ export class SearchBar<Row> {
   /** What the bar marks: the parse's diagnostics, less what is still being typed. */
   get diagnostics(): Diagnostic[] {
     const text = this.text;
-    return settled(parse(text, this.#schema).diagnostics, this.#focused() ? this.#caret() : text.length + 1, text.length);
+    return settled(parse(text, this.#schema).diagnostics, this.#focused() ? this.#caret() : text.length + 1, text.length, text);
   }
 
   /** The completions on offer (or being walked by Tab), and which is highlighted. */

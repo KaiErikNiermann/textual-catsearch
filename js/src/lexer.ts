@@ -251,7 +251,8 @@ function scan(source: string, from: number): readonly [Guarded, number] {
         i += 2;
         continue;
       }
-      if (chars) {
+      // A closing quote keeps its run even when empty: `a""b` was quoted, and only the run says so.
+      if (chars || quoted) {
         runs.push([chars, quoted]);
         chars = "";
       }

@@ -198,6 +198,18 @@ async def test_an_empty_value_previews_nothing(typed: str) -> None:
         assert bar.value == typed
 
 
+async def test_a_list_waiting_for_its_next_value_is_not_marked() -> None:
+    """`genre:horror, ` is mid-typing; `genre:horror,, x ` has a slip in it, and says so."""
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "genre:horror, ")
+        assert bar.diagnostics == ()
+        bar = await _type(pilot, "genre:horror,, gore ")
+        # What `diagnostics` holds is what the bar underlines; the hint line shows the
+        # candidates for the new token first, as it always does.
+        assert [d.fault.value for d in bar.diagnostics] == ["empty-item"]
+
+
 async def test_leaving_the_bar_commits_the_preview() -> None:
     """The tail stops being painted on blur, so the filter must stop being invisible."""
     app = Browse()

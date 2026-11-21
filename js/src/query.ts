@@ -30,6 +30,8 @@ export const Fault = {
   INVALID_VALUE: "invalid-value",
   MIXED_LIST: "mixed-list",
   NONE_AND_VALUE: "none-and-value",
+  EMPTY_ITEM: "empty-item",
+  PARTLY_QUOTED: "partly-quoted",
 } as const;
 
 export type Fault = (typeof Fault)[keyof typeof Fault];
@@ -62,6 +64,8 @@ export const WORDING: Readonly<Record<Fault, (d: Diagnostic) => string>> = {
   [Fault.INVALID_VALUE]: (d) => `${d.text}: ${d.reason}`,
   [Fault.MIXED_LIST]: (d) => `${d.text}: , and + in one list — group them: (key:a,b) key:c+d`,
   [Fault.NONE_AND_VALUE]: (d) => `${d.text}: none and a value at once — matches nothing`,
+  [Fault.EMPTY_ITEM]: (d) => `${d.text}: an empty item in the list — left out`,
+  [Fault.PARTLY_QUOTED]: (d) => `${d.text}: quotes inside a value — read as one value`,
   [Fault.TOO_NESTED]: () => `more than ${MAX_GROUPS} nested groups — the rest read as text`,
 };
 

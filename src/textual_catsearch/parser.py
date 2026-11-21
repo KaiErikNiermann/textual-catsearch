@@ -454,7 +454,8 @@ def _named[Row](
 ) -> _Read:
     """A clause whose field was recognised — what its values came to, and what was lost."""
     split, every, mixed = _list_of(value, spec)
-    pieces = tuple(piece for piece in (p.strip() for p in split) if piece.text)
+    items = tuple(p.strip() for p in split)
+    pieces = tuple(piece for piece in items if piece.text)
     if not pieces:
         # `kind:` mid-typing constrains nothing — unless the string names something, where
         # dropping it would eat a word out of the name. See :func:`parse`.
@@ -463,7 +464,34 @@ def _named[Row](
     absent = any(_says_nothing(piece) for piece in pieces)
     kept_values = tuple(piece.text for piece in pieces if not _says_nothing(piece))
     term = _typed_term(spec, kept_values, negated=negated, absent=absent, via=via, every=every)
-    return _Read(term, _noticed_about(token, spec, pieces, term, body, mixed=mixed))
+    found = _noticed_about(token, spec, pieces, term, body, mixed=mixed)
+    return _Read(term, (*found, *_misspelt(token, split, pieces, body)))
+
+
+def _misspelt(
+    token: Token, items: Sequence[Guarded], pieces: Sequence[Guarded], body: str
+) -> tuple[Diagnostic, ...]:
+    # `items` as split, before stripping: stripping drops an empty quoted run at an edge, the
+    # only trace of the `""` in `""+`.
+    """What the list's spelling lost or bent, said rather than done quietly.
+
+    An empty item (``tag:a,``, ``tag:a,,b``, the ``+`` left over in ``tag:a + -b``) is left out,
+    and a value with quotes inside it (``tag:a"b"c``) is read as one value, ``abc``: both are
+    the reading most likely meant, and both are reported, so a slip never changes a query
+    without a word. A doubled quote inside quotes is the language's escape, not a slip.
+    """
+    found: list[Diagnostic] = []
+    if len(pieces) < len(items):
+        found.append(Diagnostic(Fault.EMPTY_ITEM, body, token.start, token.end))
+    if any(_partly_quoted(item) for item in items if item.strip().text):
+        found.append(Diagnostic(Fault.PARTLY_QUOTED, body, token.start, token.end))
+    return tuple(found)
+
+
+def _partly_quoted(piece: Guarded) -> bool:
+    """Is part of this value quoted and part not (``a"b"c``, ``"a"b``, ``a""b``)?"""
+    quoted = any(guarded for _, guarded in piece.runs)
+    return quoted and any(text and not guarded for text, guarded in piece.runs)
 
 
 def _list_of[Row](value: Guarded, spec: Field[Row]) -> tuple[tuple[Guarded, ...], bool, bool]:

@@ -175,6 +175,22 @@ describe("settled", () => {
     expect(settled([d(Fault.UNCLOSED_QUOTE, 3)], 4, 4)).toEqual([]);
   });
 
+  it("holds back a list's empty last item while the caret waits after it, and no other", () => {
+    for (const [text, held] of [
+      ["genre:a,", true],
+      ["genre:a, ", true],
+      ["genre:a +  ", true],
+      ["genre:a,,b ", false],
+      ["genre:,a ", false],
+    ] as const) {
+      const { diagnostics } = parse(text, CATALOG);
+      expect(diagnostics.map((x) => x.fault)).toEqual([Fault.EMPTY_ITEM]);
+      expect(settled(diagnostics, text.length, text.length, text), text).toHaveLength(held ? 0 : 1);
+      // Once nobody is typing, it is marked whatever it is.
+      expect(settled(diagnostics, text.length + 1, text.length, text)).toHaveLength(1);
+    }
+  });
+
   it("keeps everything once nobody is typing", () => {
     const text = "kind: (x";
     const all = parse(text, CATALOG).diagnostics;

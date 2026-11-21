@@ -751,6 +751,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "genre:horror -is:watched"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "1/3"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "is:u "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:horror,, gore "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "empty-item"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:movie genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "enter"}, "expect": []}
@@ -1720,6 +1722,8 @@
 {"case": {"op": "match", "schema": "units", "source": "genre:horror -is:watched"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "1/3"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "is:u "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:horror,, gore "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "empty-item"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:movie genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "enter"}, "expect": []}
@@ -2681,6 +2685,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "genre:horror -is:watched"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "1/3"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "is:u "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:horror,, gore "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "empty-item"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:movie genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "enter"}, "expect": []}

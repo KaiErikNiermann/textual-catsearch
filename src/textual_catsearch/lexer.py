@@ -239,7 +239,9 @@ def _scan(source: str, i: int) -> tuple[Guarded, int]:
                 chars.append(QUOTE)
                 i += 2
                 continue
-            if chars:
+            # A closing quote keeps its run even when empty: `a""b` was quoted, and only the
+            # run says so (see `Fault.PARTLY_QUOTED`).
+            if chars or quoted:
                 runs.append(("".join(chars), quoted))
                 chars = []
             quoted = not quoted
