@@ -245,7 +245,8 @@ function parseOp(c: Case): Json {
 
 function correctOp(c: Case): Json {
   const source = str(c["source"]);
-  const found = correct(source, schema(c), vocabularyOf(nameOf(c)));
+  const caret = typeof c["caret"] === "number" ? toUnits(source, c["caret"]) : null;
+  const found = correct(source, schema(c), vocabularyOf(nameOf(c)), caret);
   if (found === null) return null;
   return {
     text: found.text,

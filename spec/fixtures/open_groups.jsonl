@@ -743,6 +743,10 @@
 {"case": {"op": "open_groups", "source": " is on screen"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "key"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "ok"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "did you mean genre:horror?"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:horror "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "did you mean"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "gnere:horror kind:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Sinners"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Weapons"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Dune"}, "expect": 0}
@@ -773,6 +777,9 @@
 {"case": {"op": "open_groups", "source": "w"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u6f22"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "e\u0301"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "gnere:horror "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "gnere:horr"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "gnere:horror ki"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "bar"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "rows"}, "expect": 0}
 {"case": {"op": "open_groups", "source": ".catsearch--hint"}, "expect": 0}

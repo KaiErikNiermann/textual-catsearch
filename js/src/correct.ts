@@ -7,7 +7,7 @@
  * it. A `,` and `+` mixed in one list gets no correction. Offsets are UTF-16 code units.
  */
 
-import { QUOTE, lex, separated } from "./lexer.ts";
+import { QUOTE, activeSpan, lex, separated } from "./lexer.ts";
 import { normalizeQuotes, parse, stepped } from "./parser.ts";
 import { Fault, NOTHING } from "./query.ts";
 import { quote, valuesOf } from "./render.ts";
@@ -37,9 +37,32 @@ export interface Correction {
 const REWRITTEN: readonly Fault[] = [Fault.NONE_AND_VALUE, Fault.EMPTY_ITEM, Fault.PARTLY_QUOTED, Fault.RESERVED];
 const KEY = /^\w[\w-]*$/u;
 
-/** The query with its slips fixed, or `null` when there is nothing to fix. */
-export function correct<Row>(source: string, schema: Schema<Row>, vocab: Vocabulary | null = null): Correction | null {
-  return applied(source, new Reader(source, schema, vocab ?? new Vocabulary()).changes());
+/**
+ * The query with its slips fixed, or `null` when there is nothing to fix. `caret` is where
+ * someone is typing, for a bar: a change in the clause under it waits until the clause is done,
+ * and so does the close of something still open only spaces before a caret at the end
+ * (`kind:tv OR `, `genre:a, `, `(kind:tv`). A finished clause's own fix shows at once.
+ */
+export function correct<Row>(
+  source: string,
+  schema: Schema<Row>,
+  vocab: Vocabulary | null = null,
+  caret: number | null = null,
+): Correction | null {
+  const changes = new Reader(source, schema, vocab ?? new Vocabulary()).changes();
+  return applied(source, caret === null ? changes : changes.filter((c) => !typing(source, caret, c)));
+}
+
+/** What a query still being typed has open at its end, rather than wrong. */
+const STILL_OPEN: ReadonlySet<Reason> = new Set([Fault.DANGLING_OR, Fault.EMPTY_ITEM, Fault.UNCLOSED_GROUP, Fault.UNCLOSED_QUOTE]);
+
+/** Is `change` about what is still being typed at `caret`? */
+function typing(source: string, caret: number, change: Change): boolean {
+  const [start, end] = activeSpan(source, caret);
+  if (start === end && caret !== source.length) return false;
+  const inClause = change.start <= end && start <= change.end;
+  const trailing = caret === source.length && STILL_OPEN.has(change.reason) && strip(source.slice(change.end, caret)) === "";
+  return inClause || trailing;
 }
 
 /**

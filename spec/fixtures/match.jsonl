@@ -743,6 +743,10 @@
 {"case": {"op": "match", "schema": "catalog", "source": " is on screen"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "key"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "ok"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "did you mean genre:horror?"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "did you mean"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Dune"}, "expect": []}
@@ -773,6 +777,9 @@
 {"case": {"op": "match", "schema": "catalog", "source": "w"}, "expect": [2]}
 {"case": {"op": "match", "schema": "catalog", "source": "\u6f22"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "e\u0301"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "gnere:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "gnere:horr"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": ".catsearch--hint"}, "expect": []}
@@ -1714,6 +1721,10 @@
 {"case": {"op": "match", "schema": "units", "source": " is on screen"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "key"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "ok"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "did you mean genre:horror?"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "did you mean"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Dune"}, "expect": []}
@@ -1744,6 +1755,9 @@
 {"case": {"op": "match", "schema": "units", "source": "w"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u6f22"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "e\u0301"}, "expect": [1, 2]}
+{"case": {"op": "match", "schema": "units", "source": "gnere:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "gnere:horr"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": ".catsearch--hint"}, "expect": []}
@@ -2677,6 +2691,10 @@
 {"case": {"op": "match", "schema": "dynamic", "source": " is on screen"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "key"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "ok"}, "expect": [1]}
+{"case": {"op": "match", "schema": "dynamic", "source": "did you mean genre:horror?"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "did you mean"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Dune"}, "expect": []}
@@ -2707,6 +2725,9 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "w"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u6f22"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "e\u0301"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "gnere:horr"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": ".catsearch--hint"}, "expect": []}

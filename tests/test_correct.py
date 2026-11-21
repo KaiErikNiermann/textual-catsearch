@@ -134,3 +134,25 @@ def test_a_query_with_nothing_to_report_gets_no_slip_fixed(source: str) -> None:
         return
     found = correct(source, SCHEMA, VOCAB)
     assert found is None or all(c.reason in ("field", "value") for c in found.changes)
+
+
+@pytest.mark.parametrize(
+    ("source", "caret", "text"),
+    [
+        ("genre:horor", 11, None),  # the clause being typed waits
+        ("genre:horor", None, "genre:horror"),  # nobody typing: offered
+        ("genre:horo", None, None),  # two edits from horror, past the limit for four letters
+        ("gnere:horror ", 13, "genre:horror "),  # a finished clause's fix shows at once
+        ("gnere:horror kin", 16, "genre:horror kin"),  # only the clause at the caret waits
+        ("kind:tv OR ", 11, None),  # an OR waiting for its alternative
+        ("genre:horror, ", 14, None),  # a list waiting for its next value
+        ("(kind:tv", 8, None),  # a group still open
+        ("(kind:tv", None, "(kind:tv)"),
+        ("gnere:horror", 3, None),  # a caret inside the clause: it is being edited
+    ],
+)
+def test_a_bar_typing_at_the_caret_is_left_alone(
+    source: str, caret: int | None, text: str | None
+) -> None:
+    found = correct(source, SCHEMA, VOCAB, caret)
+    assert (found.text if found else None) == text

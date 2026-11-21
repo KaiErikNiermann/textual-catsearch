@@ -743,6 +743,10 @@
 {"case": {"op": "lex", "source": " is on screen"}, "expect": [{"end": 3, "runs": [["is", false]], "start": 1}, {"end": 6, "runs": [["on", false]], "start": 4}, {"end": 13, "runs": [["screen", false]], "start": 7}]}
 {"case": {"op": "lex", "source": "key"}, "expect": [{"end": 3, "runs": [["key", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "ok"}, "expect": [{"end": 2, "runs": [["ok", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "did you mean genre:horror?"}, "expect": [{"end": 3, "runs": [["did", false]], "start": 0}, {"end": 7, "runs": [["you", false]], "start": 4}, {"end": 12, "runs": [["mean", false]], "start": 8}, {"end": 26, "runs": [["genre:horror?", false]], "start": 13}]}
+{"case": {"op": "lex", "source": "genre:horror "}, "expect": [{"end": 12, "runs": [["genre:horror", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "did you mean"}, "expect": [{"end": 3, "runs": [["did", false]], "start": 0}, {"end": 7, "runs": [["you", false]], "start": 4}, {"end": 12, "runs": [["mean", false]], "start": 8}]}
+{"case": {"op": "lex", "source": "gnere:horror kind:"}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}, {"end": 18, "runs": [["kind:", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "Dir Sinners"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 11, "runs": [["Sinners", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "Dir Weapons"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 11, "runs": [["Weapons", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "Dir Dune"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 8, "runs": [["Dune", false]], "start": 4}]}
@@ -773,6 +777,9 @@
 {"case": {"op": "lex", "source": "w"}, "expect": [{"end": 1, "runs": [["w", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u6f22"}, "expect": [{"end": 1, "runs": [["\u6f22", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "e\u0301"}, "expect": [{"end": 2, "runs": [["e\u0301", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "gnere:horror "}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "gnere:horr"}, "expect": [{"end": 10, "runs": [["gnere:horr", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "gnere:horror ki"}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}, {"end": 15, "runs": [["ki", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "bar"}, "expect": [{"end": 3, "runs": [["bar", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "rows"}, "expect": [{"end": 4, "runs": [["rows", false]], "start": 0}]}
 {"case": {"op": "lex", "source": ".catsearch--hint"}, "expect": [{"end": 16, "runs": [[".catsearch--hint", false]], "start": 0}]}

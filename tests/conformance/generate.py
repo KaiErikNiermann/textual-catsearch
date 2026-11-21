@@ -49,6 +49,8 @@ def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
             yield "parse", {"op": "parse", "schema": name, "source": source, "emptyAsText": True}
         yield "match", {"op": "match", "schema": name, "source": source}
         yield "correct", {"op": "correct", "schema": name, "source": source}
+        for caret in _cursors(source)[1:]:  # as a bar asks while someone types there
+            yield "correct", {"op": "correct", "schema": name, "source": source, "caret": caret}
         for cursor in _cursors(source):
             yield "suggest", {"op": "suggest", "schema": name, "source": source, "cursor": cursor}
         if name == "catalog":

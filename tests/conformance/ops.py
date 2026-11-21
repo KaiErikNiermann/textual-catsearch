@@ -217,7 +217,7 @@ def _quote(case: Case) -> Json:
 
 
 def _correct(case: Case) -> Json:
-    found = correct(case["source"], schema(_name(case)), vocabulary(_name(case)))
+    found = correct(case["source"], schema(_name(case)), vocabulary(_name(case)), case.get("caret"))
     if found is None:
         return None
     return {

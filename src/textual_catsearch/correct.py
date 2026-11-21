@@ -24,7 +24,7 @@ from collections.abc import Sequence
 from dataclasses import dataclass, replace
 from typing import Final, Literal
 
-from textual_catsearch.lexer import QUOTE, lex, separated
+from textual_catsearch.lexer import QUOTE, active_span, lex, separated
 from textual_catsearch.parser import (
     normalize_quotes,
     parse,
@@ -89,10 +89,39 @@ class Correction:
 
 
 def correct[Row](
-    source: str, schema: Schema[Row], vocab: Vocabulary | None = None
+    source: str, schema: Schema[Row], vocab: Vocabulary | None = None, caret: int | None = None
 ) -> Correction | None:
-    """The query with its slips fixed, or ``None`` when there is nothing to fix."""
-    return applied(source, _Reader(source, schema, vocab or Vocabulary()).changes())
+    """The query with its slips fixed, or ``None`` when there is nothing to fix.
+
+    ``caret`` is where someone is typing, for a bar: a change in the clause under it waits
+    until the clause is done, and so does the close of something still open only spaces
+    before a caret at the end (``kind:tv OR ``, ``genre:a, ``, ``(kind:tv``), so ``genre:horo``
+    is not corrected on its way to ``horror``. A finished clause's own fix shows at once.
+    """
+    changes = _Reader(source, schema, vocab or Vocabulary()).changes()
+    if caret is not None:
+        changes = tuple(c for c in changes if not _typing(source, caret, c))
+    return applied(source, changes)
+
+
+# What a query still being typed has open at its end, rather than wrong.
+_STILL_OPEN: Final[frozenset[Reason]] = frozenset(
+    {Fault.DANGLING_OR, Fault.EMPTY_ITEM, Fault.UNCLOSED_GROUP, Fault.UNCLOSED_QUOTE}
+)
+
+
+def _typing(source: str, caret: int, change: Change) -> bool:
+    """Is ``change`` about what is still being typed at ``caret``?"""
+    start, end = active_span(source, caret)
+    if start == end and caret != len(source):
+        return False
+    in_clause = change.start <= end and start <= change.end
+    trailing = (
+        caret == len(source)
+        and change.reason in _STILL_OPEN
+        and not source[change.end : caret].strip()
+    )
+    return in_clause or trailing
 
 
 def applied(source: str, changes: Sequence[Change]) -> Correction | None:
