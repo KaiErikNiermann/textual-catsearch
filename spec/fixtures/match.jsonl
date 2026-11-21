@@ -781,190 +781,192 @@
 {"case": {"op": "match", "schema": "catalog", "source": "link"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:\"\ud55c\uad6d\uc5b4\",'Dune' a OR 2717 OR !platform:\"Two)dune\" genre:\"level\",dune,\u0411\u0440\u0430\u0442 \"odyssey=us\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-(!state:'\u2028')\ttheme:steam,>=2780,/api\t'<271'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "director:\ud835\udfd9\ud835\udfda,'<2168' -(-())"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "cast:\u0411\u0440\u0430\u0442,Sci-Fi\"body horror,\u85ac\u5c4b:Part\ttheme:\"Part+\"Part\"\ttheme:\"<733,\"156..2776\",\"horror\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.actor:\"\u03c2 title:1s OR !cafe\tkind:403..1921\ttitle:\"Two,22h,\"\u01c5\thorror=OR OR year:\"Dune,>1266 season:\"dune(Two"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "director:\ud835\udfd9\ud835\udfda+'<2168' -(-())"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "cast:\u0411\u0440\u0430\u0442,Sci-Fi\"body horror,\u85ac\u5c4b:Part\ttheme:\"Part ,\"Part\"\ttheme:\"<733+\"156..2776\"+\"horror\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.actor:\"\u03c2\ttheme:\"947\" OR PREQUEL-OF.ACTORS:Sci-Fi\t-x:\"1921..2684\"\ttitle:\"Two,22h,\"\u01c5\thorror=OR OR year:\"Dune,>1266 season:\"dune(Two"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-("}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\"1795..1722 !'Dune'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "2635 -actors:us kind:<813+'\uff11\uff12'  !<1916 OR year:1176,\"x\",\"\u13a0\t2171..2307\tSci-Fi OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(!'37x'\tprequel-of.nope:\"58h\tgenre:\"\u0639\u0631\u0628\u064a\" OR !kind:\uff09\tsequel-of.platform:\"2114\"\ttheme:2313 actors:>=1781 54x)\t-state:us+or\t\"\u0663\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.genre:\"<914\"  prequel-of.cast:\">=2943\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-((\"OR\") -'2573' state:OR)"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "season:'Stra\u00dfe',\"1608..2771,\"\u85ac\u5c4b\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "title:\"1401..2987\",1550\tprequel-of.name:'dune'  prequel-of.state:\"974..2190\"  !\"841\" OR -prequel-of.actor:DE OR !actors:/api OR person:'Stra\u00dfe','1247',\"DE\" !\"Sci-Fi state:\"\ufb01 -()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "56s"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "pre\u30f1\u30f4\u30a1quel-of.season:1267"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "name:\u30f1\u30f4\u30a1 horror|odyssey 'steam' name:\"Part\" Dune OR a a OR !sequel-of.cast:\"354..1618,'<598' OR a 'body horror'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(() \"1286..2223 nope:>1097,\"2636..462\")"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "x:'2913..1349'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-on:body horror,\"500\" name:\"Sci-Fi,'10' () sequel-of.x:\"1897..28\u03c250 OR none\t'a'\t-TITLE:17h,<1065 OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "is:1573..2126,>557 \"Chalamet-NONE !theme:\"1923,a_Dune"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "2635 -actors:us kind:<813 ,'\uff11\uff12'  !<1916 OR ACTOR:\"caf\u00e9\tprequel-of.tag:'799..2136'\t!genre:x,>2174 OR title:887..1190 ,19m ,74s\t!\"OR\tplatform:<1733"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "desert\t-()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "actors:>=1781\t54x\t-(-title:none#level+ \"557+ cafe  X:'2346..756'+'7x'+\"cafe  name:'\ud55c\uad6d\uc5b4') OR -(20 -name:'2124..1591' state:OR)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "season:'Stra\u00dfe'+ 1608..2771+ \"\u85ac\u5c4b\" ((prequel-of.title:a\ta)\tprequel-of.name:'dune'  prequel-of.state:\"974..2190\"  !\"841\" OR -prequel-of.actor:DE)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "director:Part, 54m a OR '\u2028'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "state:\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "year:56s director:\"2230  b OR x:reacher  horror|odyssey  director:'steam' 1251 a OR a OR a OR !sequel-of.cast:\"354..1618,'<598' (-'2038..870')"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "OR:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!state:'2110' -name:'10' () sequel-of.x:\"1897..2850 OR none\t'a'\t\u03c2-TITLE:17h+<1065 OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "is:1573..2126,>557 \"Chalamet-NONE !theme:\"1923, a_Dune"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "()  prequel-of.director:\"69m\"  ()"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-\"us\"\"x\","}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "-(nope:\u201d prequel-of.theme:\u202e)\t!season:445 1947 OR !actors:e\u0301\u0301\t\"2785\" OR platform:body horror'caf\u00e9 \">2568 -35x  Sci-Fi,us  actor:651..1744"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "!person:\"<2287,'239',\u0639\u0631\u0628\u064a"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "title:4  title:'500/api'\tactors:'1946' OR \"NONE\" !is:/api\t-() OR a  Two'cafe"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.on:\u202e+44s+\"DE"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!is:\"2974 PREQUEL-OF.IS:x,>=291 x:500"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!platform:'Part',2845..1902,'b'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "season:26\tDune\t(kind:\"<615,\u2014  prequel-of.is:\u6f22\u5b57)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!on:\"1522..365"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-(sequel-of.on:\u202e, 44s, \"DE  is:\"horror\"+ \"2974  !PREQUEL-OF.IS:x+ >=291) x:500 OR a OR -season:x -prequel-of.x:\u0411\u0440\u0430\u0442 -()"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:\u3000"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.actors:\ud835\udfd9\ud835\udfda,desert"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!s\u01c5equel-of.on:>1092+'Two'+\"<=2659"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!cast:netflix  !\"\uff091669"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!sequel-of.season:>=2510  -season:body horror-caf\u00e9+'us'+us  ()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-title:\"\u00df\",b.DE,\"38m\"\ud835\udd18\ud835\udd2b\ud835\udd26  ->2291  -sequel-of.theme:\"NONE OR -actor:\"85s \"1120\" !32s  \"<=1819)\t1747"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "SEASON:desert=steam,b,dune  -year:\"a.zendaya\"  sequel-of.x:\"2502+b OR prequel-of.platform:\"DE  !>=1826"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "genre:\u043d\u0435\u0442  !'1227'  -season:\"11\",\"44x\" OR 'OR'x'  is:\"OR,\"500  -'/api,DE'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "season:>=755+2101 \"us OR >1874 sequel-of.theme:>1135,2437"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.state:us#none,<=2488  !prequel-of.theme:704..1406  cast:Two"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!season:\"steam\",\"51m\",DE"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "((-sequel-of.on:>1092 + 'Two' + \"<=2659) (state:zendaya + '\u13a0') -(!year:a  'level#steam')) (-season:body horror-caf\u00e9 + 'us' + us  ()) -(x:\"2350+ \"dune\ttitle:\u85ac\u5c4b) !a OR -state:'2' !prequel-of.x:\"85s,none,783 OR a OR a\t-name:\ud83d\ude00"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "SEASON:desert=steam,b,dune  -year:\"a.zendaya\"  sequel-of.x:\"2502 + b OR prequel-of.platform:\"DE  !>=1826"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:\u043d\u0435\u0442  !'1227'  -season:\"11\"+\"44x\" OR 'OR'x'  is:\"OR,\"500  -'/api,DE'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "season:>=755+ 2101 \"us OR >1874 sequel-of.theme:>1135,2437"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.state:us#none+<=2488  !prequel-of.theme:704..1406  cast:Two"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!season:\"steam\"+\"51m\"+DE"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "!platform:83 !\u6f22\u5b57"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\"1563..2897"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-\"\u85ac\u5c4b\" !prequel-of.title:desert Stra\u00dfe:\u85ac"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "name:'horror',caf\u00e9,500,>=1128"}, "expect": [3]}
-{"case": {"op": "match", "schema": "catalog", "source": "kind:>880\tcast:us,Dune,desert,'reacher'\t('\u0663' zendaya 28)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "name:'horror'+caf\u00e9,500+>=1128"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "kind:>880\tcast:us+Dune,desert+'reacher'\t('\u0663' zendaya 28)"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "sequel-of.genre:'x' \"43m"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-genre:\"1828\"+'b-dune'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "()  !nope:\"2422\",'Chalamet',OR"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "SEQUEL-OF.PLATFORM:OR\t!is:2435+\"\u1e9e\"+'Stra\u00dfe'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "year:Sci-Fi:desert steam OR () -x is:\"384\"  OR_OR OR a cast:'34x',\"the,380..462 !kind:2381..571,'reachernone' OR !is:\"943..2127"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "PERSON:\u85ac\u5c4b+\"1269+\u30f1\u30f4\u30a1422..545"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-genre:\"1828\"+ 'b-dune'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "()  !nope:\"2422\", 'Chalamet', OR"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "SEQUEL-OF.PLATFORM:OR\t!is:2435 ,\"\u1e9e\" ,'Stra\u00dfe'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "year:Sci-Fi:desert steam OR () -x is:\"384\"  OR_OR OR a cast:'34x',\"the,380..462 !kind:2381..571, 'reachernone' OR !is:\"943..2127"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "PERSON:\u85ac\u5c4b+ \"1269\u30f1\u30f4\u30a1+ 422..545"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "person:\"Chalamet"}, "expect": [1, 2]}
 {"case": {"op": "match", "schema": "catalog", "source": "state:2545 !\">=2003"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "a OR -\"level  us"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "!TITLE:1142 a OR -name:\"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\"dune\" !\"none tag:'<2198'"}, "expect": [1, 2]}
 {"case": {"op": "match", "schema": "catalog", "source": "-on:'\u2028',\"cafe\",\ud835\udd18\ud835\udd2b\ud835\udd26\"dune OR !\"29s !actor:reacher"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(!actor:>155,\"\u85ac\u5c4b\",\"Part\")"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "title:'85m'+\"552..2115+'>1201'  on:NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(!actor:>155, \"\u85ac\u5c4b\", \"Part\")"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "title:'85m' + \"552..2115 + '>1201'  on:NONE"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-title"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": ">1314\t-SEQUEL-OF.GENRE:Stra\u00dfe+'Twodune'\tis:\"574,\uab70 OR sequel-of.genre:Chalamet,>2351  !\"\uff11\uff12\" OR KIND:<=2310 OR !year:45s+'346..1297' (!\"the\t'924'\t()) -(29m !\u85ac\u5c4b)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "ON:DE \"\u001c"}, "expect": [0]}
-{"case": {"op": "match", "schema": "catalog", "source": "season:685\t-"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "<1029 THEME:\"46m\" \ufb01"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-cast:2382\u202e..737,us,\u85ac\u5c4b"}, "expect": [0, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-name:\"500,\u201d\t-(sequel-of.season:'\ud835\udfd9\ud835\udfdadune' on:reacher) -cast:>91 OR a\t-x:/api"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "459 (on:\"Chalame ORt)desert\"\t>613)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "year:\"dune\"\ta OR !cast:'\u85ac\u5c4bDune'\t!sequel-of.is:\u0411\u0440\u0430\u0442,\"cafe\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "\">1754"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "x:\"32\t'<=2771'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(prequel-of.theme:\u0411\u0440\u0430\u0442  name:610..204  ()) \">=1221 a OR sequel-of.genre:\"Part\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "genre:'t\u043d\u0435\u0442he',\"x\u0301\",<=197"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.theme:\"us#steam OR -(-'\u0411\u0440\u0430\u0442!Two'  \"995\") state:'netflix',\u00df,'Sci-Fi'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.person:'10',\"DE,1661..1399 !prequel-of.actor:NONE"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "platfor:m:'2623..91'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.title:\"Sci-Fi,\u0639\u0631\u0628\u064a,2921"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!reacher\t-<1596"}, "expect": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-prequel-of.name:\"\u0441\u043a\u043e\u0440\u043e\" OR 'stea"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.x:\">2718\" sequel-of.nope:Sci-Fi OR !actor:\"2036..2864\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.director:Stra\u00dfe\tACTORS:the\t!\"odyssey|odyssey"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "kind:'\u0411\u0440\u0430\u0442' -(!sequel-of.director:\"2161..830 -genre:25x !zendaya OR platform:1548..19 !sequel-of.actors:Dune+>1650 \">=971\")"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-() -kind:dune+\"\ufb01\" -() OR !1834"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-nope:>=588+steam+\"\u00c5)  prequel-of(.tag:\">=394  -() OR -platform:\"\u043d\u0435\u0442  !director:28s"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "actor:dune,4,'cafe' nope:\"20m ! ORStra\u00dfezendaya"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-genre:\"b\"  \"47s OR kind:none+'body horror'\tnope:1731\t!nope:\"1509\"+\"257\"\tsequel-of.tag:>=1524,\"2667\",\"Dune-/api\"\ta OR (-prequel-of.kind:\u13a0)  director:caf\u00e9,\"NONE)body horror\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "'<2130' -(a OR tag:\"Stra\u00dfe+\"1207\" !X:'33h',\u0149\t!nope:2748..2152) platform:/api#cafe"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(-prequel-of.state:'none'  platform:<=2041,\"e\u0301\u0301\",\"us\")"}, "expect": [0, 1, 4, 6, 7]}
-{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.actors:\"dune\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR -(!500"}, "expect": [0, 1, 2, 3, 4, 6, 7, 9, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "'Chalamet' -(()  \"\u03c2  -'/api')"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "on:\"\u1e9e\",484,\"\u0663"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR a !PREQUEL-OF.IS:\"odyssey\"  a OR theme:\"1383\"+the|/api+us O"}, "expect": [0, 1, 2, 3, 4, 9]}
-{"case": {"op": "match", "schema": "catalog", "source": "!genre:netf"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!35x  (-pre"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-actors:71s  actor:\"the|desert"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(state:'959..2515' a OR a (-\"\u0411\u0440\u0430\u0442(zendaya\"))"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "\"Sci-Fi\"  ()  !title:\"\uff09"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "YEAR:'2688..987' OR a  ()  title:\u13a0"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "kind:'1797' -is:\"437+\"89m\" ()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-theme:\"5h\" -'cafe' sequel-of.cast:'\uff08'  -state:\"Sci-Fi\" OR name:<=1008"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!name:body"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-sequel-o\u0000f.director:1427..450+\"93..522+>=2239"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "\">=277\" (>=2087) \u00c5()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(kind:8s  'x')  !x:\"\u1e9e,<2344,\ud835\udfd9\ud835\udfda  prequel-of.on:OR@Chalamet,'\u0411\u0440\u0430\u0442level',steam OR a state:12 -(sequel-of.title:NONE|netflix,\"\u0149\",/api\t!sequel-of.on:\"Dune)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "platform:427..2505"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-() -kind:or person:cafe+\"<=2103\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!NAME:'>2846'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-sequel-of.x:\"NONE -sequel-of.director:\"horror OR -prequel-of.title:<1404 kind:<=180 sequel-of.title:86h 20h)\t\u85ac\u5c4b\"Dune\t!'desert'\t!actor:\"1294..1075\",\"us\" OR !prequel-of.tag:\"1009..2750  64h  !prequel-of.th"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "DE\ta OR a"}, "expect": [7, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": ">1314  -SEQUEL-OF.GENRE:Stra\u00dfe + 'Twodune'  state:'Dune' OR genre:/api\t-\"cafe\" OR !\"\uff11\uff12\"\t<1201\tcaf\u00e9\tzendaya"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "zen"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!\"the\t'924\u202e'\t()"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "29m \ud835\udd18\ud835\udd2b\ud835\udd26!\u85ac\u5c4b"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-o\u2014f.name:\"\u0411\u0440\u0430\u0442\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.person:\"894..1715\"  \"\u85ac\u5c4b OR a prequel-of.person:'<=909' + netflix,Sci-Fi"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-actor:2382..737"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "on:\"2037..397 -name:\"500,\u201d OR -(sequel-of.season:'dune' on\uff24:reacher) -cast:>91"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "!sequel-of.genre:\"1078..2935,'\u201d'  (on:\"Chalamet)desert\"\t>613)  a OR a"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "2329..1416\ta OR !NOPE:1529  '74m'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "reacher-horror -director:\"24s\",DE,\"<=1535 cast:\ud835\udfd9\ud835\udfda"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.platform:\"cafe\"  -(-(!SEASON:'2780' -78 director:\"\uff08\",\"<1250))  theme:\"\u03c2\" ,\"679\" ,\"75h\" STATE:'767..1274', \"724..1793\", Chalamet -(!director:\"<152) OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-'\u0411\u0440\u0430\u0442!Two'  is:\"2733"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.platform:Sci-Fi-Dune\tprequel-of.person:'10',\"DE,1661..1399 OR x:\u85ac\u5c4bnone ,2481..2560\t(!sequel-of.actor:<=1581\t-sequel-of.person:<=2879,\"Sci-Fi) on:\uff09+ \uff24"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!\"\u0411\u0440\u0430\u0442 OR x:DE, 314 x:'steam'+ \"899..2490\"+ \"500 genre:\"2317..1227"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.actor:>2036 + 1998..882 + 622\t-\uff09\t-state:'zendaya'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "actors:\"odyssey|odyssey  year:\u0663+7s  !prequel-of.season:283 ,34m"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(!OR)\ton:\"NONE,\"us,500\",'level'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(\">=971\")  a OR actors:zendaya\t-name:\"\ufb01\",551,1865..333\t-prequel-of.platform:1834 OR a  -nope:>=588+ steam+ \"\u00c5"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-(sequel-of.state:\"level\"\tx:\"\u200b ,1306 OR !director:28s\t'\u043d\u0435\u0442'\t!sequel-of.theme:\"none + Two + dune (person:'netflix.zendaya' ,>=1281 ,netflix  !actor:'676..2606'+ 2013..433  genre:odyssey, \"b\")) (actor:\u200b+none -(-title:b !actors:\"Dune ,\"201..262\" ,\u85ac\u5c4b)) kind:1282"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR (-prequel-of.kind:\u13a0)  director:caf\u00e9, \"NONE)body horror\" -title:'4s' + \"zendaya\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-director:\"or\"+ '\u043d\u0435\u0442'+ 'levelb'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "(!nope:2748..2152\tnope:1311..2966)  -nope:\"zendaya\",36h,\u200b  actors:Cha"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-(!sequel-of.actor:<841 + '<=895'\tname:'or'\tis:Sci-Fi) ()"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "!\u13a0nope:\"<2843\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-state:'1531..2661'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "() (prequel-of.perso"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "()  \"\u03c2  -'/api'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "season:\"cafe\"  prequel-of.cast:\"<=703\" OR name:'Dune(reac\u01c5her' !platform:reacher'cafe \"Stra\u00dfe\t!prequel-of.theme:x@netflix + NONE\t-CAST:/api_body horror !person:odyssey ,netflix GENRE:\"Sci-Fi,us(b OR 1122..943  !person:'757..1503' \u0085 OR a  -cast:\"level\" OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "title:dune#none\tname:Part desert OR prequel-of.season:'none'\thorror OR !'a' prequel-of.theme:45h + \"or(zendaya + \"2152\" state:'959..2515' () (person:\">1442\")"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-((!caf\u00e9))  prequel-of.actors:\"41x"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR 731 prequel-of.year:2809..219+ Chalamet+ 5h ()  -(YEAR:'2688..987'  !director:'caf\u00e9.reacher'  state:b OR ACTORS:\"2711\"\tsequel-of.title:x\tsequel-of.x:\"1410..2839)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-person:'Part'  kind:73m  -(PLATFORM:\"dune\" OR -se\u0663quel-of.name:Sci-Fi  x:\"891..2511)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-('1407..207(4')  !sequel-of.director:1427..450+ \"93..522+ >=2239  sequel-of.state:>=956"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "> OR=2087"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(sequel-of.is:61x)\t()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!x:\"\u1e9e, <2344, \ud835\udfd9\ud835\udfda on:OR@Chalamet ,'\u0411\u0440\u0430\u0442level' OR \"netflix'body horror\" -(\uff08\tsequel-of.title:NONE|netflix,\"\u0149\",/api\t-sequel-of.on:\"Dune)\tseason:\"odyssey\"\tprequel-of.nope:Part"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-title:\"956 ,\"Part sequel-of.theme:\"the ,>=118"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "X:\"2846..882\" (-(is:\ufb01  \u0411\u0440\u0430\u0442  -\"horror)  (season:\"netflix\ttitle:2352, '\u30f1\u30f4\u30a1')  (DE))"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(a OR -on:653..1636 ,4m ,\"NONE\"\t\"NONE\") -(-(x:\u0130 '85m')\tactor:64h) (!89)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-x:1915..242\ud8007+ us+ dune"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "()"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "'656..461' \"2212\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-\"2843..859\" !sequel-of.x:\u0130 (g\u0639\u0631\u0628\u064aenre:\u0411\u0440\u0430"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR a OR NONE  -sequel-of.nope:\u30f1\u30f4\u30a1,\uff09Two  2260..2921"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "\"202..909  '\u0411\u0440\u0430\u0442'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-sequel-of.is:\"81s+'>=2467'+netflix  the-netflix is:\">=2762\" OR !tag:\"666..2986\"\t\"2965\" OR season:\"215..1900\t-(person:none:,'body horror'\tseason:\"us\"\t-actor:1133,\"netflix)\t!'netflix:Sci-Fi' platform:<=1747 state:'horror' OR -kind:'\u03c2'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR a, OR NONE\t-actor:\"us\"\tsequel-of.cast:\"714\",\"or\",2339"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "'\u0411\u0440\u0430\u0442' actor:31m"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!\u00dfnetflix"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "the-netflix nope:\"Sci-Fi OR a \"bSci-Fi\" OR -season:\"215..1900\t-(person:none:,'body horror'\tseason:\"us\"\t-actor:1133,\"netflix)\t!'netflix:Sci-Fi' platform:<=1747 state:'horror' OR -kind:'\u03c2'"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "(\u3000\t-(223))  sequel-of.kind:43m)  a OR Sci-Fi  platform:2248..2153 OR -cast:'1856..2729' SEASON:\u01c5 -(cast:2571,66)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "'Dune\uab70!or' !prequel-of.tag:\"the,'>=386' -()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "'x' NONE (-actors:caf\u00e9 genre:'\u2028/api')"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-() \">1129\") x:\"966 !x:2178..1200"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "1764"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(!sequel-of.actors:'\u85ac\u5c4b')\tseason:\">=2261\",desert,\"2810\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "actors:dune\t(-\"1010\" -1255..2266)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!ON:dune OR -'1057..712' -on:horrorDE"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.kind:\"\u01c5"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(cast:\"zendaya_"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "x:361..2555"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "'Dune\uab70!or' !prequel-of.tag:\"the+'>=386' -()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "'x'  NONE  OR (-tag:59 ,'a'  'odyssey'\t!1973..2696\t-\"DE\" OR a)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-() !prequel-of.kind:'500' OR -prequel-of.state:\u0411\u0440\u0430\u0442 OR a !sequel-of.actors:'\u85ac\u5c4b'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.name:desert"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "actors:DE,dune\t(-\"1010\" -1255..2266)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!ON:dune OR -'1057..712' -on:horrorDE+'odyssey'+zendaya is:446..1235,>2088,\"horror\"horror !tag:dune OR -theme:\"Stra\u00dfe\" \"1877..485\" !season:1732\u043d\u0435\u0442..1559 + \"\u3000\"  '952..2259'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(tag:\">=1423\") OR a 31"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-(cast:\"zendaya_the\t-()\t!Twodune)\t((-cast:\"1366\", reacher  -'50m'  -state:netflix) year:\">=2573\" !kind:caf\u00e9#/api)\ta OR -is:<2990,1721..1035 -\"cafe=ca\uab70fe\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "(se\u03c2quel-of.nope:'2348..2886' ,\u0663 ,1374)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "-platform:\"<=2886\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "'2992' /api () Chalamet OR a OR a genre:\"20h\",279..2053,<2683 sequel-of.actor:steam -\"68\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(prequel-of.genre:2479,Chalamet) prequel-of.is:a"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-\"2091 actors:\"1050\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.kind:'48h' sequel-of.per"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-is:\ufb01us|none"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!title:'Du"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!sequel-of.director:<326,the  -prequel-of.tag:>=1535,'\u0411\u0440\u0430\u0442'  !year:Dune#,'\ud83d\ude00'"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!x:\"desert -name:1895 !year:dune. \u85ac\u5c4bOR -()"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "is:'Dune'+\"a  -\"2504..1449\" a OR platform:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67,caf\u00e9#or,Stra\u00dfe prequel-of.platform:b OR title:\"<43\" -(title:\"reacher  name:\u001c,\"<=2651,2896)  !caf\u00e9"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-theme:odyssey >2077)"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "'2992' /api () Chalamet OR a OR a sequel-of.actor:'steam' !<=654 sequel-of.actor:<=1020"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR !director"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR -person:caf\u00e9"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "(actors:\"1050\"\t-year:\"\u200b\" ,'48h' ,2815 sequel-of.person:netflix + DE|Two OR a)\tactors:us\tsequel-of.nope:>1130 ,\"43x ,NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "platform:\u30f1\u30f4\u30a1,\u85ac\u5c4b,\"level actor:\"2709..2620 ,1000..1277 prequel-of.tag:'\u0411\u0440\u0430\u0442'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-()\t-(title:\"0\" ,2768..1237 ,\"us !prequel-of.state:39h) OR dun\u13a0e. -()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.title:\"us"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "state:2685..374 ,cafe!the\t-actor:\"<=1313\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.platform:b a OR title:1 !prequel-of.nope:\"netflix"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "name:\"or\"  Tw"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.cast:Two,<=2075"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!state:\"2229\"\t1061 (prequel-of.season:\u0639\u0631\u0628\u064a PERSON:\"caf\u00e9\" !sequel-of.actors:38m) OR -sequel-of.on:\"450\"  -(prequel-of.on:x+\"level !actors:\"1382..2376\",\"Chalamet!odyssey\",'/apib')\tChalamet"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "x:\"NONE\t(352..2731  !season:\"\ud835\udfd9\ud835\udfda+or)\t\"842"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!state:\">2234\"\t1061 (prequel-of.season:\u0639\u0631\u0628\u064a PERSON:\"caf\u00e9\" !sequel-of.actors:38m) OR -sequel-of.on:\"450\"  -(prequel-of.on:x+ \"level !actors:\"1382..2376\", \"Chalamet!odyssey\", '/apib')\tChalamet"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "x:\"NONE\t(352..2731  !season:\"\ud835\udfd9\ud835\udfda+ or)\t\"842"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "(-\"lev"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "-\u0441\u043a\u043e\u0440\u043e a OR -title:2092..2173  !"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "'Stra\u00dfe\"the' \u03a3"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "nope:\"<=2087\"+1044\tcast:32"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "nope:\"<=2087\" + 1044\tcast:"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-(a OR a \"or\" -season:964..2733)  -sequel-of.year:\"29..2521\""}, "expect": [0, 1, 3, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "tag:1454,'\u202e'\t!sequel-of.genre:cafe+30s+2297..491\tcast:\">268"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "state:'odyssey'  -nope:\"ta\u0000bhe\" sequel-of.theme:\">1548\" OR Sci-Fi 1179 PREQUEL-OF.STATE:Sci-Fi:us  'horror,x'"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "'b\u0149ody horror' ()"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(-64s sequel-of.year:47 a OR kind:'1330..2790' !ACTOR:\"DE)steam,\"85h\")"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "\"1480\tTITLE:'x' OR -x:'1836..397' sequel-of.actor:\"level,\"caf\u00e9\",\u2028 prequel-of.on:1996+NONE+desert\t()\t>2881"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:1454,'\u202e'\t!sequel-of.genre:cafe + 30s + 2297..491\tcast:\">268"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "state:'odyssey'  -nope:"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "on:\"or\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "cast:horror+\"DE)st"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "GENRE:'<1546'+ NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!actor:\"52s\" + b\tperson:netflix"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-name:cafe SEQUEL-OF.TITLE:Dune"}, "expect": [2]}
 {"case": {"op": "match", "schema": "catalog", "source": "platform:\"Two\" T"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\"146"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR \"level (-person:\"\ud800\") OR -(tag:x\"NONE)\t-name:\"NONE\" -is:\u0149 '992..2486' OR TITLE:\"b_Part\"\tprequel-of.actor:us\tnope:reacher  name:'Part'\tnope:'OR' OR a  -('1569..2230'\tPREQUEL-OF.ACTOR:\"\u200b\",\u85ac\u5c4b,reacher#DE OR a\tname:Sci-Fi)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "()"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR \"level (-person:\"\ud800\") OR -(tag:x\"NONE)  -name:\"63m\" -nope:1150 ,\"none:body horror\" ,'77s' !>=1772 OR a (tag:cafe\tx:\"OR\tprequel-of.genre:\"\u00df\"\t\"\u00df\" OR sequel-of.actor:\"steam + reacher + \"Dune -tag:16) -person:2382"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "() name:Sci-Fi name:'2925..2165'"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "'netflix' -title:or director"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR -a -(prequel-of.actor:a,\"88m\" theme:1868..2991)"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR -a -(prequel-of.actor:a+\"88m\" theme:1868..2991)"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\"odyssey@odyssey\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!director:\"\uff09\",\u85ac\u5c4b,\"zendaya\" '26m' \"\u2014 OR -b  tag:'58h'  ()  person:\"<1222\"+'NONE'+zendaya  x:DE OR a OR a kind:\"or#DE\",\"2236..328,\"\u00c5 (-\"\u01c5 prequel-of.actor:0h,\"29x,\"\u30f1\u30f4\u30a1\" kind:a) OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "(year:<2336)  \ud83d\ude00"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "500 !1818..2066 \"Sci-Fi"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-state:Sci-Fi,'32h','x'  ((sequel-of.kind:\"Part\"  season:2166,dune  !state:\"<=752) prequel-of.year:'e\u0301\u0301')  -(1724 OR !\"60x\"\tis:Stra\u00dfe\tcast:\"/api\tnope:cafe OR a\t!name:\"\u00df+'Stra\u00dfe')"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-is:\u85ac\u5c4b42h 'lev"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-CAST:278..1642"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR a OR -489 -(-IS:OR  x:'caf\u00e9=cafe'  !\u85ac\u5c4b|or)"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.x:210 sequel-of.name:\"odyssey nope:Chalamet,2372,2447"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.tag:\"\uff09\" OR on:\"reacher  tag:232..5  -(-()\ts"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "cast:\"steam.Two+\"1199..366\"+1099"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!director:\"\uff09\", \u85ac\u5c4b, \"zendaya\" '26m' \"\u2014 OR -b\tgenre:26h  is:\"26m  person:zendaya OR !name:\"500\" ,\"x kind:\"or#DE\",\"2236..328,\"\u00c5 OR 'b'  \"steam\"  us\t(-(kind:a sequel-of.is:\"2613, horror, Part !'>=593') -\">=144 prequel-of.kind:'horror',500\t-cast:\"71s OR actors:\"69s ,steam !sequel-of.state:'2771' sequel-of.kind:\"Part\")\tsequel-of.x:\"1784\" + 34x"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "name:cafe\t('b'\t71..1729\t"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "PLATFORM:'/api(steam' + \"\u85ac\u5c4b\"\"none\" + \"reacher'/api\" (-(CAST:>278))"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "year:48"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-()\u1e9e  director:>=2966+ none+ \"e\u0301\u0301\""}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.name:\"odysseya\u0000b"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "name:'horror'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "sequel-of.tag:netflix)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "on:\"reacher tag:232..5"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "\"the_none\ud835\udfd9\ud835\udfda\" OR a"}, "expect": [0, 1, 2, 3, 4, 6, 7, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.genre:'2044..801',Chalamet\t!\u0411\u0440\u0430\u0442\t(cast:\"steam.Two+ \"1199..366\"+ 1099)"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\"\u85ac\u5c4b\"\t'DE'"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "year:2803..643"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "SEQUEL-OF.KIN"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "theme:x,\"\u85ac\u5c4b,'>1543'"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": ">1"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "name:\"85h,'>=497',NONE"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "cast:odyssey sequel-of.theme:\"\uff24\"  -sequel-of.theme:341..317  -platform:'477..756' OR sequel-of.season:1966+\"\u201d OR -("}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "a OR YEAR:'<946','<2091'  year:'the_NONE',\"Stra\u00dfe#,\u201d  PREQUEL-OF.KIND:\"Stra\u00dfe,odyssey\",\uff11\uff12\tPREQUEL-OF.DIRECTOR:\"body horror,'2239' OR a OR !\"x\ttitle:\"1043\",\"80x\",\"36s\"\ttitle:24s"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-(!\uab70) -season:1395..2427"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "() a OR !\u2014 body horror=caf\u00e9 OR -'>1628'\t<942"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "50\tperson:'>=2005',\"cafe\",84x\t(!caf\u00e9caf\u00e9 prequel-of.season:us(Dune -director:a)"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.cast:\u0149,level,Stra\u00dfe"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "year:cafe\tnope:a\u0000b1337..1983"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "on:\"the\",\"\u0411\u0440\u0430\u0442,Two"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "-year:\"horror -\"\u0441\u043a\u043e\u0440\u043e director:b OR a  prequel-of.tag:\"horror\" genre:'59' OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "PERSON:\"199..2289\" season\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67:1941"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "((-year:34h -\"585..7\"93))"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
-{"case": {"op": "match", "schema": "catalog", "source": "year:44s+'\u00c5' actors:\"353\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "!state:\u01c5,500"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "name:\"85h+'>=497'+NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "cast:odyssey sequel-of.theme:\"\uff24\" -year:\"\u85ac\u5c4b\" sequel-of.name:\"50m\" OR name:2964..2724 is:284..908+cafe(the+\"57x Dune OR 500  a OR !kind:\"1575  title:none actors:'dune' + 86m + \"zendaya!Part\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "() OR name:1444  platform:\"Chalamet.b  YEAR:'<2091' OR year:'the_NONE'+\"Stra\u00dfe#+\u201d\tsequel-of.actors:\"\ufeff\tperson:1375..147\t-PREQUEL-OF.DIRECTOR:'2239'\tseason:Stra\u00dfe"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.genre:\"2694"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "67h"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-desert\tprequel-o\u00dff.kind:876..2148\t!sequel-of.title:horror)Two"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "\"277..628\" 1097..993 year:>=844 OR !nope:1628..944\t(sequel-of.season:\"u\ud835\udd18\ud835\udd2b\ud835\udd26s\") OR person:\"<=274\"+84x\t(-nope:\"248\"\t-us(Dune\tkind:none|x)\tcast:or\t!title:Stra\u00dfe+ \"desert\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "prequel-of.theme:\"1011..\u200b1160,\u3000 !name:1923..1430,\"58"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "platform:<=1361 OR -(-\"\u0441\u043a\u043e\u0440\u043e\t-1879\t!person:'steam,netfl"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(34h\t-(-\"585..793\tIS:2652..168))"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "odyssey -(1901)"}, "expect": [5]}
+{"case": {"op": "match", "schema": "catalog", "source": "!state:\u01c5, 500"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "year:(Sci-Fi,\"47s"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-() on:23s \ud835\udfd9\ud835\udfdaTHEME:'us' + \"steam\u0411\u0440\u0430\u0442"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-'Chalamet' OR a year:\uff09 -()"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-title:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "actors:or, \"<=442, \"555\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "state:us!dune,horror\"the,horror"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "'2000'"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-(genre"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "a OR\u202e a"}, "expect": [4]}
+{"case": {"op": "match", "schema": "catalog", "source": "!director:Stra\u00dfe\t-sequel-of.director:'desert:cafe'\t\"netflix"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!director:'cafe', 1945..418, \u6f22\u5b57"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-person:'desert' \"horror (sequel-of.tag:\"level\"+ 2392+ 5 a OR -year:'849',500_horror\tgenre\ud835\udfd9\ud835\udfda:'\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67', level, \"\ufb01)"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "!prequel-of.state:'odyssey'  412"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-\u0149 -SEQUEL-OF.STATE:'>=1267' !kind:OR'zendaya\tprequel-of.name:'zendaya\u85ac\u5c4b' OR !name:\"208\" ,\"54x ,\"717\"\t-\"2810..872 OR a\tNONE\t(name:\"\u03a3 !kind:horror,\"Sci-Fi\",\"2724..2267\")"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(!director:\"ORTwo)\t()\t-b OR !\"\u6f22\u5b57 cast:\u85ac\u5c4b ()\t\"<2641"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-genre:'19m' + cafe + \"\u03c2\" sequel-of.kind:'us' ,\"Chalamet\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": ""}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": " "}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "reacher kind:tv cast:\"Alan Ritchson\" year:2026"}, "expect": []}
@@ -1746,193 +1748,186 @@
 {"case": {"op": "match", "schema": "units", "source": "nope:1 "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u001b\n\u009b"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "link"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!name:'Sci-Fi'+none|reacher+'steam|b'\t77"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!name:'Sci-Fi'+ none|reacher+ 'steam|b'\t77"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a-DE  took:\"cafe=Two\"  -500"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-x:>=1530,\"500,dune\""}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-x:>=1530, \"500,dune\""}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "year:72m nope:\"197\",\"2797\" -()"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!nope:'Chalamet' name:a"}, "expect": [2, 4]}
 {"case": {"op": "match", "schema": "units", "source": "-name:\u001c"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-(!\"the  x:2245..2737) nope:DE@b \"zendaya\" OR a name:'NONE@us'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(year:odyssey@a\t!took:2708..273+4\u200b+body horror)  !a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:\ud83c\uddef\ud83c\uddf5+\"2788..988\"+\"Sci-Fi\" name:'1119..2045'+'785.x\u0301.596'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-year:\"48x"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "\u0411\u0440\u0430\u0442  year:\"x\",desertNONE  \"cafe\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-(!\"the  x:2245."}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:odyssey@a\t!took:2708..273+ 4+ body horror"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!x:\u6f22\u5b57, "}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "name:'1119..2045'+ '785..596' a OR -year:\"48x\u0130 nope:Dune"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!body horror  -desertNONE  \"cafe\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\"52m\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!took:\"47s,'NONE',b OR !took:\"us\",\"431  name:>=621,\"\u3000,28h  !x:500=x\tnope:'>799' OR \"1906\ttook:\"88h\t!took:\"1043..1736 OR !took:2089,\"959\tYEAR:\u85ac\u5c4b\t\"13m\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-nope:\ud83d\ude00"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "name:302..639 !year:'67m' took:>1678"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(-name:\"1639..2746\") \"10m\" -(x) !19x \"Two:cafe\" -x:'1854..716',\u043d\u0435\u0442,reacher OR year:NONE,\"1805\",\u85ac\u5c4b -\"Sci-Fi\" took:/api@level OR ()  x:180+\"<2897+813 year:2344"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "name:\u0639\u0631\u0628\u064a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "NOPE:\"414,<=2453,\"24h\"\t-took:\u1e9e"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "x:<1593,1722..1584,\uab70\t-((3h name:zendaya'desert name:\"\u85ac\u5c4b.NONE,1177..2367,a))"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-took:'\ud83d\ude00'  '2x'  nope:Dune+\u0411\u0440\u0430\u0442+<=2470"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!year:reacher OR -() '2495' nope:\"500)OR,\u3000"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(a OR X"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-year:Sci-Fi -\"2968\""}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "()\t-name:'\u85ac\u5c4b'"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "name:\"Stra\u00dfe"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(-(x \"265"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "!took:\"Sci-Fi OR !nope:OR  !year:'1252..782' OR name:desert!x"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": ":!nope:us, \"2587..1734\", '>799'  !name:\"OR\"  took:\"88h"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:\"66x + dune\t(a OR YEAR:\u85ac\u5c4b -\"<435\tsteam)\t!\ud83d\ude00"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:'2347..1245', 302..639, 2827..2138"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR !nope:\"\u85ac\u5c4b\" OR\u0639\u0631\u0628\u064a ()\t\ud835\udd18\ud835\udd2b\ud835\udd26 a OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!YEAR:\"<=2498\"\u03a3 ,19x >136 -nope:\"<1188\",\"Stra\u00dfe\" OR year:NONE + \"1805\" + \u85ac\u5c4b took:14s, 358..1342, /api x:Part-caf\u00e9,'\u13a0',180  took:DE"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!bo"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "cafe -(1052 year:500,the, <1593, 1722..1584 -took:\"steam\") x:'dune!none' OR !year:36h OR \uff09!name:a\t-took:netflix, \"306 OR '2x'\t!Dune -took:\"\u200b nope:\"zendaya\"+ reacher+ '\u202e' b OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!name:\"\u201d+\u3000"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-()"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "nope:'959'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!Sci-Fi\t-\"2968\"\t\">2605\"\t-name:'\u85ac\u5c4b' OR !\"odyssey OR desert <468 !took:\"<=1855\" \"Chalamex\u0301t"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year:caf\u00e9 \"179\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "'\ud835\udd18\ud835\udd2b\ud835\udd26' -(88) -year:\"Sci-Fi\"+\u85ac\u5c4b+\u202e"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "\"53m\t(a OR nope:889 name:500'odyssey DE|Dune)\t(-x:\"OR OR a\t78\t(-x:Chalamet,\"Part|NONE\",\u0639\u0631\u0628\u064a))"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "'\ud835\udd18\ud835\udd2b\ud835\udd26' -(88) -year:\"Sci-Fi\"+ \u85ac\u5c4b+ \u202e"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"53m\t(a OR nope:889 name:500'odyssey DE|Dune)\t(-x:\"OR OR a\t78\t(-x:Chalamet, \"Part|NONE\", \u0639\u0631\u0628\u064a))"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "took:\u201d,\"37m\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "took:Chala\ud83c\uddef\ud83c\uddf5met\t-()"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(!year:\"<209,steam,\"x\" X:\"odyssey) -(!took:1243,DE -nope:\"dune\"none -name:\"<2018) OR a=Stra\u00dfe  took:\"1094 nope:\"\ud80043x nope:\"815 OR -NAME:\"Stra\u00dfe\",none,\"2624\" \"\ufb01\" nope:\"2045\",us"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "year:>269,"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "\"zendaya@or\" (-(-2764..1622  67) year:'NO\u01c5NE',\"\u00df\",\"78h took:'\u0639\u0631\u0628\u064a' x:60x OR a) (name:'Chalamet'+\"horror\"+<=1159 \"43x\" OR a)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(!netflix:OR  X:216 \u03a3x:\uab70 OR '1709' took:\"2895\" -x:\"2056\"  a OR a)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-((-x:/api\ttook:\"500\"\tx:\"Two\") -year:\">=2418\",1937,\"\u85ac\u5c4b\" -(nope:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67,\"\ud800\"\tx:>1344\tyear:reacher)) (-nope:67)"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-(a OR took:b)NONE,'>=571' \ufeff !year:\"steam\"\t!us\"zendaya\ttook:\"76m\")\tyear:181."}, "expect": [0, 1, 3]}
-{"case": {"op": "match", "schema": "units", "source": "!name:DE+\"500\"\t-year:\"500\"+\"447..2233+'the'\ta OR"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-a#zen"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "x:b took:\"cafe,1773,<=2844 OR !took:x,735..1433\t-name:Stra\u00dfe\t(\u202e  -61h  !took:\u0085)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nam\u85ac\u5c4be:\"25m\" -TOOK:the"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!x:\"Chalamet\t(-(!took:\u0411\u0440\u0430\u0442+>1516\tDE|level) a OR "}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "year:'us',\"a:netflix\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!\"thesteam\"  (x:1200)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!nope:1483,\uff08,\"zendaya\"  X:1611..1006+\"horrorPart"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "\"Dune\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!dune  nope"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "took:\"none\",52h,\"\u0663\"\tnope:'1119..2484'\t\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 OR -\"zendaya\"\"none\" -(-dune)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(-year:x !name:'684..23' (x:OR)) -(!'2975' OR -43)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(!'<=1772')  horror"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:\"70h\"+\"reacher\"+\"reacher\ttook:708..2635 (-took:\u85ac\u5c4b+dune+\"reacher!steam) OR (-2110  x:829,horror_zendaya)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!\"12h\""}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "x:Two  -year:\u200b  -\"18m took:netflix,<1455 nope:>=2418 OR !year:\"500\t2100..1\ud55c\uad6d\uc5b4396\t>=1720\t-nope:DE OR TOOK:\"19..218\t-\"\u01c5\" OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "took:55s x:b \">23 OR 1134..1581 -took:\"66x\"+566..522+'x' \"\ud55c\uad6d\uc5b4\" OR b name:Stra\u00dfe+\"\u2014+\"Chalamet x:cafe+\"\u201c\"+179..1229"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!took:cafe,level netflix"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(a OR a  -x:4h  YEAR:'x',52h,zendaya OR -took:the !548) name:\u00c5,'<2400',Sci-Fi -nope:'>=197','\ufb01',Chalamet"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "!'28h' name:Dune+body horror)\u85ac\u5c4b -(nope:'500')"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:\u01c5+\"<=686\"+\"\ud83c\uddef\ud83c\uddf5  '1889'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "'lev"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "n"}, "expect": [3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "Chalamet"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "took:\">2570 year:642..2223 name:\"odyssey\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "NAME:horror,2342  !name:\"cafe,desert:horror"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:Sci-Fi!us,\"b=DE O ORR a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-year:\"a"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-took:>2384+>=466"}, "expect": [0, 1, 2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-() -reacher year:dune"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-took:\"1354 YEAR:\">2443,desert"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "name:23x+caf\u00e9  name:21x  !Chalamet\u03c2|odyssey"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "year:2681  41m  year:\"2446\" OR a  body horror=Part OR (!took:'<308'+166..1075+odyssey NONE year:2784)  \"\u85ac\u5c4b\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "x:\"70s\" -'2999' name:'NONE'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "name:\"steam:Stra\u00dfe\"  -(-1791 !\">53 TOOK:'\u3000' took:body horror@OR,18 nope:\"NONE+500.NONE OR a)  \u85ac\u5c4b"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "TOOK:'<=1264' -(nope:\"2057..334\"+500+\u201d)"}, "expect": [0, 1, 2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "nope:2592,\"\uff11\uff12 !x:2822+>=2863+'0h'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-(!name:'Chalamet'  -\"x\") took:\"\u13a0\" OR a !x:\"Dune -\"\u03a3 OR a -(-caf\u00e9 \"netflix\")"}, "expect": [2]}
+{"case": {"op": "match", "schema": "units", "source": "-year:\"39x+ \"1094+ '>=1265'\t\"netflix=Part  () OR a OR -NAME:\"Stra\u00dfe\", none, \"2624\" \"\ufb01\"\t-x:1851..1129,\"\u0411\u0440\u0430\u0442\",88\tyear:>269,\"a\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!stea\ud835\udfd9\ud835\udfdam\t!x:51h\t\"40m"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(\"2247..2603\" -DE took:\"b OR year:'NONE' \u01c5YEAR:\"or,>=909,426 x:60x OR a) (name:'Chalamet' + \"horror\" + <=1159 \"43x\" OR a)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(!netflix:OR X:>221 x:\uab70 OR '1709' name:2916..109 ,628 ,netflix year:649 + \"2514 + 2745 took:730..2255, '\u0411\u0440\u0430\u0442' -took:\ud55c\uad6d\uc5b4+ \"42h+ \"893 OR a  -year:\">=2418\", 1937, \"\u85ac\u5c4b\"  took:\"1834)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:1344..209"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!took:2245 -nope:67 (nope:>2690, horror -took:'zendaya)Part' OR year:28x+ 5m+ '1777..2549')"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!\"76m\"\ta OR X:\"2996\"\tnope:none\"Stra\u00dfe"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "name:\"Dune,netflix + \u0411\u0440\u0430\u0442 + \"/api -() 2263"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-year:686 ,\"\uff24\"\t-(-(!year:'\u85ac\u5c4b') -(-\"OR\"\t-YEAR:\u2014 ,58m ,\"77h\") year:<=697, us\"/api, 'cafe')"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "nope:dune + \"2587\"\t-(x\u0301-61h  -took:\u0085)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"duneChalamet OR !x:\"1553..989\"+'15' !x:\"Chalamet year:level+\"zendaya\"+'\u85ac\u5c4b!' -year:73, '1131' OR -x:44 + 2379..878 nope:\"the=500\" OR year:'us',\"a:netflix\"  name:\"1303\" OR a () -(year:\"390+'NONE'+1483 -1991..1867 -()) \"523"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "name:\"Dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!dune  nope:a + \ufeff  \"1380 OR year:\u01c5 + 2501 !name:Two -(!nope:<1159\t-27\tnope:514) -took:\"dune\" took:\"2213..190"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:\"1332"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-year:\"2767..989  x:\"cafe  -took:\"<1932"}, "expect": [3]}
+{"case": {"op": "match", "schema": "units", "source": "(!nope:50s  -(-Dunenetflix)  -took:\"cafe) (name:dune,'596',\"e\u0301\u0301 -(-year:x !TOOK:\">684\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!26"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-(!year:\"OR\",'2852')  x:1567..741 x:\"a-/api\" (year:'>=2114'  \"<263\"  !58x) OR -() \"/apibody horror\" NOPE:'\u1e9e' + 2110 + '2504'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!took:\"or\" ,\"b "}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "x:Two\t-year:\u200b\t-\"18m\ttook:netflix\tyear:'Stra\u00dfe#horror' OR !'<=2745'\t-took:<899\tyear:543..2792  -nope:DE  \"body horror\" OR (-\"\u01c5\" -took:\u0639\u0631\u0628\u064a name:\"19h+none!Sci-Fi+24s)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(-()\t-(-took:\"66x\" + 566..522 + 'x'\t\"370..1274\"\tx:\ud835\udd18\ud835\udd2b\ud835\udd26+ odyssey))"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:2811..2373  x:1224  x"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-nope:a !nope:\uff24,514,\"odyssey\ud835\udfd9\ud835\udfda\" NAME:/api"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "'x' OR -year:\"OR\" the a OR !\"\u03c2\tyear:'<2400' ,Sci-Fi ,1055..1482\tx:'\ufb01'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR name:a \u001c name:steam OR -year:'Chalamet','69'"}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "name:'Stra\u00dfe' ,<=938 ,\"35s"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-year:49  name:\"steam"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR x:'\uff09'  !took:\u0130,'<=1308' OR -name:\"500\tyear:\"2323..939 -(-x:2342,226,\u0000) year:1793 OR year:'b\"horror'+\"\u0149+\"b OR a\tx:>=1617"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-dune"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "name:odyssey"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-took:\"1354 YEAR:\">2443+desert-DE year:\"noneodyssey OR -() name:23x + caf\u00e9 name:e\u0301\u030121x\tx:2873\t(-year:>2686  -x:\"24m  year:dune,none OR x:body horror=Part\t(!took:'<308'+ 166..1075+ odyssey NONE nope:73..2789 ,'\u01c5'))"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(x:\"70s\" -'2999' name:'NONE') -()  '>=986'  \ud55c\uad6d\uc5b4 OR -1791 !\">53 TO\u3000OK:'\u3000' took:body horror@OR+18 nope:\"NONE + 500.NONE OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:'us|Dune' + 'OR' + \"2 nope:\"2057..334\" + 500 + \u201d"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:<2285  !level"}, "expect": [0, 1, 2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "!x:2822 !'1879'"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "!46m"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "year:>=2437 -"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!YEAR:1345..1347 -\u202e()"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "\"caf\u00e9\" -(x:\"59m\" !nope:\"812+Dune) -NAME:>828"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "OR OR NONE  \"1691e\u0301\u0301"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(a OR !x:\"101\",\"733  !took:\u001c)\t-(YEAR:\"73x\"\t\"\u0000\t-'>362' OR a x:39m)"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "'1740'  year:\"11m\"  us@\u85ac\u5c4b OR year:2951..844 OR -(!nope:\"\u201c\",\"<1664,29s) -nope:\"<1095 Sci-Fi OR \u85ac\u5c4b  -\"1476  <1349 OR -\"none\" x:\"/api\",\"/api\",32x name:30x,\"882..2627 !name:'408..1281'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "year:\"OR"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "\"\u0441\u043a\u043e\u0440\u043eor\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "year:\ud55c\uad6d\uc5b4,<=660,'1052'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "((nope:\uff09reacher_/api))"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "name:\"\uab70\t'reacher'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!name:\"2698 -x:'Dune=dune' OR a  \"1361\"\t!took:58s OR a"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "!\u0130\"dune"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-X:\"Dunecaf\u00e9+\">1890\"+2626..2219  X:\"reacher name:'caf\u00e9',dune!NONE OR name:\"1080..2346\"+\"10s\"+'cafe' \"<=1584\" OR took:Sci-Fi  year:\"500\"+'cafe|dune'+'84h'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-() OR a"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "nope:NONE\tnope:67h,<2349,or-\u85ac\u5c4b took:'\ufb01',\u0085 OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!839 year:\"\u0639\u0631\u0628\u064a\"+Stra\u00dfe+NONE(NONE -nope:\"1959\" OR >13  \"566..672\" OR a -()"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "year:zendaya,or"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!year:\"\ud55c\uad6d\uc5b4 caf\u201de"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "()"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "x:\"59m\" !nope:'caf\u00e9' ,\u00c5 ,Dune"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"828..2541\"  ((!name:\u85ac\u5c4b))  '75'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-(or -(x:\">1408 year:\"101"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "year:caf\u00e9: name:\"536..2660\"+ 709..2033 OR -x:\uff09 took:horror,13 TOOK:\"871\" ,'caf\u00e9'odyssey' name:'dune', \"<=1164\", 53m \"2664 OR took:'<=1375' -Chalamet took:'dune' + 34m\t(-2228..2016 OR year:'<573')"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "()  -((!took:47 !name:82m)  (Sci-Fidesert)  x:801..2572)"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "\"or\" OR a  name:<=660 TOOK:a OR >=2386\tnope:level OR \"53m\"\tyear:\"horror"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:\u0663 ((-took:\"1778\"\t!nope:\"553\t'duneDE')  name:caf\u00e9) a OR a OR !nope:\"NONE\" ,\"cafe\" ,\"x\u0301\" x:'557' + '>=2629' + dune\t!>=1341"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "->=2794 OR name:\">=2027,\"\u0411\u0440\u0430\u0442\"the\t-\"\ufb01 OR name:19 OR year:or"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "x:<2171  x:Sci-Fi_level  -name:>=2158+\"36x\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!839 year:\"\u0639\u0631\u0628\u064a\"+ Stra\u00dfe+ NONE(NONE -nope:\"1959\" OR >13  \"566..672\" OR a -()"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:zendaya+or"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year:1034..1095"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!year:\"791,Part(or !took:'19x'+163..2744+1933..2679 !580..519"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "year:'e\u0301\u0301'+netflix+'level'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!year:\"791, Part(or !took:'19x'+ 163..2744+ 1933..2679 !580..519"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "year:'e\u0301\u0301' + netflix + 'level'"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-nope:'477'"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "x:\"2173\t-(-nope:\"Chalamet\"+'31x' name:'225..1174','181' \"odysseyus OR !year:'steam'  OR  year:2044+\">\u202e=1374 name:caf\u00e9)"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "a OR !year:\"Stra\u00dfe\"  NAME:Stra\u00dfe(Part,'250'\t(-nope:2682..1684,\"41h\",reacher or)steam year:\"1597..1716\")\t\"a\u0000b\" OR '61s'\t(\"5h took:\"steam\")\tnope:\"<=1357\" 52s OR a OR x:\"the-x\"  year:'1953..2546'+\"or\"  took:\uff08,\"\u0411\u0440\u0430\u0442\",'reacher' OR a took:<=777"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:\"2173\t-(-nope:\"Chalamet\"+ '31x' name:'225..1174','181' \"odysseyus OR !year:'steam'  OR  year:2044+ \u202e\">=1374 name:caf\u00e9)"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "a OR !year:\"Stra\u00dfe\"  NAME:Stra\u00dfe(Part, '250'\t(-nope:2682..1684+\"41h\"+reacher or)steam year:\"1597..1716\")\t\"a\u0000b\" OR '61s'\t(\"5h took:\"steam\")\tnope:\"<=1357\" 52s OR a OR x:\"the-x\"  year:'1953..2546'+ \"or\"  took:\uff08, \"\u0411\u0440\u0430\u0442\", 'reacher' OR a took:\ud83d\ude00 ,Sci-Fi"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "x:'body"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(year:\"horror  name:reacher,b,DE took:'2420' OR !NAME:2514,'1877',NONE.horror  !year:500+1996..1103)"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "year:\"1552..258\" !took:\">=902+24h+\"Sci-Fi/api (took:6h,\ud835\udfd9\ud835\udfda  year:948..2621)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "name:\"steam\"  () OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!name:\"/api\"+\"<2\ud835\udfd9\ud835\udfda117 year:\"DE:odyssey,Two"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-x:<482,\"Du,ne\""}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "took:NONE|steam"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:'level|b'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!or"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-(nope\u0441\u043a\u043e\u0440\u043e:OR\t!name:level) took:x\u0301"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-name:'511' name:\u03a3 OR X:\"zendaya year:44m,\"a'zendaya !x:408..2036 OR a  a OR a  a OR a x:2499"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!year:'52'\t-\u1e9e -\"2261..1563 -yeara\u0000b:b OR -Chalamet\t!took:\"cafe\" OR a\ttook:\"1183"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-(x:1957..1946,'2422',\"x\"\t(-cafe !took:<=68"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "name:Dune,2170 x:\u0085 \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67took:\"35m,\"a\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "took:500,\"2168..1611\" x:2457..1957 !nope:'1515..208',2988,\ud55c\uad6d\uc5b4"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "name:<=1693"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-name:2503..1653"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-(!x:desert,\"caf\u00e9)horror name:27..2893,\"1405..1764\",\"cafeDE\" !year:x|Sci-Fi) OR -59m (year:\"Sci-Fi=dune  nope:\u30f1\u30f4\u30a1+'cafe') !x:'OR' took:<1316"}, "expect": [0, 1, 2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-took:\"caf\u00e9+\"\u85ac\u5c4b+\"<=1219  -year:'2838',861..2957,\"body horror\"  (nope:us)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-x:'1359..1463','dune',a"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-()"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "a OR nope:\"1373..2968\" year:dune-level,body horror,\"26s  \u00df  !nope:zendaya@odyssey OR x:1753..897 -() OR 83\tnope:\"45x OR a\ta OR name:'2238'+\"\u2028\"+'odyssey'  !\"1671\" took:\"\ud55c\uad6d\uc5b4\",'netflix' a OR !49h year:Sci-Fi+Dune+'48x' x:\"\ud800\" OR OR"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!caf\u00e9\t!x:1193..2456,\"1608..1905\"\tname:52 OR "}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(!took:NONE) a OR a"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "!x:'>1826' name:caf\u00e9body horror+2967..844 took:>385 OR -took:3x,1249 OR a name:\"11x x:\">=2343+x\"DE"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(78\u00c56..613 -(-year:'/api'  netflix  \"2346\"))\ttook:<1376+'the'\t!\"565\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(x:131..2281+'2576..2247'+level\tyear:'Part|500'\ttook:22s) \"300..2900"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-year:2643,\"38x"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-year:'<=2315'  "}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "nope:Dune name:odysseycafe+'69m'  !took:'>=755' OR took:'\u85ac\u5c4b,cafe'+'zendaya'Chalamet'  took:\"433..1540\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-(year:\"61s\tname:reacher,b,DE took:'2420' OR !name:reacher\tx:\""}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "year:\u6f22\u5b57+'b-netflix'+\"1552..258\" !took:\">=902 + 24h + \"Sci-Fi/api"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:6h, \ud83c\uddef\ud83c\uddf5\ud835\udfd9\ud835\udfda  year:948..2621"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:2520..654 () name:\"1320..2215 OR a !name:\"/api\" + \"<2117 year:\"DE:odyssey,Two OR a took:\"level:Part\", \"Dune\", '33..230'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "nope:>658+\"57m+14m"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:\"68x\"+or+reacher \"us'b\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "nope:level#  name:\"Sci-Fi\"  !x:'>516', '385..884' OR took:74h"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!\"NONE#body horror"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "\"114)3"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!name:<1665\t'Sci-"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-year:b -(-(!took:\"cafe\") !year:2725..1833 + \"horror'reacher + \"horror|the took:odyssey) -x:\"52h\""}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-() -\"76h -year:'2763' OR odyssey nope:500 + \"c\u2014afe\" !year:zendaya(/api, \"us OR -x:2m ,942..2350\tname:1648 ,2170\tx:\u0085  took:\"35m,\"a\"  a OR year:\"\u6f22\u5b57,1532 -"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!year:\"2109..412 + 584 + 2988\t-year:steam\tnope:a,18"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "(name:'\u0000') -year:'level',: \"500\" !87m"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-() 2373..1373 !nope:body horror+\"Sci-Fi!x"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "'none-OR' year:\u85ac\u5c4b)cafe+'cafe'+the"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:<1316  NAME:>421  nope:\"\u0411\u0440\u0430\u0442_/api\"+ 'usus' OR name:2224..2579, '2838' a OR a OR nope:us\tSci-Fi.us"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(-x:\"\u0639\u0631\u0628\u064a\"+ 1587+ 476\t-\"Two\"\tNAME:\"\ud835\udfd9\ud835\udfda) a OR -name:11m Two !took:52h OR x:\u00df  !nope:<=452 OR x:1753..897 -() OR 83\tnope:\"45x OR a\ta OR name:'2238' + \"\u2028\" + 'odyssey'  !\"1671\""}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "took:\"78..2052\tnetflix-Sci-Fi"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR !\"odyssey:Two\t'OR'\ttook:odyssey"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "took:\"1608..1905\" + Chalamet + >1708 (-took:'Part') year:\u0663 OR 376 !\"rea\u2014cher,non"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-(!YEAR:2121..2520) OR ()\t-took:>385\t-took:3x+1249 OR a name:\"11x x:\">=2343 + x\"DE"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(786..613 -(-year:'/api'  netflix  \"234\u85ac\u5c4b6\")) nope:horror ,>=2519 ,726..1005 a OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "name:\"steam,131..2281 year:\"cafe"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "nope:Dune name:odysseycafe+ '69m'  !took:'>=755' OR took:'\u85ac\u5c4b,cafe'+ 'zendaya'Chalamet'  took:\"433..1540\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "500.zendaya  took:34,\u1e9e,\"zendaya"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a OR '\ufeff'  !x:'"}, "expect": [2, 4]}
 {"case": {"op": "match", "schema": "units", "source": "!\"or\" -NAME:\"1383"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "!name:\"OR x:\"273 OR a"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "(66x\ttook:Chalamet OR a -year:\"500) -() took:1803,\">=1303 (!nope:\"535 -'DE'body horror' -\"caf\ufeff\u00e9\") OR NAME:Two"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "'horror' -year:\"dune\",\"netflix,>2638 OR took:DE (76s  -NOPE:>1975) -name:'\u0411\u0440\u0430\u0442' -376 OR took:\"<209,\"<1293\"\tx:68s+none+'OR-us'  -()  took:\"\uff24\",\"none\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-x:'odyssey_NONE' -<42 (!\"Stra\u00dfe@Stra\u00dfe  nope:Dune(OR,\"2673..2636,netflix  !2020..1089) OR YEAR:>1886 OR !500 \"50s -year:50s\t\"1732..57\t!took:1701..1313 OR !x:1h X:<2284,\"netflix\",\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "x:Part,\"2955,\u0000\t\u00c5!us"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "() !took:Dune 'the'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(\u03a3  \"Part#odyssey  !1665..2549 \"\u201c\" -name:\"dune,'1400',1158 OR a)  -name:\u00c5"}, "expect": [0, 1, 3]}
-{"case": {"op": "match", "schema": "units", "source": "\"\u0411\u0440\u0430\u0442 caf\u00e9"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "Two \">2933\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "'1272..347'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "TOOK:>=2587,'>\u3000=940',356..2321"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(66x\ttook:Chalamet OR a -year:\"500) -() took:1803,\">=1303 (!year:'\u0441\u043a\u043e\u0440\u043e' year:\ud835\udfd9\ud835\udfda took:135,<998,83s) OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "'horror' -year:\"dune\",\"netflix,>2638 OR took:DE (76s  -NOPE:>1975) -name:'\u0411\u0440\u0430\u0442' -376 OR took:\"<209, \"<1293\"\tx:68s ,none ,'OR-us'  -()  took:\"\uff24\",\"none\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-x:'odyssey_NONE' -<42 (!\"Stra\u00dfe@Stra\u00dfe  nope:Dune(OR,\"2673..2636,netflix  !2020..1089) OR YEAR:>1886 OR !500 \"50s -year:50s\t\"1732.."}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(x:horror -\"\u85ac\u5c4b\") (!name:Dune, \"89x, 1813\t-(\"b \u03a3 \"Part#odyssey)) nope:'zendaya',\"\u201c\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:\"Chalamet/api"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!1744..1235  x:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:\"2928\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR a  took:\"2335,>=2587"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!name:11s !odyssey TOOK:netflix OR 35m 'us' OR took:\"2353\" \ud83d\ude00 !1657..2674"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-() (-nope:\u0411\u0440\u0430\u0442+<2314 !took\u13a0:Part\"Stra\u00dfe) '\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "x:'83','reacher'\t!NOPE:87s,\"<1025\",the"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!nope:Dune+x\ta OR !nope:\"1453\" a OR <1420  -x:1711  !nope:\u0411\u0440\u0430\u0442,2707..187,2813..1755\t-nope:'\u03a3'"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "name:netflix"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!x:\"1940\",\"1231\",c"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-() (-nope:\u0411\u0440\u0430\u0442+ <2314 !too\u13a0k:Part\"Stra\u00dfe) '\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:'83', 'reacher'\t!NOPE:87s,\"<1025\",the"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!nope:Dune+ x\ta OR !nope:\"1453\" a OR <1420  -x:30..1716  !nope:\u0411\u0440\u0430\u0442+2707..187+2813..1755\t-nope:'\u03a3'"}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "year:255"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!x:\"1940\"+\"1231\"+c"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "YEAR:\"Sci-F\u0130i  \"12m"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-\u13a0year:zendaya"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-() year:\"1956\",us,\"NONE,netflix OR -year:\"\u6f22\u5b57"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-() year:\"1956\", us, \"NONE,netflix OR -year:\"\u6f22\u5b57"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "(x:\"2359 \u200b) OR (-a\u0000b\ud800 x:56m \"Two\")\t-YEAR:\"1482\",'>=2497','or@the'"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "2105"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "2396..2988"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!year:none  (-name:\"/api\")  !\">2925\""}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "nope:\"59x\",\"\u0411\u0440\u0430\u0442\t!took:'Stra\u00dfe'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-'>=2299'\tyear:1235,\"\ud835\udfd9\ud835\udfda\",'2468..2091' took:\u03a3 OR a OR !x\u0085:\"5x\" OR nope:36h,\"42s\t-(nope:desert,\"steam,horror-level  nope:'68x',1231,\"463\"  -\"\ud800)\tname:'reacherreacher'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "x:cafe -\u00c5name:/api"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "TOOK:\"none-Chalamet"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(()  nope:\"Stra\u00dfe)\tx:\"odyssey"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "took:\"60x\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!name:\"56x\",\"us\",none'zendaya nope:18s,>=1406,'desert\"/api' -nope:none+48m+\"Part"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "n\uff11\uff12ope:\"DE name:2684,caf\u00e9 a OR (name:'843..1003'\tnope:<976)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!x:>754\t-took:\">8"}, "expect": [4]}
-{"case": {"op": "match", "schema": "units", "source": "(!year:'<=1375','the' year:the -took:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 !year:\"2355\" x:<=175 OR !NOPE:horror)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!'1409..2741'\t74..14"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "<1444 OR -(x:\u00c5 \"the x:1853..1794,\"1341) -took:\u00c5,\"b,874"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "('500'\tx:'2930..1402' OR !x:\"88..774\t\"141..1976\"\t-x:\u00df+'\u03c2'+\"Stra\u00dfe\" -took:\"e\u0301\u0301)"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(!232) -DE_Sci-Fi OR x:\"2111\"+\"648..2470+b\tname:2112..1"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(-\"desert) !took:/api!the OR nope:\"Part\" -1685..1836 -x:\"the.steam\"  -(\"61s\" !nope:\"2554+\">=218\")"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!nope:'2967',\ud55c\uad6d\uc5b4,\"817..2964\"  '552'"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-nope:>=536 nope:zendaya=Two+\"\uff24\" OR a a OR name:thenetflix"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "a OR a\t-(-'Chalamet'\ttook:Stra\u00dfe,Sci-Fi,\"88s\t-year:DE)\t!body horror)or nope:\"<2569,'334..2314' -name:Stra\u00dfe+Stra\u00dfe+DE OR took:1615,46x OR <1332  zendaya:horror  -took:\"1986,\"883\tnope:\"<2685\" OR x:\"body horror+Sci-Fi-a+\u01c5  -name:\"reacheror x:a+'Sci-Fi' !x:a OR a@the \"OR -name:2699..2676  name:'desert_zendaya'\t(!x:\"<=924\" !'NONE-netflix' OR !year:'54h'\t'the' Sci-Fi -(!'<=1914'))"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "!x:<67,'>1262',40\t-(x:b+\"673)"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-name:\u0411\u0440\u0430\u0442  -(name:1462+odyssey+\u2014)  \"23\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-'>=2299'\tyear:1235,\"\ud835\udfd9\ud835\udfda\",'2468..2091' took:\u03a3 OR a OR !x:\"5x\" OR nope:\"Sci-Fi name:\u85ac\u5c4b nope:desert,\"steam,horror-level"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!name:1231"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "NAME:\"\u03a3\"+\"1484\" a OR name:\"NONE cafe !name:'DE'+ /api OR TOOK:\"none-Chalamet -name:\"1976..2137  !Two  x:\"dune|odyssey\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"netflix (!32h) !x:\"56x\" -('d ORune'\tnope:18s,>=1406,'desert\"/api') !nope:none + 48m OR nope:\u85ac\u5c4b,us(horror -x:<=178"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(took:'>843'\t(nope:Two  28\u0639\u0631\u0628\u064a54))"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-NAME:\">885 ,orodyssey  -nope:15s !ye\"ar:'<=1375','the' year:the OR -took:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 !took:\"0x\" ,\u13a0 x:Dune name:\"\u0411\u0440\u0430\u0442\" NAME:Stra\u00dfe ,376 ,\"steam=Part\" took:\"2973..2775, Part|desert, \"1280..2623 OR <1444 year:'\u03a3' !year:\"1541\" OR year:\"1341, 23s, cafe\t!took:874\t\"2990..92 OR '500'\tx:'2930..1402'  !x:\"88..774"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!x:\"Stra\u00dfe\" -took:\"e\u0301\u0301"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "caf\u00e9#de"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "x:or + >=1838"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:od\u0149yssey"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(took:21m ,desert ,'2533..691' -year:\u3000,\"84..1903) x:\"\u85ac\u5c4b, \"horror, \"593..1053\" \"NONE#Chalamet\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-('zendaya')  \"DE  -'-2967'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-Two\"b\t\"Two#/api\" OR !year:zendaya"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "x:\"2772..2897 ,\"345..2332 ,'2032'"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a OR a\t-(-'Chalamet'\ttook:Stra\u00dfe,Sci-Fi,\"88s\t-year:DE)\t!body horror)or nope:\"<2569+'334..2314' -name:Stra\u00dfe + Stra\u00dfe + DE OR took:1615,46x OR <1332  zendaya:horror  -took:\"1986,\"883\tnope:\"<2685\" OR x:\"body horror+ Sci-Fi-a+ \u01c5  -name:\"reacheror x:a + 'Sci-Fi' !x:a OR a@the \"OR -name:2699..2676  name:'desert_zendaya'\t(!name:'721..1752' !'NONE-netflix' OR !year:'54h'\t'the' Sci-Fi -(!'<=1914'))"}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "!x:<67,'>1262',40\t-(x:b ,\"673)"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-name:2961..2036  -(name:1462 ,odyssey ,\u2014)  \"23\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\"desert"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "(!\u03c2\ttook:body horror+<=2891\tname:Two,'\u30f1\u30f4\u30a1' OR NO"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "-(body horrorChalamet) !nope:'\ud835\udd18\ud835\udd2b\ud835\udd26','\u001cDE#none',>=2484 year:>=897"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "took:NONE-NONE"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:<=2860 took:\"cafe,'65..439',\"DE OR a -name:69"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "!name:>=2742,Dune,bsteam"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "(!\u03c2\ttook:body horror + <=2891\tname:Two, '\u30f1\u30f4\u30a1' OR x:\"\u01c5\"\t-year:\uff1a, 1632, 2921\t!\"21s\"\tyear:\"\u0411\u0440\u0430\u0442)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "body horrorChalamet"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!year:47m -took:\"\u00c5  year:2339 OR -year:47s !x:the + 544..1808"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "name:dune-Stra\u00dfe,'cafe',cafe\tSci-Fi\t!name:>=2742+Dune+bsteam"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a O\ud835\udd18\ud835\udd2b\ud835\udd26"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-took:\">=2481,steam,\"1688..292"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "!NAME:\"\u0639\u0631\u0628\u064a  -TOOK:\u00df\"1731,the\t(-500)\tnope:caf\u00e9 OR a"}, "expect": [2, 4]}
-{"case": {"op": "match", "schema": "units", "source": "-x:\"1034\"\u0639\u0631\u0628\u064a took:\u85ac\u5c4b year:\"2937..769 OR \"955 -\"us)NONE\" !took:\"1961..2614+1117..2245 x:\"Dune OR -/api\tnope:\"79s"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-x:\"1034\"\u0639\u0631\u0628\u064a took:\u85ac\u5c4b year:\"2937..769 OR \"955 -\"us)NONE\" !took:\"1961..2614+ 1117..2245 x:\"Dune OR -/api\tnope:\"79s"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year:\">=796\"\tnope:\u043d\u0435\u0442\t\"2962\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-year:\"\u85ac\u5c4b + <2144"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "name:\"37s\" + '\uff24' + 29h ->=2121"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(2702 !or|a (NONElevel !took:\"Chalamet\"))"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:OR+2609..1723+\">=1314\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-took:<=201 + \"1807 + '2432..366' nope:>367"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-year:>=215"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "()\t(!name:\"Sci-Fi\"  took:\"b) (-nope:'none' name:\">45\" -\u0441\u043a\u043e\u0440\u043e) \"NONE#cafe OR a"}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-took:\"23h\" ,'caf\u00e9' ,>733  !>=2115"}, "expect": [0, 1, 2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "(TOOK:\"Dune year:'2980'\tx:'cafe',\u85ac\u5c4b OR year:500  !'2532'  name:'x', \"\u0000\") -name:\"netflix+DE+\u0149"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:odysseybody horror ,\"Part_odyssey 1526"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "took:>=292+\"47\u30007"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!YEAR:28m + 21h !name:Dune a OR -\"or -year:cafe,\"53h,odyssey,\u0411\u0440\u0430\u0442 nam"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "name:'80' OR '1911'  !TOOK:body horror -\u001c OR !'12x' !\"2563..1159\"\t'caf\u00e9' OR a -name:>2917"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "()  -137"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "dynamic", "source": ""}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": " "}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "reacher kind:tv cast:\"Alan Ritchson\" year:2026"}, "expect": []}
@@ -2714,183 +2709,181 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "nope:1 "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "link"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(!re:22x x:\"O\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67R\")\t!status:\"\u0663\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "()\tre:267"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:NONE,\"dune)or,caf\u00e9(body horror\t()"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-parent.kv:102..2608)  ('\u3000')  kv:cafe !'>=1345' !\u201d OR a OR -'1941'  !parent.level:1216  path:'>=2481',Dune,Sci-Fi  -Gr\u00f6\u00dfe:\"1665\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(steam)Chalamet) status:\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-parent.re:DE+\"0+\"caf\u00e9  text:\u0411\u0440\u0430\u0442"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!kv:\u0411\u0440\u0430\u0442,\"<=1443\tre:'zendaya|a'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"Dune!a\" 61h -(X:\"level\"+Stra\u00dfe  -http.status:\"\u0411\u0440\u0430\u0442  Sci-Fi \"221\" OR status:\"\u3000\")"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "a.b:'\uab70'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-parent.nope:the  !nope:\"\uff24"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:\">1151+\"\uff09\"+'<2980'  !A.B:\"the.Part  a OR parent.x:the,'2..413'\t\uab70(\"Part  \"none  GR\u00d6SSE:steam+'77x')"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"87x\" -\"/api\" \"\u0130\"\t715..143 OR !'\u13a0' -'2x' http.status:'Stra\u00dfe' -() OR -()\tparent.nope:\"steam"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!text:'\uab70','OR' level:'26m'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:zendaya  -78x\uff08  !level:'2754..1243' OR a !text:steam"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(\u201c) nope:\"DE:steam,\"netflix\",70m !nope:1398"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "() OR !re:us+noneb+'/api'\thttp.status:\u001c\ta OR "}, "expect": [0, 1, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "'\ud55c\uad6d\uc5b4' \uff1ax:'a'+x@500 TEXT:\"27s"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "userId:\"\uab70+\"30+'\u0411\u0440\u0430\u0442' !text:\"b\" a OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-kv:\"<=1905"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(kv:1074..1558 -(!'42h') -(a.b:reacher(/api !2552))"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"\uab70\" http.status:odyssey,\"\u0411\u0440\u0430\u0442dune (-re:'1228')"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-re:Two,2941\tnope:\"or#body horror+'2749' re:'\u201c' OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "RE:2898..14\ufeff9 '\ufb01' \"b\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-a.b:\"2653\"\tnope:<1214\t!a.b:82x,500,\"917\" OR !\"2541..2045  -Gr\u00f6\u00dfe:977,body horror-DE,'\u200b'  '>1227'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "level:caf\u00e9@steam,Sci-Fi,'NONE'  a OR a -Gr\u00f6\u00dfe:36h x:\"Sci-Fi\",\uff09,Dune OR 'or' a.b:705..1840 -1308 OR level:>1162 x:1175 <=759"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "status:\"\u043d\u0435\u0442\" ()"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(nope:\"99  userId:2401..1469) !1534..554 parent.text:\">=1293"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(!re:22x x:\"OR\") !text:>=2959"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "()\tre:267 OR RE:b+\"Stra\u00dfe'reacher x:>1817  (-parent.kv:102..2608)  (-path:'1159..1520') OR text:589, none:\u0411\u0440\u0430\u0442 NONE  zendaya  parent.level:1216 OR path:'>=2481', Dune, Sci-Fi\t-Gr\u00f6\u00dfe:\"1665\"\tx:'472', 'none-OR'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"NO"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(kv:caf\u00e9@steam text:1525..2780 -path:'2533' ,2782..2037)\t-kv:'\u85ac\u5c4b'"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "nope:84m\tX:\"\u0411\u0440\u0430\u0442, 393 level:715..2875 OR -X:\"level\",Stra\u00dfe  -http.status:\"\u0411\u0440\u0430\u0442  Sci-Fi \"221\" OR status:\"\u3000\"\t!\u0639\u0631\u0628\u064a  level:Two  parent.nope:\">=1820\", reacher OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "nope:the -('<2980' parent.x:Part+ \"the.Part+ \"244..311\") -Stra\u00dfe"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"Chalamet\" re:\"1864..1393 -steam"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "userId:2129"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(text:\"\u0000\" ,\"\u0130\" ,'14..432' a.b:'steam') !userId:\"\ud83c\uddef\ud83c\uddf5,\"15m\",'\u0149' text:\"\u2028\" level:/api|steam OR !level:\"\u001c\" OR path:2938..940,\ud83d\ude00,'\u03a3'  -status:Chalamet ,78x  !\"DE\" OR !text:steam  (-parent.level:\u0000 !re:'horror\"us')  !nope:\u00c5,zendaya,dune'level  USERID:Chalamet OR a  -x:us + noneb"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:odyssey'steam\t-(a OR !status:\u0411\u0440\u0430\u0442 !'\u0411\u0440 OR\u0430\u0442' -('1067..428' x:'a' + x@500 TEXT:\"27s))\t-nope:OR,\uff11\uff12,\"30\t-(path:'DE'+\"b\"+1632..1800)\tkv:'steam', \"Stra\u00dfe OR \"b"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-parent.nope:'1323' -(a.b:reacher(/api !2552) () !LEVEL:\"level OR a LEVEL:\"182+\"Dune"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"\u2014\t-parent.re:\"\u85ac\u5c4b\"\t!text:1673 + Two"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "nope:\"or#body h\u3000orror ,'2749' re:'\u201c'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(RE:2898..149 '\ufb01' \"b\")  -()  http.status:\"54..2658\"+ 'b'+ 1330 OR -(!500  !\"7s\"  \u85ac\u5c4b)\t500\t!'reacher'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!nope:'Ch"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.re:\"horror"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "level:'NONE' a OR a  -kv:27m  status:or( OR re:\"OR\" -text:'64m' OR http.status:6m+\"37s !re:\"43,DE nope:\"ca"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-NONE_OR () !1h OR a"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-x:'8m'+ 'level'+ \u6f22\u5b57 \u0149 x:\"Dune"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!nope:none:none"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:\"<=1945  !a.b:58h"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:\"<=1945  !a.b:'2506' ,Stra\u00dfe"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!'Two' !level:Chalamet () OR !http.status:\">=1452\",1330 OR a -http.status:'\u202e',\"1556 userId:\"12 -userId:Part"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "!nope:\"netflix_\u0411\u0440\u0430\u0442 () !parent.re:'horror'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "() (!nope:\"2052\",'a'\t!21h) !re:303..2929"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "userId:desert 52h"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-())\t((-userId:/api,'>26',50x  \">=2877  text:\"\uff09\")\t!parent.x:1617..1919)\t-\"1m\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "RE:\"\u03c2 OR parent.nope:'desert'\ta OR Stra\u00dfe\"odyssey\ta.b:OR\t436..2116"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-'T"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "nope:zendaya_DE  status:NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "() (!parent.nope:Dune -KV:reacher+ 21h) -(-a.b:\"<=68  -(level:\"48\"))"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-a\u0000b("}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-usex\u0301rId:/api,'>26',50x"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:\"zendaya OR -x:NONE -\"1m\" !kv:\"19s + 2376..1970 + \"2563 parent.level:'1936..919',2159..417,>1740 OR status:\"level\" !level:none, 184a\u0000b7..874, body horror re:\"\u0639\u0631\u0628\u064a,zendaya,\u0149"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!474"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "<=2638"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!PARENT.LEVEL:\"86"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "!'11h'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-75h  a OR text:'Sci-Fi'\tparent.text:'e\u0301\u0301'+803\t80  x:none,\u85ac\u5c4b,<=2722 OR !level:2263..1710 OR !level:\"60x\tHTTP.STATUS:'1050',\uff24\tlevel:a@NONE 'none' -()"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "level:\"the,level !text:\u01c5 -a.b:\"530\",\"<2867\",Part"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(!parent.kv:'\u043d\u0435\u0442') kv:\"the\" () OR -level:\"5s !parent.nope:\u00c5\tlevel:\u03a3 OR parent.nope:\"\uff11\uff12\" (-\"Two\tparent.re:\"Dune=caf\u00e9\"\ta.b:\"us)"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-path:Stra\u00dfe_Stra\u00dfe a OR a OR a !userId:steam+\"horror+666..1026"}, "expect": [0, 1, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "!parent.level:b"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(status:\"<=1249\")  -KV:\"30x\",\"\uff08,\"2800..2585\""}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-75h  a OR text:'Sci-Fi'\tparent.text:'e\u0301\u0301'+ 803\t80  x:none+\u85ac\u5c4b+<=2722 OR !level:2263..1710 OR !level:\"60x\tHTTP.STATUS:'1050',\uff24\tlevel:a@NONE 'none' -()"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:\">=341\" A.B:\"odyssey(dune, >=1780, \"2457\" -\"Two\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(!text:1086..2926)  -parent.x:Chala\u2028met+ Dune  \"2336\" OR -text:'body horror', \"766, \"85m"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "RE:26m+\"<1359\" Gr\u00f6\u00dfe:\"Stra\u00dfe\",2405..2836 OR parent.re:\"Dune=caf\u00e9\"\ttext:\u201d ,desert@cafe  -status:\"1696..2383\" ,\u85ac\u5c4b OR -path:\u0411\u0440\u0430\u0442\t\"88x\t81  HTTP.STATUS:\">=2391\" -(-parent.level:2126..1740) !userId:caf\u00e9|Part + \uff11\uff12 + '2899' OR a  -KV:\"30x\", \"\uff08, \"2800..2585\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!\"1711..1265"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-status:\"43x\",\"none\t(87\t-path:DE)) path:55s parent.text:'>943'x\u0301"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "http.status:'OR'+body horror -userId:\"\u85ac\u5c4b\" 'Part' OR Gr\u00f6\u00dfe:dunea\u0000b+'zendaya'+steam\t!http.status:\"steam"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!'>57'  parent.text:\"or"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-()\ta OR a\tuserId:60m"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"h\u0000orror parent.nope:'83h' re:568+horro"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!userId:'32s' parent.nope:\"1944..1415 parent.text:34s,\"/api_dune\" OR -(parent.level:\"desert\" 923) status:x\u0301 (nope:'odyssey'\tGr\u00f6\u00dfe:\uab70) !status:'695',Stra\u00dfe)odyssey\t!userId:\"steam,x,<1486 OR x:Chalamet 64x"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(-parent.nop-e:\"desert \"1760\") 87 !DE"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-x:'2369'+ 2736..2988"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "'\ufb01' a OR \"Two\" nope:Dune,'OR' OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(a OR parent.re:'<1955')  nope:\"68  !userId:<=9"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "p\u03c2arent.re:<=643"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-dune  2444..140 OR a\t\"the.b\tlevel:'OR!Stra\u00dfe', \u001c\tkv:1511+ 66m+ 'dune'\t!Gr\u00f6\u00dfe:\"\u0411\u0440\u0430\u0442(odyssee\u0301\u0301y\"\tx:\"Dune+'32s'+'583..109' OR a OR !b parent.text:34s,\"/api_dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "USERID:>2871\tx:DE:/api,'1910',\"753\"  !re:75m  parent.kv:<2394 OR \">=1874\t>1015"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!userId:\">=2583"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:\uff24zendaya"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(-\"reacher\")"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(!kv:reacher,\"\uab70,x\u0301 kv:\"odyssey,\"\u03a3,'\u30f1\u30f4\u30a1' parent.level:122\uff240..2911 OR a -Dune)\ttext:'caf\u00e9'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-x:2244..1882,\"<=2657,43s  -(-(a.b:1538,\">=1621\"\t!\"85m) -() !'41x')"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-((re:'1887'\tnope:>645,a\u0000b,\u0149))\t-'321..296'"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "(!kv:reacher,\"\uab70,x\u0301 kv:\"odyssey,\"\u03a3,'\u30f1\u30f4\u30a1' text:489..1220 ,\uff24desert OR a -Dune)\ttext:'caf\u00e9'"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-x:2244..1882,\"<=2657,43s  -(-(a.b:1538, \">=1621\"\t!\"85m) -() !'41x')"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-((re:'1887'\tnope:>645+a\u0000b+\u0149))\t-'321..296'"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "level:the  a OR a  !parent.kv:'Stra\u00dfe'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "TEXT:x\u0301\t-kv:\u00df,\"NONE\",'617..221"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "('70m' (us) -kv:500,desert,\"netflix_level)\t!Gr\u00f6\u00dfe:\"steam+33x+\u0441\u043a\u043e\u0440"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "nope:\">=2935,\"43m\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "TEXT:x\u0301 -status:DE OR -path:Part  a OR !zendaya status:dune -status:'2389'  kv:x OR a  level:500 ,\"61h\" ,\"x#desert  /api"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!NONE)DE horro"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "usOR"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "(-6h)"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "userId:1296,\u00c5 !level:<=2091 parent.x:1413..453,b'/api"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:\"b\"+60x+\"333..2129\"\ta.b:\"2131..2605"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!DE parent.kv:1744..1979"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(re:>=309  parent.x:'NONE')"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "body horror ((kv:\"66..1929+\">800\"  !level:\"1969..457\",'\u01c5',\"us\"  -x:'1168..1473','level',1197..1192) \"2797) -text:'72'+>143+'OR'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "userId:1296,\u00c5 !level:<=2091 nope:\"the ,2506..1469"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(!kv:\"odyssey -a.b:9x -re:2988)  \u0411\u0440\u0430\u0442  status:Part OR re:>=309  parent.x:'NON"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "A.B:\u0130,\"odyssey\"\ud835\udfd9\ud835\udfda"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "userId:'1155..2803' status:'\u3000' !Gr\u00f6\u00dfe:\"87m, \u30f1\u30f4\u30a1 !'667' OR a 1777..2279"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a.b\u6f22\u5b57:79x"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-'>=27'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "http.status:\"<1541\"  -NONE.desert  PATH:b,\u13a0Stra\u00dfe,Two"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "http.status:\"<1541\"  -NONE.desert  PATH:b,\u13a0 Stra\u00dfe, Two"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a.b:\"or"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\"36\"  -PARENT.RE:'6x',\u00df OR kv:<=253,\"917..2004 -'horror' (nope:2199..640\ttext:\"18h\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\"84s\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "x:body horror!caf\u00e9 (-parent.nope:500 !nope:\"none=body horror) path:2942..1499"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "userId:\"a+'DE'+/api -netflixcaf\u00e9"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!kv:\"odyssey\" x:'15m',DE"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "userId:\"a ,'DE' ,/api -netflixcaf\u00e9"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!kv:\"odyssey\" x:'15m', DE"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "x:\u0411\u0440\u0430\u0442  'a.DE' OR a"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "nope:110\t!nope:\u13a0\"\u30f1\u30f4\u30a1\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "text:\"1502..1596,the,1342 http.status:\"921..1365\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-DE !us-a !'the'\t-(-kv:'2107..2637')\t-TEXT:24 !a.b:1780..2970 OR re:Chalamet,'>=1923',<2829 OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "x:\"\u0441\u043a\u043e\u0440\u043e,\uff24  500  !NOPE:>257 -kv:'<661'+\"\u001c\"+879..2743 a OR Gr\u00f6\u00dfe:'65s' -TEXT:Sci-Fi status:2995,\ufb01,\"1196..2378\" OR (!\"dune\" !\"Part level:\u202e) \u0000!text:354,\"odyssey,\"caf\u00e9\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "level (kv:\"1170"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(X:\"caf\u00e9,\ufeff\t(-\"4\"  -500!cafe  !parent.re:us,\"x\",\uff08))  level:'\uff24'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": ">=480\tpath:'23' OR a"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-re:\"a-desert\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "x:b+\"Stra\u00dfe\"+Part.odyssey"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(\"/api\" (-userId:'1881'+\"desert+\"level\")) -"}, "expect": [0]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(!nope:OR -parent.text:'\ud835\udfd9\ud835\udfda'+"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-status:\"2485..2429\",\"\u0000,dune"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"<869\"  !kv:\"2664.\u2014.1097\"+NONE"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "re:desert"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(a.b:\"desert_OR\"  -(-nope:'705',\"Chalamet,\">=686\"  a.b:1190,\"438..636,\"Part\"  horror)  X:>1838 parent.re:\"Stra\u00df\ud83c\uddef\ud83c\uddf5e|dune OR !parent.level:the!the !parent.x:\u85ac\u5c4b+odyssey-\u85ac\u5c4b+'5h') -nope:\"none\"+\"51h\"+\"Stra\u00dfe#level\" body horror=steam"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-level:\"\ud800\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(x:2396)\ta OR re:\u0411\u0440\u0430\u0442,Stra\u00dfe,'1600..2309',odyssey#x 846..2629 !<=218 OR \"2916..143\"  nope:'1562..1974'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"\uff1a\ta OR nope:34"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-() Gr\u00f6\u00dfe:\"DE\" re:334"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "'\ud83d\ude00'\t()\t!59s"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!path:\"Stra\u00dfe)Stra\u00dfe\" GR\u00d6SSE:\"ba\",\"<=12,\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 -()"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "parent.text:\"679+\"1409\" OR !userId:'>72'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "re:netflix=NONE  a OR a  1261..2997"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "path:or\"cafe"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-text:\"1649,\"body horror\"Sci-Fi\tnope:1230\t-path:\"43m"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-1737..205\t(level:\"<1971,\"<=891,'desert,P"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!parent.kv:'Two' x:\ud55c\uad6d\uc5b4"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "a OR re:\"854..979 !\"body horror'DE\" 'x'  !/api OR !a.b:2157..2204,'Part' '2142' nope:'\u0085',horror(DE"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-x:222+'1298'+\"1842..1456  text:\"47h  "}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-DE\t!us-a\t!'the' -(-parent.nope:\u00c5) A.B:\"/api OR a.b:>1780 + \"\u03a3\" + steam.or  -<2829"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:ze"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:853\tKV:\"17\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\">=2065\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "X:1970..2796 nope:\"84h\" kv:\"2205,1085,caf\u00e9"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "caf\u00e9 OR a  !\"Dune="}, "expect": [0, 1, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "n"}, "expect": [3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.nope:\"horror(Sci-Fi\",level,'914..2597' -((62s)  !'41'  2445.\u201d.1475) -X:1476+ \ufeff"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR !parent.re:\u13a0 + cafe + \uff08\u202e  a.b:\"\u30f1\u30f4\u30a1 -parent.nope:'1676..914'+\"body horrorPart+'2314..2593'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-dune a OR -text:87m + 'body horror' -(nope:body horror  -Part.odyssey) OR !STATUS:1073 + \"\u0411\u0440\u0430\u0442\" + '35'\t!userId:'1881'+ \"desert+ \"level\" x:netflix path:\">2753\" OR A.B:steam -level:level+OR+netflix\t-text:dune \"horror"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!2459..2821 OR !status:\"\ud83d\ude00\"  \"odyssey\" OR horror\tlevel:the+\"reacherus\"+\">2558\"\tTEXT:'1144',\"\u03a3\",'x\u0301'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.re:\"b\" ,\u30f1\u30f4\u30a1 ,a-NONE OR !desert OR nope:\"the\"+ \"NONE\"+ \"horro"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "!path:2742..2092,1190,\"438..636  re:horror"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.kv:\"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67+\"Stra\u00dfe\"+NONE,or parent.nope:13s -parent.x:\u85ac\u5c4b + odyssey-\u85ac\u5c4b + '5h'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!nope:\"none\" + \"51h\" + \"Stra\u00dfe#level\"\tbody horror=steam\t(-level:\"\ud800\" OR TEXT:reacher#horror !kv:netflix+ DE-Dune+ 'Two' !re:\"1976..1846\", zendaya, odyssey#x a OR parent.text:'\u0639\u0631\u0628\u064a' re:zendaya,\">=2996)"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"zendaya\" PARENT.TEXT:>2777 OR \"Dune  nope:34  TEXT:Part OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!status:\"\u6f22\u5b57\",\u0149,\"P"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(steam\tnope"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "re:\">=1759\"+dune+\"<=12"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-()\t!<1062\tparent.text:\"679+ \"1409\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!userId:'>72'"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR re:1402..2224 ,netflix !caf\u00e9  or OR a -re:\"caf\u00e9\"  level:2229..978"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(-Dune OR !reacher\tparent.re:'NONE'\tnope:1230) http.status:Two OR (kv:'<1887'  status:'level'  'or')\tstatus:Sci-Fi\t!parent.level:x -kv:x"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "text:1312 ,'Stra"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-Gr\u00f6\u00dfe:\"x,1313"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-()\t-(!>=548\t\u85ac\u5c4bnetflix\t(level:\"body horror'Sci-Fi, \"\u6f22\u5b57, 1802))\t!parent.kv:the+2157..22\u6f22\u5b5704"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!nope:horror(DE"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-x:222+ '1298'+ \"1842..1456  text:\"Sci"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "->"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(a OR !'365' horror)\t>=1987\t-status:500|Chalamet"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-level:49m,'480..1531'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(!GR\u00d6SSE:\"2938..1002 47 Gr\u00f6\u00dfe:\"\u0085\" OR !kv:odyssey'Chalamet+\"\u0085)\t!status:\"NONE,Sci-Fi,1162\t!'odyssey' USERID:\"2098\",or,2531 !cafe OR \uff08 kv:reacher+NONE@DE -path:'21x',NONE  !RE:or,\"171..47  !Gr\u00f6\u00dfe:\"horror,>1653 OR (path:\"<=1200  PARENT.RE:\"<1496)\tkv:500|steam,\"OR\"\tx"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(!GR\u00d6SSE:\"2938..1002 47 Gr\u00f6\u00dfe:\"\u0085\" OR !kv:odyssey'Chalamet ,\"\u0085) !status:\"NONE, Sci-Fi, 1162 !'odyssey' USERID:\"2098\"+or+2531 !cafe OR \uff08 kv:reacher+ NONE@DE -nope:'Sci-Fi'\tkv:\u85ac\u5c4b\t(kv:netflix !DE) OR 'dune_OR'  !x:>=571"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "2096  level'NONE"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "status:\"\u85ac\u5c4b,<2940"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!x:\"horror,\"\u85ac\u5c4b\",\"OR"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "'2911'  -(x:DE)  \uff08netflix|odyssey"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "221..1198\ta.b:or\u85ac\u5c4b OR -level:\u85ac\u5c4b !kv:\"b\",'the',17h  (NOPE:level#Part+\"<70 -cafe)\todyssey level:\u0411\u0440\u0430\u0442,Chalamet-/api,\"50\" OR -1275..2655 OR -2370..1430  parent.text:\"500\" () !parent.nope:'Part' OR "}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "n,ope:2210 OR !\"dune\t-\"421 !horror path:189"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "level:'\u85ac\u5c4b','/api',23 (level:\"1637..2783  kv:\"\ud83d\ude00,\"odyssey) (userId:2862\tlevel:\"x\t-(text:2444..2990 userId:\"<=2278\",\"505\"))"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!path:\"horror"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "!a.b:level  -(x:\"2017 ,\u0411\u0440\u0430\u0442)"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:'\u00df'  a OR a  !us"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "level:1131..268 !kv:\"b\",'the',17h ((NOPE:level#Part + \"<70 -cafe)\todyssey level:b ,'none' OR >=1283 desert !\u00c5)"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.text:\"500\" () !parent.nope:'Part' OR \"81..595\" !"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!parent.re:'75s',2210,Chalamet"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "1227..1934\t!horror"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "http.status:'\u85ac\u5c4b' ,'/api' (level:\"1637..2783  kv:\"\ud83d\ude00+\"odyssey) (userId:2862\tlevel:\"x\t-(parent.kv:10x userId:\"<=2278\",\"505\"))"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!kv:'odyss\u03c2ey'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-status:'or.\u0411\u0440\u0430\u0442'\t-re:\"Two500,1898,'e\u0301\u0301'\t\"661..354\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(desert(Dune  (x:'caf\u00e9',\"2161..1071\",us|desert))"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!10"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-level:\ud83d\ude00"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:Sci-Fi,'2061..2945',a OR !Sci-Fi=netflix  http.status:\"1258\"+>323+steam  status:\">=2295\"+86s  \"\u001c OR nope:2844..1069\t!OR\t-x:Chalamet OR !parent.text:e\u0301\u0301"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!2125\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(-Part re:\"2\"+>1562) OR a  x:\">1554"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "()\u85ac\u5c4b a"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-parent.nope:\u00c5\ud83d\ude00+\u00df  x:'1h'+'\u0085'+'horror'  -(!level:'\u85ac\u5c4b')"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:204"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!k\ufeffv:>1"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "!11\uff24s\t-kv:Part+Two"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "<2821 http.status:'Chalamet' userId:\"NONE\" OR '\ufeff' OR \"2672\"\t-x:or path:caf\u00e9 userId:\"<=379\" OR \u0411\u0440\u0430\u0442netflix  http.status:steam|Stra\u00dfe,2876\tkv:>=783,\"<=1238\",'cafe'\t\ud835\udd18\ud835\udd2b\ud835\udd26-NONE"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-kv:'body horror',\">=2712\",52h"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-\u00df\t!1694..211\t(!paren"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "65x -RE:\"<931"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(text:47,'2127',917)\t-kv:\"\u0441\u043a\u043e\u0440\u043e,\"2906,x OR -()\t(http.status:\"1280..1568\"  userId:\uff24)\t-PARENT.RE:us -text:netflix !'b'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:'us',\"500 text:DE,body horr\u30f1\u30f4\u30a1or parent.text:\"level+\"681..1893\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "->=1071 -()"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "a OR none,steam \"2208..2019 kv:2784  -Gr\u00f6\u00dfe:<1968  (KV:\"Stra\u00dfe\" -u\u03a3serId:\"\uff11\uff12 nope:<2776) re:\"Sci-Fi\",\u2028,desert\"cafe OR \"Part\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "a OR text:'1872'  !nope:\"Sci-Fi  text:\"\u0663\""}, "expect": [0, 1, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-nope:\"47\t!'desert'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:\"NONE\"+'235' level:77h -(-\"22m\tstatus:22"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-status:'or.\u0411\u0440\u0430\u0442'\t-re:\"Two500+1898+'e\u0301\u0301'\t\"661..354\""}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "(desert(Dune (http.status:'caf\u00e9'))"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!X:\"Sci-Fi+278..1025"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-re:<521 cafe !Gr\u00f6\u00dfe:66 + 63h"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "path:\"NONE\"\u00c5+\"765..271\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-re:\"NONE\""}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "re:\"none+67m+61x  parent.x:17x,\">159,60  -(!Two Gr\u00f6\u00dfe:163)"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-path:\"desert\""}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "(-(parent.re:\ud83c\uddef\ud83c\uddf5  USERID:<=1682)) -parent.nope:\u00c5+ \u00df x:'1h'+ '\u0085'+ 'horror'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(!x:\"x ,\"us ,\"952 OR parent.level:reacher-Dune, \">=2227  -re:\"1972\"  x OR status:\"a reacher a.b:'none') \"13m userId:\"NONE\" level:'>=2019' OR text:b\t!'Two' OR a"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-\"<=379-\""}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:\u0130 !body horror\t-(a.b:Part\t-kv:'ca\u30f1\u30f4\u30a1fe')\t-NONE OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-parent.re:18s + Part!level + 'Stra\u00dfe' -us -(-parent.text:caf\u00e9 \"\u01c5\" (-\"\u85ac\u5c4b\"))"}, "expect": [1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "()"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "nope:65x"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.nope:\u01302009..921"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-NOPE:\"1551\"\ta OR -kv:\"\u0441\u043a\u043e\u0440\u043e+\"2906+x  !text:Dune(  http.status:'the'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:\"none\tkv:34\t!level:\"2876..805+u\"s+'56h'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "level:2905..455 parent.kv:'\ud83c\uddef\ud83c\uddf5' parent.text:\"level+ \"681..1893\"\u13a0"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR a -path:\uff1a"}, "expect": [0, 1, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR none,steam \"2208..2019 kv:2784  -Gr\u00f6\u00dfe:<1968  (KV:\"Stra\u00dfe\" -u\u03a3serId:\"\uff11\uff12 nope:22s) re:\"Sci-Fi\",\u2028,desert\"cafe OR \"Part\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR text:'254..1877' !nope:'2152' ,\"\u0085 ,uscaf\u00e9 (2651 nope:'DE', dune(or)"}, "expect": [0, 1, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:\"NONE\"+ '235' level:77h -(-\"22m\tstatus:2"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "horr(or@x"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "()  !userId:44,914..509,'<=1653' OR a !http.status:horror+<1588 a OR -level:/api"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "status:x,\"cafe(/api\"\t!\"NONE"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "()  !userId:44, 914..509, '<=1653' OR a !http.status:horror+ <1588 a OR -level:/api"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "status:x, \"cafe(/api\"\t!\"NONE"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(status"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "995..2924"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-re:\"x\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "steam  -Gr\u00f6\u00dfe:a=DE  text:1944+\"\u01c5\"+\"Part\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "steam  -Gr\u00f6\u00dfe:a=DE  text:1944 + \"\u01c5\" + \"P"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "re:\"54"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a OR RE:83s,'2485..2143',<340 OR !http.status:\"Sci-Fi@\u85ac\u5c4b  >2263\t76m"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "-userId:2308..271\u20145,2974 -()"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-no"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-500|level) parent.level:OR,'OR' !\"1862"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "Chalamet  http.status:2143,\"2929,\"1638..2966\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(-500|level) parent.level:OR+'OR' !\"1862"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "Chalamet  http.status:2143, \"2929, \"1638..2966\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "status:\">=2033\t'<=1315'\tkv:\"\ud83c\uddef\ud83c\uddf5"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "(\"2812\" 2933 \"Stra\u00dfe\")\tRE:2803..226\tbody horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(!re:\"body ho"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-lev"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "!'1061..31'\tnope:\"602..673\"+\">=1889\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "KV:\"1287..1112\",'86x',\"Part\u85ac\u5c4b parent.x:Sci-Fi"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-reac\uff08her\"x !\u201c"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "-\"x)NONE\""}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "kv:\"stea"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "nope:Stra\u00dfe,\"\u2028\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "->848 -(-text:'<2"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "text:OR,level!the\t-re:steam@netflix,'dune'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "P"}, "expect": [0]}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-text:\u85ac\u5c4b\t-a.b:69x,horror,\"230\")"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "re:\"1240..2367\",\"a\"cafe\tx:2790..2541,\"1858..2202,\"647\tlevel:DE OR \u2014\t-nope:21h,500\t\"539..1539 -nope:'1665'+>=1422 re:'66x'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-text:'2657..2162'"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "\"0s\" 'horror' -TEXT\ufeff:\"dune\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "-(!re:\"none  !2262..1469  -'DE') !Chalamet_level x:\uab70 \"52\" OR !text:\"1182\"+-\"1004\t!level:\"/api,263 OR -status:cafe (!\u85ac\u5c4b  re:b) re:\"b\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!'1061..31'\tnope:\"602..673\" + \">=1889\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "x:\"1287..1112\" nope:354..2633 ,\"/api=\u0411\u0440\u0430\u0442\" ,Part"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "a OR !re:2322 !\u201c\tre:b#Two, \"x)NONE\", \u00df\t-parent.level:body horror,\u85ac\u5c4b,\"odyssey,x OR a OR !nope:\"500 '2426..\ufb011044' !74"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:Stra\u00dfe"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.x:\"710..398 +"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "http.status:2069\t'632..708'\t\">1190\" OR -status:\u00c5 nope:\"553..2311\"\tx:OR+ level!the+ \"1865"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "path:\"738 ,76x http.status:\u201c ()"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!28x\tparent.level:\"ca"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "!nope:'2126'\tlevel:368"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "TEXT:Two"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "text:\"none,none+2790..2541\t"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-x:'>=17:17'+320..539+b)level nope:\u200b re:'66x' OR x:1025..284 ,\"horror\" -status:59h (!\"86h)"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "2486"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(!re:\"none  !2262..1469  -'DE') !Chalamet_level x:\uab70 \"52\" OR !text:\"1182\" -+ \"1004\t!level:\"/api, 263 OR -status:cafe (!\u85ac\u5c4b  re:b) re:\"b\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!level:b  nope:\"\u201c,\"DE\"\uff24"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "\u201c-http.status:caf\u00e9(OR+\"88m a.b:NONE nope:'zendaya)Stra\u00dfe',\ufb01 OR userId:\"Sci-Fi\" http.status:1828..1929 \"\u1e9e OR -parent.re:1112..240,185..1177,\"NONE  http.status:\u0441\u043a\u043e\u0440\u043e+500,\u0411\u0440\u0430\u0442+'560'  -path:x\t'\u2028' OR a\t-parent.kv:\"steam:or,\u0411\u0440\u0430\u0442"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "parent.level:21h+<=1467+'a' text:\"\u00c5"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "parent.re:\"OR+'>787' -(!14 level:558,\"2309..2945) !'>=2308'"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "!\"\u00df"}, "expect": [0, 1, 2, 3]}
-{"case": {"op": "match", "schema": "dynamic", "source": "!\"2158..1521\"\t'500'\t-level:'reacher'\ta OR !\"Stra\u00dfe\" !\"342 OR re:\u0149,\"DE=desert\",\"\uff11\uff12"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "(-(-PARENT.NOPE:<=2162,x,585..1279\tTwo) -re:'0',OR,\u0000)"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "a.b:\"500,\"\u85ac\u5c4b,\"1266..2905\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "() LEVEL:levelnone (!\uab70 '\u85ac\u5c4b' re:2090) level:caf\u00e9 (NOPE:\"921..2158,\"152\",Chalamet\") OR 'Sci-Fi'"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-http.status:\"or\" ,\u201d ,\"88m a.b:NONE nope:'zendaya)Stra\u00dfe', \ufb01 OR userId:\"Sci-Fi\" http.status:1828..1929 \"\u1e9e OR -parent.nope:1112..240 x:213..2160+\u0639\u0631\u0628\u064a+\"OR\" !<2385 http.status:zendaya!Stra\u00dfe ,'NONE' path:\"1443 OR parent.text:\"/api\" ,<=2517"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "parent.level:'a' text:\"\u00c5 userId:'11h' OR !parent.re:436..172"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "level:558, \"2309..2945  Gr\u00f6\u00dfe:<1951\t!\"or:Dune\ta OR a OR \"500\"  '500'  !kv:'Stra\u00dfehorror'\thttp.status:<=2510 OR !us"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(-RE:\"\ufb01 ,\">338 ,1364..2860 userId:b ,\"b\" ,>=2482)"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:555  -1792..2299  a OR -a.b:\"\u85ac\u5c4b+\"1266..2905\"  parent.text:\"Stra\u00dfe\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-(!\"<=362\"\t-userId:'horror'\tpath:\"\u201c,\"69m,\u0085 OR a a OR a \"67)\t!\"netflix\t-('S"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-('Two'\t(steam\t-parent.level:\"cafe\tparent.level:312..55)) userId:\"1934..2322"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-kv:\"2477..2241\"+ Two+ Sci-Fi  re:\ud800  parent.re:>766 + '\uab70' + 'x' !level:\"26h\" STATUS:\"85m\" OR a"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"none -(-(!http.status:"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-<486  !\"<2461\" OR !parent.kv:518..2211 level:Two!zendaya  !text:'2928..357' + \"Chalamet\" +\ufb01 \ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67"}, "expect": []}

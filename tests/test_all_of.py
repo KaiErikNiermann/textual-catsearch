@@ -159,3 +159,65 @@ def test_plus_is_the_character_the_reserve_was_kept_for() -> None:
     query = parse("person:A24+Neon", SCHEMA)
     assert query.terms == (Term("person", ("A24", "Neon"), every=True),)
     assert query.diagnostics == ()
+
+
+# --- every spelling of a list is the same list ---------------------------------------------
+_VALUES = ("drama", '"drama"', '"sci fi"', '"a,b"', '"a+b"')
+_SPACING = (("", ""), ("", " "), (" ", ""), (" ", " "), ("", "  "))
+
+
+@pytest.mark.parametrize("sep", [",", "+"])
+@pytest.mark.parametrize("first", _VALUES)
+@pytest.mark.parametrize("second", ('"x"', "x", '"y z"'))
+@pytest.mark.parametrize(("before", "after"), _SPACING)
+def test_spaces_beside_a_separator_never_split_the_list(
+    sep: str, first: str, second: str, before: str, after: str
+) -> None:
+    """`genre:a + b`, `genre:a ,b`, `genre:"a"+ "b"`: all the list `genre:a<sep>b`."""
+    compact = f"genre:{first}{sep}{second}"
+    spaced = f"genre:{first}{before}{sep}{after}{second}"
+    assert parse(spaced, SCHEMA) == parse(compact, SCHEMA)
+    assert len(parse(spaced, SCHEMA).terms) == 1
+    assert parse(spaced, SCHEMA).diagnostics == ()
+
+
+@pytest.mark.parametrize(
+    "source",
+    ["genre:a + -genre:b", "genre:a + (genre:b)", "genre:a + OR genre:b", "genre:a + kind:tv"],
+)
+def test_a_separator_does_not_swallow_a_clause_of_its_own(source: str) -> None:
+    """What starts a clause (a sign, a bracket, OR, a key) is never the next value: the stray
+    separator falls away and the clause stays its own, as with no separator at all."""
+    assert parse(source, SCHEMA).expr == parse(source.replace(" + ", " "), SCHEMA).expr
+
+
+# --- completion for every member of a list -------------------------------------------------
+_VOCAB = Vocabulary(
+    {"genre": (VocabEntry("horror", 3), VocabEntry("thriller", 2), VocabEntry("drama", 1))}
+)
+
+
+@pytest.mark.parametrize(
+    ("source", "caret", "inserts"),
+    [
+        # the first member, the list's other value left out and kept as written
+        ("genre:hor+thriller", 9, ["genre:horror+thriller"]),
+        ("genre:hor,thriller", 9, ["genre:horror,thriller"]),
+        ("genre:hor + thriller", 9, ["genre:horror + thriller"]),
+        ('genre:"hor"+"thriller"', 10, ['genre:horror+"thriller"']),
+        # a middle member
+        ("genre:horror+th+drama", 15, ["genre:horror+thriller+drama"]),
+        ("genre:horror , th , drama", 17, ["genre:horror , thriller , drama"]),
+        # the last member
+        ("genre:horror+thr", 16, ["genre:horror+thriller"]),
+        ("genre:horror + thr", 18, ["genre:horror + thriller"]),
+        ('genre:horror+"thr', 17, ["genre:horror+thriller"]),
+        # an empty member offers every value but the listed ones
+        ("genre:horror+", 13, ["genre:horror+thriller", "genre:horror+drama"]),
+        ("genre:horror + ", 15, ["genre:horror + thriller", "genre:horror + drama"]),
+    ],
+)
+def test_every_member_of_a_list_completes_against_its_field(
+    source: str, caret: int, inserts: list[str]
+) -> None:
+    assert [p.insert for p in suggest(source, caret, SCHEMA, _VOCAB)] == inserts

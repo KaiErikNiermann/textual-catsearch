@@ -246,7 +246,7 @@ def _clause(rng: random.Random, name: SchemaName) -> str:
     sign = rng.choice(("", "", "", "-", "!"))
     if rng.randrange(3) == 0:
         return sign + _quoted(rng, _value(rng))
-    joiner = rng.choice((",", ",", "+"))
+    joiner = rng.choice((",", ",", "+", ", ", " + ", "+ ", " ,"))
     values = joiner.join(_quoted(rng, _value(rng)) for _ in range(rng.choice((1, 1, 1, 2, 3))))
     return f"{sign}{_key(rng, name)}:{values}"
 

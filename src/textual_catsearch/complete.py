@@ -228,6 +228,12 @@ def _field_values[Row](
     seps = "," if "+" in extra else ",+"
     spans = separated(value, seps)
     lo, hi = next(span for span in spans if span[0] <= caret <= span[1])
+    # The segment's own padding stays where it was: completing `hor` in `genre:hor + x` keeps
+    # the space before the `+`.
+    padded = value[lo:hi]
+    left = len(padded) - len(padded.lstrip())
+    right = 0 if left == len(padded) else len(padded) - len(padded.rstrip())
+    lo, hi = lo + left, hi - right
     lead, segment, rest = value[:lo], value[lo:hi], value[hi:]
     # The list's other values are already asked for: offering `drama` again after
     # `genre:drama,` would only write the clause's own value in twice.

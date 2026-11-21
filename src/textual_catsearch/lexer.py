@@ -171,8 +171,8 @@ def lex(source: str) -> tuple[Token, ...]:
             break
         start = i
         body, i = _scan(source, i)
-        if tokens and continues(tokens[-1].body) and _joins(body):
-            # `cast:"Ada", "Grace"`: the space after a list's comma is not the end of it.
+        if tokens and _list_goes_on(tokens[-1].body, body):
+            # `cast:"Ada", "Grace"`, `genre:a + b`: a space beside a separator ends nothing.
             tokens[-1] = Token(Guarded((*tokens[-1].body.runs, *body.runs)), tokens[-1].start, i)
         else:
             tokens.append(Token(body=body, start=start, end=i))
@@ -193,7 +193,7 @@ def _has_key(body: Guarded) -> bool:
 
 
 def continues(body: Guarded) -> bool:
-    """Does this token end a ``key:`` clause on an unquoted comma, so its list goes on?
+    """Does this token end a ``key:`` clause on an unquoted ``,`` or ``+``, so its list goes on?
 
     ``genre:drama, comedy`` is one clause, as ``genre:drama,comedy`` is: people put a space
     after a comma, and reading the space as the end of the list would turn ``comedy`` into a
@@ -201,7 +201,20 @@ def continues(body: Guarded) -> bool:
     since a bare word's comma (``hello, world``) is part of the text it searches.
     """
     last = body.runs[-1] if body.runs else ("", True)
-    return not last[1] and last[0].endswith(",") and _has_key(body)
+    return not last[1] and last[0][-1:] in (",", "+") and _has_key(body)
+
+
+def _list_goes_on(before: Guarded, after: Guarded) -> bool:
+    """Does ``after`` carry on the list of the ``key:`` clause ``before``?
+
+    When a separator ends ``before`` (``genre:a,``) or starts ``after`` (``+b``, a lone ``+``),
+    the space between them sits beside a separator and ends nothing, so ``genre:a + b`` is
+    ``genre:a+b`` and ``genre:a , b`` is ``genre:a,b``. The cost: a field that spells its
+    values with ``+`` reads ``re:a +b`` as ``re:a+b``; quoting keeps the two apart.
+    """
+    first = after.runs[0] if after.runs else ("", True)
+    leads = not first[1] and first[0][:1] in (",", "+")
+    return (continues(before) or (leads and _has_key(before))) and _joins(after)
 
 
 def _joins(body: Guarded) -> bool:

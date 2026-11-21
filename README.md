@@ -73,7 +73,7 @@ A complete, runnable version is in [`examples/books.py`](examples/books.py): `po
 | Syntax | Meaning |
 | --- | --- |
 | `dune messiah` | bare words search the `bare` field; every word must match |
-| `author:herbert` | a field; comma-separated values are alternatives (`genre:sci-fi,fantasy`), and a space after a comma keeps the list going (`cast:"Ada", "Grace"`) |
+| `author:herbert` | a field; comma-separated values are alternatives (`genre:sci-fi,fantasy`), and a space beside a comma keeps the list going (`cast:"Ada", "Grace"`) |
 | `genre:sci-fi+fantasy` | values joined by `+` must all hold: the rows tagged both, as `(genre:sci-fi) (genre:fantasy)` |
 | `author:"Le Guin"` | quotes make one value; `""` inside quotes is a literal quote |
 | `-genre:horror`, `!genre:horror` | negation |
@@ -83,7 +83,7 @@ A complete, runnable version is in [`examples/books.py`](examples/books.py): `po
 | `series:none` | rows with nothing under the field |
 | `follows.year:<1970` | ask the question of the rows a relation leads to |
 
-A key written twice ORs (`format:ebook format:hardcover` is `format:ebook,hardcover`, and `genre:drama genre:sci-fi+fantasy` is `genre:drama OR genre:sci-fi+fantasy`); different keys AND. A field whose accessor returns several values matches a value when any of them does, so `genre:sci-fi` asks "is sci-fi among the genres", `,` asks "is one of these", and `+` "are all of these"; each value is compared as it would be alone (a substring for a `TextField`, equality for an `EnumField`, a range for a `NumberField`). One list is one or the other: `genre:a,b+c` is reported and read as the `,` list, with `+` as a character, so group them instead (`(genre:a,b) genre:c+d`). `+` with no spaces around it is the separator; a field that declares `+` as its own (`unquoted="+"`, a regex field) keeps it as a character. The parser never raises: an unknown field is searched as text, a half-typed `kind:` constrains nothing, and every recovery is reported as a `Diagnostic` (`query.notice` gives one line for a status bar; the `SearchBar` shows it on its hint line).
+A key written twice ORs (`format:ebook format:hardcover` is `format:ebook,hardcover`, and `genre:drama genre:sci-fi+fantasy` is `genre:drama OR genre:sci-fi+fantasy`); different keys AND. A field whose accessor returns several values matches a value when any of them does, so `genre:sci-fi` asks "is sci-fi among the genres", `,` asks "is one of these", and `+` "are all of these"; each value is compared as it would be alone (a substring for a `TextField`, equality for an `EnumField`, a range for a `NumberField`). One list is one or the other: `genre:a,b+c` is reported and read as the `,` list, with `+` as a character, so group them instead (`(genre:a,b) genre:c+d`). Spaces beside a separator end nothing, so `genre:a + b`, `genre:a, b` and `genre:a ,b` are the lists they look like. A field that declares `+` as its own (`unquoted="+"`, a regex field) keeps it as a character; there, quote a value to keep a following `+word` apart (`re:"a+" +b`). The parser never raises: an unknown field is searched as text, a half-typed `kind:` constrains nothing, and every recovery is reported as a `Diagnostic` (`query.notice` gives one line for a status bar; the `SearchBar` shows it on its hint line).
 
 ## Field kinds
 

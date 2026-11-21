@@ -6,7 +6,7 @@ import { quote } from "./render.ts";
 import { Vocabulary, unquoted } from "./schema.ts";
 import type { Completions, Schema, VocabEntry } from "./schema.ts";
 import { fold, wordPrefixed } from "./text.ts";
-import { compareCodePoints, countChar, partition, rpartition, rstripChars, strip, stripChars, lstripChars } from "./unicode.ts";
+import { compareCodePoints, countChar, lstrip, lstripChars, partition, rpartition, rstrip, rstripChars, strip, stripChars } from "./unicode.ts";
 
 /**
  * One completion; splice it with `apply`. A `field` suggestion turns a bare word into
@@ -188,7 +188,13 @@ function fieldValues<Row>(
   const extra = unquoted(spec);
   // `,` and `+` both end a value, unless the field spells its values with `+` (a regex).
   const spans = separated(value, extra.includes("+") ? "," : ",+");
-  const [lo, hi] = spans.find(([a, b]) => a <= caret && caret <= b) ?? [0, value.length];
+  const [start, end] = spans.find(([a, b]) => a <= caret && caret <= b) ?? [0, value.length];
+  // The segment's own padding stays where it was: completing `hor` in `genre:hor + x` keeps the
+  // space before the `+`.
+  const padded = value.slice(start, end);
+  const left = padded.length - lstrip(padded).length;
+  const right = left === padded.length ? 0 : padded.length - rstrip(padded).length;
+  const [lo, hi] = [start + left, end - right];
   const lead = value.slice(0, lo);
   const segment = value.slice(lo, hi);
   const rest = value.slice(hi);

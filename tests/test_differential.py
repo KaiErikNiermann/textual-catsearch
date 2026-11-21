@@ -105,7 +105,7 @@ def _grounded(draw: st.DrawFn) -> tuple[SchemaName, str]:
             st.lists(st.sampled_from([e.value for e in vocab.of(field)]), min_size=1, max_size=3)
         )
         sign = draw(st.sampled_from(("", "", "-")))
-        joiner = draw(st.sampled_from((",", "+")))
+        joiner = draw(st.sampled_from((",", "+", ", ", " + ", " +")))
         clauses.append(f"{sign}{field}:" + joiner.join(quote(v) for v in values))
     return name, draw(st.sampled_from((" ", " OR "))).join(clauses)
 

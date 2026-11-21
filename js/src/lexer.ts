@@ -184,8 +184,8 @@ export function lex(source: string): Token[] {
     const [body, end] = scan(source, i);
     i = end;
     const last = tokens.at(-1);
-    if (last !== undefined && continues(last.body) && joins(body)) {
-      // `cast:"Ada", "Grace"`: the space after a list's comma is not the end of it.
+    if (last !== undefined && listGoesOn(last.body, body)) {
+      // `cast:"Ada", "Grace"`, `genre:a + b`: a space beside a separator ends nothing.
       tokens[tokens.length - 1] = { body: new Guarded([...last.body.runs, ...body.runs]), start: last.start, end };
     } else {
       tokens.push({ body, start, end });
@@ -207,14 +207,26 @@ function hasKey(body: Guarded): boolean {
 }
 
 /**
- * Does this token end a `key:` clause on an unquoted comma, so its list goes on?
+ * Does this token end a `key:` clause on an unquoted `,` or `+`, so its list goes on?
  *
  * `genre:drama, comedy` is one clause, as `genre:drama,comedy` is: people put a space after a
- * comma. Only a token with a key continues, since a bare word's comma is part of its text.
+ * separator. Only a token with a key continues, since a bare word's comma is part of its text.
  */
 export function continues(body: Guarded): boolean {
   const last = body.runs.at(-1);
-  return last !== undefined && !last[1] && last[0].endsWith(",") && hasKey(body);
+  return last !== undefined && !last[1] && (last[0].endsWith(",") || last[0].endsWith("+")) && hasKey(body);
+}
+
+/**
+ * Does `after` carry on the list of the `key:` clause `before`? When a separator ends `before`
+ * (`genre:a,`) or starts `after` (`+b`, a lone `+`), the space between sits beside a separator
+ * and ends nothing: `genre:a + b` is `genre:a+b`. The cost: a field that spells its values with
+ * `+` reads `re:a +b` as `re:a+b`; quoting keeps the two apart.
+ */
+function listGoesOn(before: Guarded, after: Guarded): boolean {
+  const first = after.runs[0];
+  const leads = first !== undefined && !first[1] && (first[0].startsWith(",") || first[0].startsWith("+"));
+  return (continues(before) || (leads && hasKey(before))) && joins(after);
 }
 
 /** Can this token be the next value of a list? Not if it starts a clause of its own. */
