@@ -183,9 +183,45 @@ export function lex(source: string): Token[] {
     const start = i;
     const [body, end] = scan(source, i);
     i = end;
-    tokens.push({ body, start, end });
+    const last = tokens.at(-1);
+    if (last !== undefined && continues(last.body) && joins(body)) {
+      // `cast:"Ada", "Grace"`: the space after a list's comma is not the end of it.
+      tokens[tokens.length - 1] = { body: new Guarded([...last.body.runs, ...body.runs]), start: last.start, end };
+    } else {
+      tokens.push({ body, start, end });
+    }
   }
   return tokens;
+}
+
+/** What a key is spelled with, as `Schema` requires of every name and dynamic key. */
+const KEY_CHARS = /^[A-Za-z0-9_.-]*$/u;
+const LEADS = "(-!";
+const OPERATORS = new Set(["OR", "|"]);
+
+/** Does the token open with `key:` (after any `(`, `-` or `!`)? */
+function hasKey(body: Guarded): boolean {
+  const [head, found] = body.partition(":");
+  const key = lstripChars(head, LEADS);
+  return found && key !== "" && !key.startsWith(".") && !key.startsWith("-") && KEY_CHARS.test(key);
+}
+
+/**
+ * Does this token end a `key:` clause on an unquoted comma, so its list goes on?
+ *
+ * `genre:drama, comedy` is one clause, as `genre:drama,comedy` is: people put a space after a
+ * comma. Only a token with a key continues, since a bare word's comma is part of its text.
+ */
+export function continues(body: Guarded): boolean {
+  const last = body.runs.at(-1);
+  return last !== undefined && !last[1] && last[0].endsWith(",") && hasKey(body);
+}
+
+/** Can this token be the next value of a list? Not if it starts a clause of its own. */
+function joins(body: Guarded): boolean {
+  const first = body.runs[0];
+  const opens = first !== undefined && !first[1] && (LEADS + ")").includes(first[0].charAt(0)) && first[0] !== "";
+  return !opens && !OPERATORS.has(body.text) && !hasKey(body);
 }
 
 /** One token from `i`: its runs of quoted and unquoted text, and where it ended. */
@@ -236,11 +272,17 @@ export function separated(text: string, sep: string): (readonly [number, number]
   return spans;
 }
 
-/** The `[start, end)` span of the token under `cursor` (an empty span on whitespace). */
+/**
+ * The `[start, end)` span of the token under `cursor` (an empty span on whitespace).
+ *
+ * Whitespace after a list's trailing comma (`genre:drama, |`) is still inside the clause: what
+ * is typed there joins the list, so the span runs from the clause to the cursor.
+ */
 export function activeSpan(source: string, cursor: number): readonly [number, number] {
   const c = Math.max(0, Math.min(cursor, source.length));
   for (const tok of lex(source)) {
     if (tok.start <= c && c <= tok.end) return [tok.start, tok.end];
+    if (tok.end < c && continues(tok.body) && [...source.slice(tok.end, c)].every((ch) => isSpace(ch))) return [tok.start, c];
   }
   return [c, c];
 }

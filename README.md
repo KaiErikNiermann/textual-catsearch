@@ -73,7 +73,7 @@ A complete, runnable version is in [`examples/books.py`](examples/books.py): `po
 | Syntax | Meaning |
 | --- | --- |
 | `dune messiah` | bare words search the `bare` field; every word must match |
-| `author:herbert` | a field; comma-separated values are alternatives (`genre:sci-fi,fantasy`) |
+| `author:herbert` | a field; comma-separated values are alternatives (`genre:sci-fi,fantasy`), and a space after a comma keeps the list going (`cast:"Ada", "Grace"`) |
 | `author:"Le Guin"` | quotes make one value; `""` inside quotes is a literal quote |
 | `-genre:horror`, `!genre:horror` | negation |
 | `a OR b`, `a \| b` | alternation, binding tighter than juxtaposition: `a OR b c` is `(a OR b) c` |

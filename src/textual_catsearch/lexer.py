@@ -171,8 +171,44 @@ def lex(source: str) -> tuple[Token, ...]:
             break
         start = i
         body, i = _scan(source, i)
-        tokens.append(Token(body=body, start=start, end=i))
+        if tokens and continues(tokens[-1].body) and _joins(body):
+            # `cast:"Ada", "Grace"`: the space after a list's comma is not the end of it.
+            tokens[-1] = Token(Guarded((*tokens[-1].body.runs, *body.runs)), tokens[-1].start, i)
+        else:
+            tokens.append(Token(body=body, start=start, end=i))
     return tuple(tokens)
+
+
+# What a key is spelled with, as `Schema` requires of every name and dynamic key.
+_KEY_CHARS: Final[frozenset[str]] = frozenset(string.ascii_letters + string.digits + "_.-")
+_LEADS: Final[str] = "(-!"
+_OPERATORS: Final[frozenset[str]] = frozenset({"OR", "|"})
+
+
+def _has_key(body: Guarded) -> bool:
+    """Does the token open with ``key:`` (after any ``(``, ``-`` or ``!``)?"""
+    head, found, _ = body.partition(":")
+    key = head.lstrip(_LEADS)
+    return found and key[:1] not in ("", ".", "-") and all(ch in _KEY_CHARS for ch in key)
+
+
+def continues(body: Guarded) -> bool:
+    """Does this token end a ``key:`` clause on an unquoted comma, so its list goes on?
+
+    ``genre:drama, comedy`` is one clause, as ``genre:drama,comedy`` is: people put a space
+    after a comma, and reading the space as the end of the list would turn ``comedy`` into a
+    title search that keeps ``drama,`` with its comma. Only a token with a key continues,
+    since a bare word's comma (``hello, world``) is part of the text it searches.
+    """
+    last = body.runs[-1] if body.runs else ("", True)
+    return not last[1] and last[0].endswith(",") and _has_key(body)
+
+
+def _joins(body: Guarded) -> bool:
+    """Can this token be the next value of a list? Not if it starts a clause of its own."""
+    first = body.runs[0] if body.runs else ("", True)
+    opens = not first[1] and first[0][:1] in (*_LEADS, ")")
+    return not opens and body.text not in _OPERATORS and not _has_key(body)
 
 
 def _scan(source: str, i: int) -> tuple[Guarded, int]:
@@ -224,9 +260,15 @@ def separated(text: str, sep: str) -> tuple[tuple[int, int], ...]:
 
 
 def active_span(source: str, cursor: int) -> tuple[int, int]:
-    """The ``[start, end)`` span of the token under ``cursor`` (empty span on whitespace)."""
+    """The ``[start, end)`` span of the token under ``cursor`` (empty span on whitespace).
+
+    Whitespace after a list's trailing comma (``genre:drama, |``) is still inside the clause:
+    what is typed there joins the list, so the span runs from the clause to the cursor.
+    """
     c = max(0, min(cursor, len(source)))
     for tok in lex(source):
         if tok.start <= c <= tok.end:
             return tok.start, tok.end
+        if tok.end < c and continues(tok.body) and not source[tok.end : c].strip():
+            return tok.start, c
     return c, c

@@ -32,6 +32,7 @@ from textual_catsearch import (
     without,
 )
 from textual_catsearch import parse as _parse
+from textual_catsearch.lexer import active_span
 
 
 def parse(source: str, *, empty_as_text: bool = False) -> Query[Work]:
@@ -82,6 +83,47 @@ def test_lex_keeps_apostrophes_literal() -> None:
 def test_lex_tolerates_an_unterminated_quote() -> None:
     """Half-typed quotes are the normal state of a live query bar, not an error."""
     assert [t.text for t in lex('cast:"Alan Rit')] == ["cast:Alan Rit"]
+
+
+@pytest.mark.parametrize(
+    ("source", "compact"),
+    [
+        ('cast:"Ada", "Grace", "Alan"', 'cast:"Ada","Grace","Alan"'),
+        ("tag:drama, comedy", "tag:drama,comedy"),
+        ("tag:drama,  comedy,thriller", "tag:drama,comedy,thriller"),
+        ('-cast:"Ada",   Grace', '-cast:"Ada",Grace'),
+        ("(tag:drama, comedy) kind:tv", "(tag:drama,comedy) kind:tv"),
+    ],
+)
+def test_a_space_after_a_lists_comma_continues_the_list(source: str, compact: str) -> None:
+    """`key:"A", "B"` is the list `key:A,B`, not `key:A` and two stray title words."""
+    assert parse(source) == parse(compact)
+    assert parse(source).diagnostics == ()
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "tag:drama, kind:tv",
+        "tag:drama, -tag:horror",
+        "tag:drama, (kind:tv)",
+        "tag:drama, OR kind:tv",
+    ],
+)
+def test_a_list_stops_at_a_clause_of_its_own(source: str) -> None:
+    """What starts a clause (a key, a sign, a bracket, `OR`) is never the list's next value."""
+    assert len(lex(source)) > 1
+
+
+def test_a_bare_words_comma_does_not_continue() -> None:
+    assert [t.text for t in lex("hello, world")] == ["hello,", "world"]
+
+
+def test_completion_after_a_lists_comma_and_space_offers_values() -> None:
+    source = "tag:drama, "
+    picks = suggest(source, len(source), SCHEMA, SCHEMA.vocabulary(()))
+    assert all(p.kind == "value" for p in picks)
+    assert active_span(source, len(source)) == (0, len(source))
 
 
 def test_lex_spans_round_trip_to_the_source() -> None:

@@ -123,6 +123,8 @@
 {"case": {"op": "lex", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": [{"end": 10, "runs": [["Gr\u00f6\u00dfe:gro\u00df", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "text:\u00fcn\u00efcode"}, "expect": [{"end": 12, "runs": [["text:\u00fcn\u00efcode", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "field"}, "expect": [{"end": 5, "runs": [["field", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama, "}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": [{"end": 7, "runs": [["reacher", false]], "start": 0}, {"end": 28, "runs": [["cast:", false], ["Alan Ritchson", true]], "start": 8}, {"end": 38, "runs": [["year:2026", false]], "start": 29}]}
 {"case": {"op": "lex", "source": "fault"}, "expect": [{"end": 5, "runs": [["fault", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "kind:tv cast:rit year:2026"}, "expect": [{"end": 7, "runs": [["kind:tv", false]], "start": 0}, {"end": 16, "runs": [["cast:rit", false]], "start": 8}, {"end": 26, "runs": [["year:2026", false]], "start": 17}]}
@@ -133,7 +135,6 @@
 {"case": {"op": "lex", "source": "(kind:mo) year:2026"}, "expect": [{"end": 9, "runs": [["(kind:mo)", false]], "start": 0}, {"end": 19, "runs": [["year:2026", false]], "start": 10}]}
 {"case": {"op": "lex", "source": "cast:Hello)"}, "expect": [{"end": 11, "runs": [["cast:Hello)", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "cast:'Ala"}, "expect": [{"end": 9, "runs": [["cast:'Ala", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "The author:'Le Guin' and book"}, "expect": [{"end": 3, "runs": [["The", false]], "start": 0}, {"end": 14, "runs": [["author:'Le", false]], "start": 4}, {"end": 20, "runs": [["Guin'", false]], "start": 15}, {"end": 24, "runs": [["and", false]], "start": 21}, {"end": 29, "runs": [["book", false]], "start": 25}]}
 {"case": {"op": "lex", "source": "a disjunction pins nothing"}, "expect": [{"end": 1, "runs": [["a", false]], "start": 0}, {"end": 13, "runs": [["disjunction", false]], "start": 2}, {"end": 18, "runs": [["pins", false]], "start": 14}, {"end": 26, "runs": [["nothing", false]], "start": 19}]}
 {"case": {"op": "lex", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": [{"end": 1, "runs": [["a", false]], "start": 0}, {"end": 14, "runs": [["odd:abc,oddx", false]], "start": 2}, {"end": 26, "runs": [["-o:", false], ["ab cde", true]], "start": 15}]}
@@ -141,6 +142,11 @@
 {"case": {"op": "lex", "source": "9999"}, "expect": [{"end": 4, "runs": [["9999", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "zzzznothing"}, "expect": [{"end": 11, "runs": [["zzzznothing", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "expected"}, "expect": [{"end": 8, "runs": [["expected", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "compact"}, "expect": [{"end": 7, "runs": [["compact", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama, kind:tv"}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}, {"end": 18, "runs": [["kind:tv", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "tag:drama, -tag:horror"}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}, {"end": 22, "runs": [["-tag:horror", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "tag:drama, (kind:tv)"}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}, {"end": 20, "runs": [["(kind:tv)", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "tag:drama, OR kind:tv"}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}, {"end": 13, "runs": [["OR", false]], "start": 11}, {"end": 21, "runs": [["kind:tv", false]], "start": 14}]}
 {"case": {"op": "lex", "source": "the odyssey kind:movie"}, "expect": [{"end": 3, "runs": [["the", false]], "start": 0}, {"end": 11, "runs": [["odyssey", false]], "start": 4}, {"end": 22, "runs": [["kind:movie", false]], "start": 12}]}
 {"case": {"op": "lex", "source": "the odyssey"}, "expect": [{"end": 3, "runs": [["the", false]], "start": 0}, {"end": 11, "runs": [["odyssey", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "cast"}, "expect": [{"end": 4, "runs": [["cast", false]], "start": 0}]}
@@ -229,6 +235,18 @@
 {"case": {"op": "lex", "source": "Hitchhiker's"}, "expect": [{"end": 12, "runs": [["Hitchhiker's", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Guide"}, "expect": [{"end": 5, "runs": [["Guide", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "cast:Alan Rit"}, "expect": [{"end": 9, "runs": [["cast:Alan", false]], "start": 0}, {"end": 13, "runs": [["Rit", false]], "start": 10}]}
+{"case": {"op": "lex", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": [{"end": 27, "runs": [["cast:", false], ["Ada", true], [",", false], ["Grace", true], [",", false], ["Alan", true]], "start": 0}]}
+{"case": {"op": "lex", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": [{"end": 25, "runs": [["cast:", false], ["Ada", true], [",", false], ["Grace", true], [",", false], ["Alan", true]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama, comedy"}, "expect": [{"end": 17, "runs": [["tag:drama,", false], ["comedy", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama,comedy"}, "expect": [{"end": 16, "runs": [["tag:drama,comedy", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama,  comedy,thriller"}, "expect": [{"end": 27, "runs": [["tag:drama,", false], ["comedy,thriller", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "tag:drama,comedy,thriller"}, "expect": [{"end": 25, "runs": [["tag:drama,comedy,thriller", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-cast:\"Ada\",   Grace"}, "expect": [{"end": 20, "runs": [["-cast:", false], ["Ada", true], [",", false], ["Grace", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-cast:\"Ada\",Grace"}, "expect": [{"end": 17, "runs": [["-cast:", false], ["Ada", true], [",Grace", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "(tag:drama, comedy) kind:tv"}, "expect": [{"end": 19, "runs": [["(tag:drama,", false], ["comedy)", false]], "start": 0}, {"end": 27, "runs": [["kind:tv", false]], "start": 20}]}
+{"case": {"op": "lex", "source": "(tag:drama,comedy) kind:tv"}, "expect": [{"end": 18, "runs": [["(tag:drama,comedy)", false]], "start": 0}, {"end": 26, "runs": [["kind:tv", false]], "start": 19}]}
+{"case": {"op": "lex", "source": "hello,"}, "expect": [{"end": 6, "runs": [["hello,", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "world"}, "expect": [{"end": 5, "runs": [["world", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "The \"Burbs"}, "expect": [{"end": 3, "runs": [["The", false]], "start": 0}, {"end": 10, "runs": [["Burbs", true]], "start": 4}]}
 {"case": {"op": "lex", "source": "Ritchson"}, "expect": [{"end": 8, "runs": [["Ritchson", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Sten"}, "expect": [{"end": 4, "runs": [["Sten", false]], "start": 0}]}
@@ -359,6 +377,7 @@
 {"case": {"op": "lex", "source": "actors:name 1, name 2"}, "expect": [{"end": 11, "runs": [["actors:name", false]], "start": 0}, {"end": 14, "runs": [["1,", false]], "start": 12}, {"end": 19, "runs": [["name", false]], "start": 15}, {"end": 21, "runs": [["2", false]], "start": 20}]}
 {"case": {"op": "lex", "source": "spaced"}, "expect": [{"end": 6, "runs": [["spaced", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "out"}, "expect": [{"end": 3, "runs": [["out", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "value"}, "expect": [{"end": 5, "runs": [["value", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\"kind:tv\""}, "expect": [{"end": 9, "runs": [["kind:tv", true]], "start": 0}]}
 {"case": {"op": "lex", "source": "cast:x"}, "expect": [{"end": 6, "runs": [["cast:x", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Josh O.Connor"}, "expect": [{"end": 4, "runs": [["Josh", false]], "start": 0}, {"end": 13, "runs": [["O.Connor", false]], "start": 5}]}
@@ -374,7 +393,6 @@
 {"case": {"op": "lex", "source": "on:@ca"}, "expect": [{"end": 6, "runs": [["on:@ca", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Netflix"}, "expect": [{"end": 7, "runs": [["Netflix", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "cast:itch"}, "expect": [{"end": 9, "runs": [["cast:itch", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "value"}, "expect": [{"end": 5, "runs": [["value", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "-genre:hor"}, "expect": [{"end": 10, "runs": [["-genre:hor", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "(-genre:hor"}, "expect": [{"end": 11, "runs": [["(-genre:hor", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "(kind:mo"}, "expect": [{"end": 8, "runs": [["(kind:mo", false]], "start": 0}]}
@@ -393,6 +411,7 @@
 {"case": {"op": "lex", "source": "has"}, "expect": [{"end": 3, "runs": [["has", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "The Hitchhiker's Guide"}, "expect": [{"end": 3, "runs": [["The", false]], "start": 0}, {"end": 16, "runs": [["Hitchhiker's", false]], "start": 4}, {"end": 22, "runs": [["Guide", false]], "start": 17}]}
 {"case": {"op": "lex", "source": "cast:\"Alan Rit"}, "expect": [{"end": 14, "runs": [["cast:", false], ["Alan Rit", true]], "start": 0}]}
+{"case": {"op": "lex", "source": "hello, world"}, "expect": [{"end": 6, "runs": [["hello,", false]], "start": 0}, {"end": 12, "runs": [["world", false]], "start": 7}]}
 {"case": {"op": "lex", "source": "!tag:comedy"}, "expect": [{"end": 11, "runs": [["!tag:comedy", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "on:netflix@jp"}, "expect": [{"end": 13, "runs": [["on:netflix@jp", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "-on:netflix@us"}, "expect": [{"end": 14, "runs": [["-on:netflix@us", false]], "start": 0}]}

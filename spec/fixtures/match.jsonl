@@ -123,6 +123,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "text:\u00fcn\u00efcode"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "field"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "source"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, "}, "expect": [4, 9, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "fault"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:tv cast:rit year:2026"}, "expect": []}
@@ -133,7 +135,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "(kind:mo) year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:Hello)"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:'Ala"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "a disjunction pins nothing"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": []}
@@ -141,6 +142,11 @@
 {"case": {"op": "match", "schema": "catalog", "source": "9999"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "zzzznothing"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "expected"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "compact"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, kind:tv"}, "expect": [4, 9]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, -tag:horror"}, "expect": [4, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, (kind:tv)"}, "expect": [4, 9]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": [0, 4, 6, 9, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": [5]}
 {"case": {"op": "match", "schema": "catalog", "source": "the odyssey"}, "expect": [5]}
 {"case": {"op": "match", "schema": "catalog", "source": "cast"}, "expect": []}
@@ -229,6 +235,18 @@
 {"case": {"op": "match", "schema": "catalog", "source": "Hitchhiker's"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": [0, 6]}
+{"case": {"op": "match", "schema": "catalog", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": [0, 6]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama, comedy"}, "expect": [3, 4, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama,comedy"}, "expect": [3, 4, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama,  comedy,thriller"}, "expect": [3, 4, 6, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:drama,comedy,thriller"}, "expect": [3, 4, 6, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-cast:\"Ada\",   Grace"}, "expect": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-cast:\"Ada\",Grace"}, "expect": [0, 1, 2, 3, 4, 5, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "(tag:drama, comedy) kind:tv"}, "expect": [4, 9]}
+{"case": {"op": "match", "schema": "catalog", "source": "(tag:drama,comedy) kind:tv"}, "expect": [4, 9]}
+{"case": {"op": "match", "schema": "catalog", "source": "hello,"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "world"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Sten"}, "expect": []}
@@ -359,6 +377,7 @@
 {"case": {"op": "match", "schema": "catalog", "source": "actors:name 1, name 2"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "spaced"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "out"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:x"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Josh O.Connor"}, "expect": []}
@@ -374,7 +393,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "on:@ca"}, "expect": [1]}
 {"case": {"op": "match", "schema": "catalog", "source": "Netflix"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:itch"}, "expect": [0]}
-{"case": {"op": "match", "schema": "catalog", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-genre:hor"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "(-genre:hor"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "(kind:mo"}, "expect": []}
@@ -393,6 +411,7 @@
 {"case": {"op": "match", "schema": "catalog", "source": "has"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The Hitchhiker's Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:\"Alan Rit"}, "expect": [0]}
+{"case": {"op": "match", "schema": "catalog", "source": "hello, world"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "!tag:comedy"}, "expect": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "on:netflix@jp"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-on:netflix@us"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
@@ -1048,6 +1067,8 @@
 {"case": {"op": "match", "schema": "units", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "text:\u00fcn\u00efcode"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "field"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "source"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "fault"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:tv cast:rit year:2026"}, "expect": []}
@@ -1058,7 +1079,6 @@
 {"case": {"op": "match", "schema": "units", "source": "(kind:mo) year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:Hello)"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:'Ala"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a disjunction pins nothing"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": []}
@@ -1066,6 +1086,11 @@
 {"case": {"op": "match", "schema": "units", "source": "9999"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "zzzznothing"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "expected"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "compact"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "the odyssey"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast"}, "expect": []}
@@ -1154,6 +1179,18 @@
 {"case": {"op": "match", "schema": "units", "source": "Hitchhiker's"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-cast:\"Ada\",   Grace"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "-cast:\"Ada\",Grace"}, "expect": [0, 1, 2, 3, 4]}
+{"case": {"op": "match", "schema": "units", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "hello,"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "world"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Sten"}, "expect": []}
@@ -1284,6 +1321,7 @@
 {"case": {"op": "match", "schema": "units", "source": "actors:name 1, name 2"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "spaced"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "out"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:x"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Josh O.Connor"}, "expect": []}
@@ -1299,7 +1337,6 @@
 {"case": {"op": "match", "schema": "units", "source": "on:@ca"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Netflix"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:itch"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-genre:hor"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "(-genre:hor"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "(kind:mo"}, "expect": []}
@@ -1318,6 +1355,7 @@
 {"case": {"op": "match", "schema": "units", "source": "has"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The Hitchhiker's Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:\"Alan Rit"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "hello, world"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!tag:comedy"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "on:netflix@jp"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-on:netflix@us"}, "expect": [0, 1, 2, 3, 4]}
@@ -1750,7 +1788,7 @@
 {"case": {"op": "match", "schema": "units", "source": "name:73s,\ud55c\uad6d\uc5b4 !nope:\"812,Dune"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\"828..2541\"  ((!took:<=2144,\"1452\"))  a OR !x:'caf\u2028\u00e9'  !name:18,NONEOR"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!(none_us"}, "expect": [0, 1, 2, 3, 4]}
-{"case": {"op": "match", "schema": "units", "source": "!NOPE:none,\u001c,\"<2229  horror"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "!NOPE:none,\u001c,\"<2229  horror"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "-'>362\u03c2'"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "\uff09\t!176 OR8..647\tyear:'37..1745'"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "(!name:'dune',\"<=1164\",53m \"2664)"}, "expect": []}
@@ -1983,6 +2021,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "text:\u00fcn\u00efcode"}, "expect": [3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "field"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "source"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "fault"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:tv cast:rit year:2026"}, "expect": []}
@@ -1993,7 +2033,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "(kind:mo) year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:Hello)"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:'Ala"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a disjunction pins nothing"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": []}
@@ -2001,6 +2040,11 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "9999"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "zzzznothing"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "expected"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "compact"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "the odyssey"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast"}, "expect": []}
@@ -2089,6 +2133,18 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "Hitchhiker's"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-cast:\"Ada\",   Grace"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-cast:\"Ada\",Grace"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "hello,"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "world"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Sten"}, "expect": []}
@@ -2219,6 +2275,7 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "actors:name 1, name 2"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "spaced"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "out"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:x"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Josh O.Connor"}, "expect": []}
@@ -2234,7 +2291,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "on:@ca"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Netflix"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:itch"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "value"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-genre:hor"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "(-genre:hor"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "(kind:mo"}, "expect": []}
@@ -2253,6 +2309,7 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "has"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The Hitchhiker's Guide"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:\"Alan Rit"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "hello, world"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "!tag:comedy"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "on:netflix@jp"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-on:netflix@us"}, "expect": [0, 1, 2, 3]}

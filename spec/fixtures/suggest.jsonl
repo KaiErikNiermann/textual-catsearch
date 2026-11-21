@@ -368,6 +368,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, "}, "expect": [{"applied": "tag:drama, ", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "tag:drama, "}, "expect": [{"applied": "tag:drama, ", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "tag:drama, "}, "expect": [{"applied": "tag:drama,Sci-Fi", "detail": "tag \u00b7 4", "end": 11, "insert": "tag:drama,Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "tag:drama,drama", "detail": "tag \u00b7 3", "end": 11, "insert": "tag:drama,drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "tag:drama,crime", "detail": "tag \u00b7 2", "end": 11, "insert": "tag:drama,crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "tag:drama,desert", "detail": "tag \u00b7 2", "end": 11, "insert": "tag:drama,desert", "kind": "value", "label": "desert", "start": 0}, {"applied": "tag:drama,action", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,action", "kind": "value", "label": "action", "start": 0}, {"applied": "tag:drama,\"body horror\"", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,\"body horror\"", "kind": "value", "label": "body horror", "start": 0}, {"applied": "tag:drama,comedy", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "tag:drama,epic", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,epic", "kind": "value", "label": "epic", "start": 0}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"cursor": 19, "op": "suggest", "schema": "catalog", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": [{"applied": "reacher cast:\"Alan Ritchson\" year:2026", "detail": "cast \u00b7 1", "end": 28, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 8}]}
 {"case": {"cursor": 38, "op": "suggest", "schema": "catalog", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
@@ -398,9 +404,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:'Ala"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "cast:'Ala"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 9, "op": "suggest", "schema": "catalog", "source": "cast:'Ala"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
-{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "source"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": [{"applied": "theme: author:'Le Guin' and book", "detail": "field", "end": 3, "insert": "theme:", "kind": "field", "label": "theme:", "start": 0}]}
 {"case": {"cursor": 14, "op": "suggest", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"cursor": 29, "op": "suggest", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": []}
@@ -422,6 +425,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "expected"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "expected"}, "expect": []}
 {"case": {"cursor": 8, "op": "suggest", "schema": "catalog", "source": "expected"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "compact"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "compact"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "compact"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, kind:tv"}, "expect": [{"applied": "tag:drama, kind:tv", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 9, "op": "suggest", "schema": "catalog", "source": "tag:drama, kind:tv"}, "expect": [{"applied": "tag:drama, kind:tv", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 18, "op": "suggest", "schema": "catalog", "source": "tag:drama, kind:tv"}, "expect": [{"applied": "tag:drama, kind:tv", "detail": "kind \u00b7 4", "end": 18, "insert": "kind:tv", "kind": "value", "label": "tv", "start": 11}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, -tag:horror"}, "expect": [{"applied": "tag:drama, -tag:horror", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "tag:drama, -tag:horror"}, "expect": [{"applied": "tag:drama,Sci-Fi-tag:horror", "detail": "tag \u00b7 4", "end": 11, "insert": "tag:drama,Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "tag:drama,drama-tag:horror", "detail": "tag \u00b7 3", "end": 11, "insert": "tag:drama,drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "tag:drama,crime-tag:horror", "detail": "tag \u00b7 2", "end": 11, "insert": "tag:drama,crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "tag:drama,desert-tag:horror", "detail": "tag \u00b7 2", "end": 11, "insert": "tag:drama,desert", "kind": "value", "label": "desert", "start": 0}, {"applied": "tag:drama,action-tag:horror", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,action", "kind": "value", "label": "action", "start": 0}, {"applied": "tag:drama,\"body horror\"-tag:horror", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,\"body horror\"", "kind": "value", "label": "body horror", "start": 0}, {"applied": "tag:drama,comedy-tag:horror", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "tag:drama,epic-tag:horror", "detail": "tag \u00b7 1", "end": 11, "insert": "tag:drama,epic", "kind": "value", "label": "epic", "start": 0}]}
+{"case": {"cursor": 22, "op": "suggest", "schema": "catalog", "source": "tag:drama, -tag:horror"}, "expect": [{"applied": "tag:drama, -tag:\"body horror\"", "detail": "tag \u00b7 1", "end": 22, "insert": "-tag:\"body horror\"", "kind": "value", "label": "body horror", "start": 11}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, (kind:tv)"}, "expect": [{"applied": "tag:drama, (kind:tv)", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "tag:drama, (kind:tv)"}, "expect": [{"applied": "tag:drama,Sci-Fi (kind:tv)", "detail": "tag \u00b7 4", "end": 10, "insert": "tag:drama,Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "tag:drama,drama (kind:tv)", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "tag:drama,crime (kind:tv)", "detail": "tag \u00b7 2", "end": 10, "insert": "tag:drama,crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "tag:drama,desert (kind:tv)", "detail": "tag \u00b7 2", "end": 10, "insert": "tag:drama,desert", "kind": "value", "label": "desert", "start": 0}, {"applied": "tag:drama,action (kind:tv)", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,action", "kind": "value", "label": "action", "start": 0}, {"applied": "tag:drama,\"body horror\" (kind:tv)", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,\"body horror\"", "kind": "value", "label": "body horror", "start": 0}, {"applied": "tag:drama,comedy (kind:tv)", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "tag:drama,epic (kind:tv)", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,epic", "kind": "value", "label": "epic", "start": 0}]}
+{"case": {"cursor": 20, "op": "suggest", "schema": "catalog", "source": "tag:drama, (kind:tv)"}, "expect": [{"applied": "tag:drama, (kind:tv)", "detail": "kind \u00b7 4", "end": 19, "insert": "(kind:tv", "kind": "value", "label": "tv", "start": 11}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": [{"applied": "tag:drama, OR kind:tv", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": [{"applied": "tag:drama,Sci-Fi OR kind:tv", "detail": "tag \u00b7 4", "end": 10, "insert": "tag:drama,Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "tag:drama,drama OR kind:tv", "detail": "tag \u00b7 3", "end": 10, "insert": "tag:drama,drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "tag:drama,crime OR kind:tv", "detail": "tag \u00b7 2", "end": 10, "insert": "tag:drama,crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "tag:drama,desert OR kind:tv", "detail": "tag \u00b7 2", "end": 10, "insert": "tag:drama,desert", "kind": "value", "label": "desert", "start": 0}, {"applied": "tag:drama,action OR kind:tv", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,action", "kind": "value", "label": "action", "start": 0}, {"applied": "tag:drama,\"body horror\" OR kind:tv", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,\"body horror\"", "kind": "value", "label": "body horror", "start": 0}, {"applied": "tag:drama,comedy OR kind:tv", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "tag:drama,epic OR kind:tv", "detail": "tag \u00b7 1", "end": 10, "insert": "tag:drama,epic", "kind": "value", "label": "epic", "start": 0}]}
+{"case": {"cursor": 21, "op": "suggest", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": [{"applied": "tag:drama, OR kind:tv", "detail": "kind \u00b7 4", "end": 21, "insert": "kind:tv", "kind": "value", "label": "tv", "start": 14}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": [{"applied": "theme: odyssey kind:movie", "detail": "field", "end": 3, "insert": "theme:", "kind": "field", "label": "theme:", "start": 0}]}
 {"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"cursor": 22, "op": "suggest", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": [{"applied": "the odyssey kind:movie", "detail": "kind \u00b7 6", "end": 22, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 12}]}
@@ -682,6 +700,42 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:Alan Rit"}, "expect": [{"applied": "cast:\"Alan Ritchson\" Rit", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "cast:Alan Rit"}, "expect": [{"applied": "cast:\"Alan Ritchson\" Rit", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": [{"applied": "cast:\"Adam Scott\", \"Grace\", \"Alan\"", "detail": "cast \u00b7 1", "end": 27, "insert": "cast:\"Adam Scott\", \"Grace\", \"Alan\"", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": [{"applied": "cast:\"Ada\", \"Grace\",\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 27, "insert": "cast:\"Ada\", \"Grace\",\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": [{"applied": "cast:\"Adam Scott\",\"Grace\",\"Alan\"", "detail": "cast \u00b7 1", "end": 25, "insert": "cast:\"Adam Scott\",\"Grace\",\"Alan\"", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "catalog", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": [{"applied": "cast:\"Ada\",\"Grace\",\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 25, "insert": "cast:\"Ada\",\"Grace\",\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama, comedy"}, "expect": [{"applied": "tag:drama, comedy", "detail": "tag \u00b7 3", "end": 17, "insert": "tag:drama, comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 8, "op": "suggest", "schema": "catalog", "source": "tag:drama, comedy"}, "expect": [{"applied": "tag:drama, comedy", "detail": "tag \u00b7 3", "end": 17, "insert": "tag:drama, comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 17, "op": "suggest", "schema": "catalog", "source": "tag:drama, comedy"}, "expect": [{"applied": "tag:drama,comedy", "detail": "tag \u00b7 1", "end": 17, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy"}, "expect": [{"applied": "tag:drama,comedy", "detail": "tag \u00b7 3", "end": 16, "insert": "tag:drama,comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 8, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy"}, "expect": [{"applied": "tag:drama,comedy", "detail": "tag \u00b7 3", "end": 16, "insert": "tag:drama,comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 16, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy"}, "expect": [{"applied": "tag:drama,comedy", "detail": "tag \u00b7 1", "end": 16, "insert": "tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama,  comedy,thriller"}, "expect": [{"applied": "tag:drama,  comedy,thriller", "detail": "tag \u00b7 3", "end": 27, "insert": "tag:drama,  comedy,thriller", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "tag:drama,  comedy,thriller"}, "expect": [{"applied": "tag:drama,comedy,thriller", "detail": "tag \u00b7 1", "end": 27, "insert": "tag:drama,comedy,thriller", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 27, "op": "suggest", "schema": "catalog", "source": "tag:drama,  comedy,thriller"}, "expect": [{"applied": "tag:drama,  comedy,thriller", "detail": "tag \u00b7 1", "end": 27, "insert": "tag:drama,  comedy,thriller", "kind": "value", "label": "thriller", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy,thriller"}, "expect": [{"applied": "tag:drama,comedy,thriller", "detail": "tag \u00b7 3", "end": 25, "insert": "tag:drama,comedy,thriller", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy,thriller"}, "expect": [{"applied": "tag:drama,comedy,thriller", "detail": "tag \u00b7 1", "end": 25, "insert": "tag:drama,comedy,thriller", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 25, "op": "suggest", "schema": "catalog", "source": "tag:drama,comedy,thriller"}, "expect": [{"applied": "tag:drama,comedy,thriller", "detail": "tag \u00b7 1", "end": 25, "insert": "tag:drama,comedy,thriller", "kind": "value", "label": "thriller", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",   Grace"}, "expect": [{"applied": "-cast:\"Adam Scott\",   Grace", "detail": "cast \u00b7 1", "end": 20, "insert": "-cast:\"Adam Scott\",   Grace", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",   Grace"}, "expect": [{"applied": "-cast:\"Adam Scott\",   Grace", "detail": "cast \u00b7 1", "end": 20, "insert": "-cast:\"Adam Scott\",   Grace", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 20, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",Grace"}, "expect": [{"applied": "-cast:\"Adam Scott\",Grace", "detail": "cast \u00b7 1", "end": 17, "insert": "-cast:\"Adam Scott\",Grace", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 8, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",Grace"}, "expect": [{"applied": "-cast:\"Adam Scott\",Grace", "detail": "cast \u00b7 1", "end": 17, "insert": "-cast:\"Adam Scott\",Grace", "kind": "value", "label": "Adam Scott", "start": 0}]}
+{"case": {"cursor": 17, "op": "suggest", "schema": "catalog", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "(tag:drama, comedy) kind:tv"}, "expect": [{"applied": "(tag:drama, comedy) kind:tv", "detail": "tag \u00b7 3", "end": 18, "insert": "(tag:drama, comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "(tag:drama, comedy) kind:tv"}, "expect": [{"applied": "(tag:drama,comedy) kind:tv", "detail": "tag \u00b7 1", "end": 18, "insert": "(tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 27, "op": "suggest", "schema": "catalog", "source": "(tag:drama, comedy) kind:tv"}, "expect": [{"applied": "(tag:drama, comedy) kind:tv", "detail": "kind \u00b7 4", "end": 27, "insert": "kind:tv", "kind": "value", "label": "tv", "start": 20}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "(tag:drama,comedy) kind:tv"}, "expect": [{"applied": "(tag:drama,comedy) kind:tv", "detail": "tag \u00b7 3", "end": 17, "insert": "(tag:drama,comedy", "kind": "value", "label": "drama", "start": 0}]}
+{"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "(tag:drama,comedy) kind:tv"}, "expect": [{"applied": "(tag:drama,comedy) kind:tv", "detail": "tag \u00b7 1", "end": 17, "insert": "(tag:drama,comedy", "kind": "value", "label": "comedy", "start": 0}]}
+{"case": {"cursor": 26, "op": "suggest", "schema": "catalog", "source": "(tag:drama,comedy) kind:tv"}, "expect": [{"applied": "(tag:drama,comedy) kind:tv", "detail": "kind \u00b7 4", "end": 26, "insert": "kind:tv", "kind": "value", "label": "tv", "start": 19}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "world"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "world"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "The \"Burbs"}, "expect": [{"applied": "theme: \"Burbs", "detail": "field", "end": 3, "insert": "theme:", "kind": "field", "label": "theme:", "start": 0}]}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "The \"Burbs"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "The \"Burbs"}, "expect": []}
@@ -1060,6 +1114,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "out"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "out"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "out"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "catalog", "source": "\"kind:tv\""}, "expect": []}
@@ -1105,9 +1162,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:itch"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "cast:itch"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 9, "op": "suggest", "schema": "catalog", "source": "cast:itch"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 9, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "-genre:hor"}, "expect": []}
@@ -1162,6 +1216,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cast:\"Alan Rit"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 14, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "cast:\"Alan Rit"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 14, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
 {"case": {"cursor": 14, "op": "suggest", "schema": "catalog", "source": "cast:\"Alan Rit"}, "expect": [{"applied": "cast:\"Alan Ritchson\"", "detail": "cast \u00b7 1", "end": 14, "insert": "cast:\"Alan Ritchson\"", "kind": "value", "label": "Alan Ritchson", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "hello, world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "!tag:comedy"}, "expect": [{"applied": "!tag:comedy", "detail": "tag \u00b7 1", "end": 11, "insert": "!tag:comedy", "kind": "value", "label": "comedy", "start": 0}]}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "!tag:comedy"}, "expect": [{"applied": "!tag:comedy", "detail": "tag \u00b7 1", "end": 11, "insert": "!tag:comedy", "kind": "value", "label": "comedy", "start": 0}]}
 {"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "!tag:comedy"}, "expect": [{"applied": "!tag:comedy", "detail": "tag \u00b7 1", "end": 11, "insert": "!tag:comedy", "kind": "value", "label": "comedy", "start": 0}]}
@@ -3081,6 +3138,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, "}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "tag:drama, "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "tag:drama, "}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"cursor": 19, "op": "suggest", "schema": "units", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"cursor": 38, "op": "suggest", "schema": "units", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
@@ -3111,9 +3174,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:'Ala"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "cast:'Ala"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "units", "source": "cast:'Ala"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
-{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "source"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "units", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"cursor": 29, "op": "suggest", "schema": "units", "source": "The author:'Le Guin' and book"}, "expect": []}
@@ -3135,6 +3195,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "expected"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "expected"}, "expect": []}
 {"case": {"cursor": 8, "op": "suggest", "schema": "units", "source": "expected"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "compact"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "compact"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "compact"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 9, "op": "suggest", "schema": "units", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 18, "op": "suggest", "schema": "units", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "units", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "units", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"cursor": 21, "op": "suggest", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"cursor": 22, "op": "suggest", "schema": "units", "source": "the odyssey kind:movie"}, "expect": []}
@@ -3395,6 +3470,42 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:Alan Rit"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "cast:Alan Rit"}, "expect": []}
 {"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "units", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "units", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "units", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "units", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "units", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 16, "op": "suggest", "schema": "units", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "units", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "units", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "units", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "units", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 26, "op": "suggest", "schema": "units", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "world"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "world"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "The \"Burbs"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "The \"Burbs"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "The \"Burbs"}, "expect": []}
@@ -3773,6 +3884,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "out"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "out"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "out"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "units", "source": "\"kind:tv\""}, "expect": []}
@@ -3818,9 +3932,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:itch"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "cast:itch"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "units", "source": "cast:itch"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "-genre:hor"}, "expect": []}
@@ -3875,6 +3986,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cast:\"Alan Rit"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "cast:\"Alan Rit"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "units", "source": "cast:\"Alan Rit"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "hello, world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "!tag:comedy"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "!tag:comedy"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "!tag:comedy"}, "expect": []}
@@ -5823,6 +5937,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"cursor": 19, "op": "suggest", "schema": "dynamic", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
 {"case": {"cursor": 38, "op": "suggest", "schema": "dynamic", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": []}
@@ -5853,9 +5973,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:'Ala"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "cast:'Ala"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "dynamic", "source": "cast:'Ala"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
-{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "source"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "dynamic", "source": "The author:'Le Guin' and book"}, "expect": []}
 {"case": {"cursor": 29, "op": "suggest", "schema": "dynamic", "source": "The author:'Le Guin' and book"}, "expect": []}
@@ -5877,6 +5994,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "expected"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "expected"}, "expect": []}
 {"case": {"cursor": 8, "op": "suggest", "schema": "dynamic", "source": "expected"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "compact"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "compact"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "compact"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 9, "op": "suggest", "schema": "dynamic", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 18, "op": "suggest", "schema": "dynamic", "source": "tag:drama, kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "dynamic", "source": "tag:drama, -tag:horror"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "dynamic", "source": "tag:drama, (kind:tv)"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"cursor": 21, "op": "suggest", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"cursor": 22, "op": "suggest", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": []}
@@ -6137,6 +6269,42 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:Alan Rit"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "cast:Alan Rit"}, "expect": []}
 {"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "cast:Alan Rit"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "dynamic", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "dynamic", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "dynamic", "source": "tag:drama, comedy"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 16, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "dynamic", "source": "tag:drama,  comedy,thriller"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "dynamic", "source": "tag:drama,comedy,thriller"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",   Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 8, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "dynamic", "source": "-cast:\"Ada\",Grace"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 27, "op": "suggest", "schema": "dynamic", "source": "(tag:drama, comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 26, "op": "suggest", "schema": "dynamic", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "hello,"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "world"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "world"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
@@ -6515,6 +6683,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "out"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "out"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "out"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "\"kind:tv\""}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "dynamic", "source": "\"kind:tv\""}, "expect": []}
@@ -6560,9 +6731,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:itch"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "cast:itch"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "dynamic", "source": "cast:itch"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "value"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "-genre:hor"}, "expect": []}
 {"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "-genre:hor"}, "expect": []}
@@ -6617,6 +6785,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cast:\"Alan Rit"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "cast:\"Alan Rit"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "dynamic", "source": "cast:\"Alan Rit"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "hello, world"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "hello, world"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "!tag:comedy"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "!tag:comedy"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "!tag:comedy"}, "expect": []}

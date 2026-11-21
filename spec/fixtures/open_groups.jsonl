@@ -123,6 +123,8 @@
 {"case": {"op": "open_groups", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "text:\u00fcn\u00efcode"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "field"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "source"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "reacher cast:\"Alan Ritchson\" year:2026"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "fault"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:tv cast:rit year:2026"}, "expect": 0}
@@ -133,7 +135,6 @@
 {"case": {"op": "open_groups", "source": "(kind:mo) year:2026"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:Hello)"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:'Ala"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "source"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The author:'Le Guin' and book"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "a disjunction pins nothing"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": 0}
@@ -141,6 +142,11 @@
 {"case": {"op": "open_groups", "source": "9999"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "zzzznothing"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "expected"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "compact"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, kind:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, -tag:horror"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, (kind:tv)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, OR kind:tv"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the odyssey kind:movie"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the odyssey"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast"}, "expect": 0}
@@ -229,6 +235,18 @@
 {"case": {"op": "open_groups", "source": "Hitchhiker's"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Guide"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:Alan Rit"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cast:\"Ada\", \"Grace\", \"Alan\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cast:\"Ada\",\"Grace\",\"Alan\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama, comedy"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama,comedy"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama,  comedy,thriller"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:drama,comedy,thriller"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-cast:\"Ada\",   Grace"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-cast:\"Ada\",Grace"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(tag:drama, comedy) kind:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(tag:drama,comedy) kind:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "hello,"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "world"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The \"Burbs"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Ritchson"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Sten"}, "expect": 0}
@@ -359,6 +377,7 @@
 {"case": {"op": "open_groups", "source": "actors:name 1, name 2"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "spaced"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "out"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "value"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\"kind:tv\""}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:x"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Josh O.Connor"}, "expect": 0}
@@ -374,7 +393,6 @@
 {"case": {"op": "open_groups", "source": "on:@ca"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Netflix"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:itch"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "value"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-genre:hor"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "(-genre:hor"}, "expect": 1}
 {"case": {"op": "open_groups", "source": "(kind:mo"}, "expect": 1}
@@ -393,6 +411,7 @@
 {"case": {"op": "open_groups", "source": "has"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The Hitchhiker's Guide"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:\"Alan Rit"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "hello, world"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "!tag:comedy"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "on:netflix@jp"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-on:netflix@us"}, "expect": 0}
