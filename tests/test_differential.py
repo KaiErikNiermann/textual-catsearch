@@ -25,9 +25,9 @@ from catalog import BUCKETS
 from conformance.corpus import AWKWARD, random_source
 from conformance.ops import encode_expr, run
 from conformance.oracle import Oracle, node
-from conformance.schemas import SchemaName, schema
+from conformance.schemas import SchemaName, schema, vocabulary
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
-from textual_catsearch import Term, parse
+from textual_catsearch import Term, parse, quote
 
 _EXAMPLES = int(os.environ.get("CATSEARCH_DIFF_EXAMPLES", "200"))
 _SETTINGS = settings(
@@ -66,7 +66,7 @@ _PIECES = (
     *AWKWARD,
     "kind:", "year:", "took:", "status:", "http.status:", "sequel-of.", "parent.", "nope:",
     "is:", "on:", "re:", "kv:", "(", ")", "-(", " OR ", " | ", " ", "-", "!", '"', "'", ":",
-    ",", ">", ">=", "<", "..", "none", "tv", "5m", "2021", "@us", "=", "\t",
+    ",", "+", ">", ">=", "<", "..", "none", "tv", "5m", "2021", "@us", "=", "\t",
 )  # fmt: skip
 _SOUP = st.lists(st.sampled_from(_PIECES), max_size=14).map("".join)
 _SCHEMA = st.sampled_from(("catalog", "units", "dynamic"))
@@ -85,12 +85,46 @@ def _source_for(draw: st.DrawFn) -> tuple[SchemaName, str]:
     return name, source
 
 
+@st.composite
+def _grounded(draw: st.DrawFn) -> tuple[SchemaName, str]:
+    """A query made of values the rows really carry, joined by `,` or `+`.
+
+    Random values almost never occur in the rows, and against rows that carry none of them an
+    all-of list and an any-of list both keep nothing, so a port that read `+` as `,` passed
+    20,000 random examples. Here the values come from each field's vocabulary, built from the
+    same rows the match is asked of, so the two readings disagree whenever a row has one value
+    and not the other.
+    """
+    name: SchemaName = draw(_SCHEMA)
+    vocab = vocabulary(name)
+    fields = sorted(f for f, entries in vocab.entries.items() if entries)
+    clauses: list[str] = []
+    for _ in range(draw(st.integers(1, 3))):
+        field = draw(st.sampled_from(fields))
+        values = draw(
+            st.lists(st.sampled_from([e.value for e in vocab.of(field)]), min_size=1, max_size=3)
+        )
+        sign = draw(st.sampled_from(("", "", "-")))
+        joiner = draw(st.sampled_from((",", "+")))
+        clauses.append(f"{sign}{field}:" + joiner.join(quote(v) for v in values))
+    return name, draw(st.sampled_from((" ", " OR "))).join(clauses)
+
+
 # --- the tests ------------------------------------------------------------------------------
 @_SETTINGS
 @given(_source_for(), st.booleans())
 def test_parse_agrees(oracle: Oracle, named: tuple[SchemaName, str], empty_as_text: bool) -> None:
     name, source = named
     _same(oracle, {"op": "parse", "schema": name, "source": source, "emptyAsText": empty_as_text})
+    _same(oracle, {"op": "match", "schema": name, "source": source})
+
+
+@_SETTINGS
+@given(_grounded())
+def test_matching_rows_that_carry_the_values_agrees(
+    oracle: Oracle, named: tuple[SchemaName, str]
+) -> None:
+    name, source = named
     _same(oracle, {"op": "match", "schema": name, "source": source})
 
 
