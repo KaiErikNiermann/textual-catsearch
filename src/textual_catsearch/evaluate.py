@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Mapping, Sequence
+from dataclasses import replace
 
 from textual_catsearch.schema import (
     CustomField,
@@ -49,12 +50,31 @@ def _match_term[Row](term: Term, row: Row, schema: Schema[Row]) -> bool:
 
 
 def _asked_here[Row](term: Term, spec: Field[Row], row: Row) -> bool:
-    """The clause, asked of one row — the two questions it can be, OR-ed.
+    """The clause, asked of one row — the two questions it can be, OR-ed (AND-ed for ``+``).
 
     ``tag:none,horror`` asks both: is there nothing here, and is one of these values here. A
-    clause with no ``none`` in it only ever asks the second.
+    clause with no ``none`` in it only ever asks the second. ``tag:a+b`` asks each value on
+    its own, as ``(tag:a) (tag:b)`` would, and needs every answer.
     """
+    if term.every:
+        return (not term.absent or _has_nothing(spec, row)) and all(
+            _holds_value(single, spec, row) for single in _singles(term, spec)
+        )
     return (term.absent and _has_nothing(spec, row)) or _holds_value(term, spec, row)
+
+
+def _singles[Row](term: Term, spec: Field[Row]) -> tuple[Term, ...]:
+    """An all-of clause as one clause per condition, each asked as it would be alone.
+
+    A number field's conditions are its ranges. A value that did not read as a number has no
+    range and can never hold, so a clause with one is answered by a term that matches nothing
+    rather than by dropping the value, which would widen the question.
+    """
+    if not isinstance(spec, NumberField):
+        return tuple(replace(term, values=(v,), every=False) for v in term.values)
+    singles = tuple(replace(term, values=(), ranges=(r,), every=False) for r in term.ranges)
+    unreadable = len(term.ranges) < len(term.values)
+    return (*singles, replace(term, values=(), ranges=(), every=False)) if unreadable else singles
 
 
 def _walked[Row](via: Sequence[str], row: Row, schema: Schema[Row]) -> tuple[Row, ...]:

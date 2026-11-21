@@ -14,7 +14,7 @@ export interface NumRange {
   readonly hiStrict: boolean;
 }
 
-/** One clause. `values` are OR-ed; `negated` inverts the whole term. */
+/** One clause. `values` are OR-ed, or with `every` AND-ed; `negated` inverts it all. */
 export interface Term {
   readonly kind: "term";
   readonly field: string;
@@ -25,6 +25,11 @@ export interface Term {
   readonly absent: boolean;
   /** Relations to follow before asking: `parent.year:<2020` is `via: ["parent"]`. */
   readonly via: readonly string[];
+  /**
+   * `tag:a+b`: every value must hold, each as it would alone (`(tag:a) (tag:b)`). Only ever set
+   * with two or more conditions (values, and `none`), so a clause has one spelling.
+   */
+  readonly every: boolean;
 }
 
 /** Every part holds. The shape of a whole query; an empty one matches everything. */
@@ -75,6 +80,7 @@ export function term(field: string, rest: Partial<Omit<Term, "kind" | "field">> 
     negated: rest.negated ?? false,
     absent: rest.absent ?? false,
     via: rest.via ?? [],
+    every: rest.every ?? false,
   };
 }
 
@@ -129,6 +135,7 @@ export function exprEquals(a: Expr, b: Expr): boolean {
         a.field === b.field &&
         a.negated === b.negated &&
         a.absent === b.absent &&
+        a.every === b.every &&
         sameStrings(a.values, b.values) &&
         sameStrings(a.via, b.via) &&
         a.ranges.length === b.ranges.length &&

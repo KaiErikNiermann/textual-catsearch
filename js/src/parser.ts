@@ -365,7 +365,15 @@ function merged<Row>(parts: readonly Expr[], schema: Schema<Row>): Expr[] {
       seen[1].push(part);
     }
   }
-  for (const [index, terms] of at.values()) if (terms.length > 1) out[index] = widened(terms, schema);
+  // An all-of clause cannot widen (its values are conditions), so it joins as an alternative:
+  // `tag:horror tag:gore+slasher` is `tag:horror OR tag:gore+slasher`.
+  for (const [index, terms] of at.values()) {
+    if (terms.length < 2) continue;
+    const plain = terms.filter((t) => !t.every);
+    const alternatives: Term[] = [...(plain.length > 0 ? [widened(plain, schema)] : []), ...terms.filter((t) => t.every)];
+    const [only] = alternatives;
+    out[index] = only !== undefined && alternatives.length === 1 ? only : or(alternatives);
+  }
   return out;
 }
 
@@ -414,10 +422,8 @@ function named<Row>(
   negated: boolean,
   via: readonly string[],
 ): ReadClause {
-  const pieces = value
-    .split(",")
-    .map((p) => p.strip())
-    .filter((p) => p.text.length > 0);
+  const [split, every, mixed] = listOf(value, spec);
+  const pieces = split.map((p) => p.strip()).filter((p) => p.text.length > 0);
   if (pieces.length === 0) {
     // `kind:` mid-typing constrains nothing, unless the string names something.
     const kept = emptyAsText ? term(schema.bare, { values: [body], negated }) : null;
@@ -425,8 +431,19 @@ function named<Row>(
   }
   const absent = pieces.some((p) => saysNothing(p));
   const keptValues = pieces.filter((p) => !saysNothing(p)).map((p) => p.text);
-  const made = typedTerm(spec, keptValues, negated, absent, via);
-  return { term: made, faults: noticedAbout(token, spec, pieces, made, body) };
+  const made = typedTerm(spec, keptValues, negated, absent, via, every);
+  return { term: made, faults: noticedAbout(token, spec, pieces, made, body, mixed) };
+}
+
+/**
+ * The value cut into its list, whether that list is all-of (`+`), and whether it mixed `,` and
+ * `+`, which reads as the `,` list with `+` as a character and is reported. A field that declares
+ * `+` as its own (a regex field) keeps it as a character and never has an all-of list.
+ */
+function listOf<Row>(value: Guarded, spec: Field<Row>): readonly [Guarded[], boolean, boolean] {
+  const plus = !unquoted(spec).includes("+") && value.split("+").length > 1;
+  const comma = value.split(",").length > 1;
+  return plus && !comma ? [value.split("+"), true, false] : [value.split(","), false, plus && comma];
 }
 
 /**
@@ -464,10 +481,14 @@ function noticedAbout<Row>(
   pieces: readonly Guarded[],
   made: Term,
   body: string,
+  mixed = false,
 ): Diagnostic[] {
   const found: Diagnostic[] = [];
-  const held = claimed(reserved(pieces.map((p) => p.freeText()).join(""), unquoted(spec)));
+  // A mixed list says what to do about its `+`, so `+` is not also reported as punctuation.
+  if (mixed) found.push(diagnostic(Fault.MIXED_LIST, body, token.start, token.end));
+  const held = claimed(reserved(pieces.map((p) => p.freeText()).join(""), unquoted(spec) + (mixed ? "+" : "")));
   if (held) found.push(diagnostic(Fault.RESERVED, held, token.start, token.end));
+  if (made.every && made.absent) found.push(diagnostic(Fault.NONE_AND_VALUE, body, token.start, token.end));
   const numbers = pieces.filter((p) => !saysNothing(p));
   if (spec.kind === "number" && made.ranges.length < numbers.length) {
     found.push(diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end));
@@ -502,6 +523,7 @@ function typedTerm<Row>(
   negated: boolean,
   absent = false,
   via: readonly string[] = [],
+  every = false,
 ): Term {
   const ranges: NumRange[] = [];
   if (spec.kind === "number") {
@@ -510,5 +532,6 @@ function typedTerm<Row>(
       if (r !== null) ranges.push(r);
     }
   }
-  return term(spec.name, { values, ranges, negated, absent, via });
+  // All-of needs two conditions to be anything but any-of; with one it is spelt without `+`.
+  return term(spec.name, { values, ranges, negated, absent, via, every: every && values.length + (absent ? 1 : 0) > 1 });
 }

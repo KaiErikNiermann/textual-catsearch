@@ -53,6 +53,8 @@ class Fault(enum.StrEnum):
     TOO_NESTED = "too-nested"  # more groups than anyone means; the rest read as text
     DANGLING_OR = "dangling-or"  # `kind:tv OR` — nothing to be an alternative to
     INVALID_VALUE = "invalid-value"  # `re:(a)\1` — a value its field's own check turned down
+    MIXED_LIST = "mixed-list"  # `tag:a,b+c` — any-of and all-of in one list; `+` read as text
+    NONE_AND_VALUE = "none-and-value"  # `tag:none+horror` — nothing and something at once
 
 
 @dataclass(frozen=True, slots=True)
@@ -96,6 +98,8 @@ WORDING: dict[Fault, str] = {
     Fault.STRAY_CLOSE: "stray ) — ignored",
     Fault.DANGLING_OR: "{text} with nothing after it",
     Fault.INVALID_VALUE: "{text}: {reason}",
+    Fault.MIXED_LIST: "{text}: , and + in one list — group them: (key:a,b) key:c+d",
+    Fault.NONE_AND_VALUE: "{text}: none and a value at once — matches nothing",
     Fault.TOO_NESTED: f"more than {MAX_GROUPS} nested groups — the rest read as text",
 }
 

@@ -246,7 +246,8 @@ def _clause(rng: random.Random, name: SchemaName) -> str:
     sign = rng.choice(("", "", "", "-", "!"))
     if rng.randrange(3) == 0:
         return sign + _quoted(rng, _value(rng))
-    values = ",".join(_quoted(rng, _value(rng)) for _ in range(rng.choice((1, 1, 1, 2, 3))))
+    joiner = rng.choice((",", ",", "+"))
+    values = joiner.join(_quoted(rng, _value(rng)) for _ in range(rng.choice((1, 1, 1, 2, 3))))
     return f"{sign}{_key(rng, name)}:{values}"
 
 
@@ -270,7 +271,9 @@ def random_source(rng: random.Random, name: SchemaName) -> str:
     text = _expression(rng, name, 2)
     if text and rng.randrange(5) == 0:  # damage: what a half-typed or mis-edited query is
         at = rng.randrange(len(text) + 1)
-        text = text[:at] + rng.choice(("(", ")", '"', ",", ":", " OR", "-", *AWKWARD)) + text[at:]
+        text = (
+            text[:at] + rng.choice(("(", ")", '"', ",", "+", ":", " OR", "-", *AWKWARD)) + text[at:]
+        )
     if text and rng.randrange(6) == 0:
         text = text[: rng.randrange(len(text) + 1)]
     return text

@@ -89,6 +89,7 @@ export function encodeExpr(expr: Expr): Json {
         negated: expr.negated,
         absent: expr.absent,
         via: [...expr.via],
+        every: expr.every,
       };
     }
     case "and":
@@ -149,6 +150,7 @@ export function decodeExpr(data: Json): Expr {
         negated: o["negated"] === true,
         absent: o["absent"] === true,
         via: strings(o["via"]),
+        every: o["every"] === true,
       };
     }
     case "and":

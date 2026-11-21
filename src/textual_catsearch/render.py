@@ -116,7 +116,7 @@ class _Renderer[Row]:
         extra = "" if spec is None else unquoted(spec)
         # `none` leads, so `tag:horror,none` and `tag:none,horror` write back as one spelling —
         # the flag is a property of the clause and does not sit anywhere among the values.
-        body = ",".join(
+        body = ("+" if term.every else ",").join(
             (*((NOTHING,) if term.absent else ()), *(quote(v, extra) for v in term.values))
         )
         # A path always writes its key out, the bare field included: the bare form has no room

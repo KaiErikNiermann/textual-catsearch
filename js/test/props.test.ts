@@ -40,7 +40,7 @@ const anyText = fc.string({ unit: fc.integer({ min: 0, max: 0xFF_FF }).map((n) =
 const unicodeText = fc.string({ unit: "binary", maxLength: 60 });
 const PIECES = [
   "kind:", "year:", "took:", "status:", "http.status:", "sequel-of.", "parent.", "nope:", "is:",
-  "on:", "re:", "kv:", "(", ")", "-(", " OR ", " | ", " ", "-", "!", '"', "'", ":", ",", ">",
+  "on:", "re:", "kv:", "(", ")", "-(", " OR ", " | ", " ", "-", "!", '"', "'", ":", ",", "+", ">",
   ">=", "<", "..", "none", "tv", "5m", "2021", "@us", "=", "\t", "é", "😀", "İ", "\u{200B}",
 ];
 const soup = fc.array(fc.constantFrom(...PIECES), { maxLength: 14 }).map((parts) => parts.join(""));
@@ -65,17 +65,19 @@ const numeric = fc.oneof(
 const TEXT_FIELDS = ["kind", "tag", "genre", "theme", "cast", "director", "person", "state", "platform", "name"];
 const NUMBER_FIELDS = new Set(["year", "season"]);
 const sign = fc.constantFrom("", "-", "!");
+/** Any-of and all-of lists both obey the laws. */
+const joiner = fc.constantFrom(",", "+");
 
 const clause = fc.oneof(
   fc.tuple(sign, value).map(([s, v]) => `${s}${quote(v)}`),
   fc.tuple(sign, fc.constantFrom(...FLAGS.keys())).map(([s, f]) => `${s}is:${f}`),
   fc.tuple(sign, fc.constantFrom(...TEXT_FIELDS, ...NUMBER_FIELDS)).map(([s, f]) => `${s}${f}:none`),
   fc
-    .tuple(sign, fc.constantFrom(...TEXT_FIELDS), fc.array(value, { minLength: 1, maxLength: 3 }))
-    .map(([s, f, vs]) => `${s}${f}:${vs.map((v) => quote(v)).join(",")}`),
+    .tuple(sign, fc.constantFrom(...TEXT_FIELDS), fc.array(value, { minLength: 1, maxLength: 3 }), joiner)
+    .map(([s, f, vs, j]) => `${s}${f}:${vs.map((v) => quote(v)).join(j)}`),
   fc
-    .tuple(sign, fc.constantFrom(...NUMBER_FIELDS), fc.array(numeric, { minLength: 1, maxLength: 3 }))
-    .map(([s, f, vs]) => `${s}${f}:${vs.map((v) => quote(v, "<>=.")).join(",")}`),
+    .tuple(sign, fc.constantFrom(...NUMBER_FIELDS), fc.array(numeric, { minLength: 1, maxLength: 3 }), joiner)
+    .map(([s, f, vs, j]) => `${s}${f}:${vs.map((v) => quote(v, "<>=.")).join(j)}`),
   fc
     .tuple(sign, fc.constantFrom("sequel-of", "prequel-of"), fc.constantFrom(...NUMBER_FIELDS), numeric)
     .map(([s, hop, f, v]) => `${s}${hop}.${f}:${quote(v, "<>=.")}`),

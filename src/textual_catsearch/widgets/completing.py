@@ -73,11 +73,12 @@ def field_suggester[Row](
 def _typed_value(token: str) -> str:
     """What has been typed of the value at the end of ``token``, without quotes or padding.
 
-    The text after the token's last unquoted ``:`` and then its last unquoted ``,``: empty for
-    ``format:``, ``genre:drama,`` and ``genre:drama, ``, and ``le gu`` for ``author:"le gu``.
+    The text after the token's last unquoted ``:`` and then its last unquoted ``,`` or ``+``:
+    empty for ``format:``, ``genre:drama,``, ``genre:drama, `` and ``genre:drama+``, and
+    ``le gu`` for ``author:"le gu``.
     """
     after_key = token[separated(token, ":")[-1][0] :]
-    segment = after_key[separated(after_key, ",")[-1][0] :]
+    segment = after_key[separated(after_key, ",+")[-1][0] :]
     return segment.strip().strip(QUOTE)
 
 

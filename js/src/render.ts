@@ -90,7 +90,7 @@ function renderTerm<Row>(t: Term, schema: Schema<Row>): string {
   const spec = schema.field(t.field);
   const extra = spec === undefined ? "" : unquoted(spec);
   // `none` leads, so `tag:horror,none` and `tag:none,horror` write back as one spelling.
-  const body = [...(t.absent ? [NOTHING] : []), ...t.values.map((v) => quote(v, extra))].join(",");
+  const body = [...(t.absent ? [NOTHING] : []), ...t.values.map((v) => quote(v, extra))].join(t.every ? "+" : ",");
   // A path always writes its key out, the bare field included.
   if (t.via.length > 0 || t.field !== schema.bare) return `${sign}${[...t.via, t.field].join(".")}:${body}`;
   const bare = `${sign}${t.values.map((v) => loose(v)).join(",")}`;

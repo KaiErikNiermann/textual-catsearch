@@ -255,7 +255,7 @@ function scan(source: string, from: number): readonly [Guarded, number] {
   return [new Guarded(runs), i];
 }
 
-/** The `[start, end)` spans of `text` between its unquoted `sep` characters. */
+/** The `[start, end)` spans of `text` between its unquoted separators; each character of `sep` is one. */
 export function separated(text: string, sep: string): (readonly [number, number])[] {
   const spans: (readonly [number, number])[] = [];
   let start = 0;
@@ -263,7 +263,7 @@ export function separated(text: string, sep: string): (readonly [number, number]
   for (let i = 0; i < text.length; i++) {
     const ch = text.charAt(i);
     if (ch === QUOTE) quoted = !quoted;
-    else if (ch === sep && !quoted) {
+    else if (!quoted && sep.includes(ch)) {
       spans.push([start, i]);
       start = i + 1;
     }

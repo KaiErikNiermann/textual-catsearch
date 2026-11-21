@@ -33,8 +33,20 @@ function matchTerm<Row>(term: Term, row: Row, schema: Schema<Row>): boolean {
 }
 
 /** `tag:none,horror` asks both: is there nothing here, and is one of these values here. */
+/** The clause asked of one row: `none` OR-ed with the values, or for `+` each one AND-ed. */
 function askedHere<Row>(term: Term, spec: Field<Row>, row: Row): boolean {
-  return (term.absent && hasNothing(spec, row)) || holdsValue(term, spec, row);
+  return term.every ? (!term.absent || hasNothing(spec, row)) && singles(term, spec).every((one) => holdsValue(one, spec, row)) : (term.absent && hasNothing(spec, row)) || holdsValue(term, spec, row);
+}
+
+/**
+ * An all-of clause as one clause per condition, each asked as it would be alone. A number
+ * field's conditions are its ranges; a value that read as no number has no range and can never
+ * hold, so it becomes a clause that matches nothing rather than being dropped.
+ */
+function singles<Row>(t: Term, spec: Field<Row>): Term[] {
+  if (spec.kind !== "number") return t.values.map((v) => ({ ...t, values: [v], every: false }));
+  const ones: Term[] = t.ranges.map((r) => ({ ...t, values: [], ranges: [r], every: false }));
+  return t.ranges.length < t.values.length ? [...ones, { ...t, values: [], ranges: [], every: false }] : ones;
 }
 
 /** The rows a path arrives at, one hop per step, deduplicated by identity at every step. */

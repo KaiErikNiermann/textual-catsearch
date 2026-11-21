@@ -34,7 +34,7 @@ class NumRange:
 
 @dataclass(frozen=True, slots=True)
 class Term:
-    """One clause. ``values`` are OR-ed; ``negated`` inverts the whole term."""
+    """One clause. ``values`` are OR-ed, or with ``every`` AND-ed; ``negated`` inverts it all."""
 
     field: str
     values: tuple[str, ...] = ()
@@ -50,6 +50,10 @@ class Term:
     # `field="year"`. On the term rather than a fifth node in the tree, because it is still one
     # clause — a question, asked somewhere else. Empty for every clause that asks about here.
     via: tuple[str, ...] = ()
+    # `tag:a+b` — every value must hold, each as it would alone (`(tag:a) (tag:b)`), where
+    # `tag:a,b` needs one. Only ever set with two or more conditions (values, and `none`), so
+    # a clause has one spelling and `parse(render(e)) == e` holds.
+    every: bool = False
 
 
 @dataclass(frozen=True, slots=True)

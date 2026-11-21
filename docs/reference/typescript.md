@@ -74,7 +74,7 @@ Trees are plain readonly objects tagged by `kind`, built by functions rather tha
 | export | Python | shape |
 | --- | --- | --- |
 | `Expr` | `Expr` | `Term \| And \| Or \| Not` |
-| `term`, `Term` | `Term` | `term(field, { values?, ranges?, negated?, absent?, via? })` |
+| `term`, `Term` | `Term` | `term(field, { values?, ranges?, negated?, absent?, via?, every? })`; `every` is an all-of (`+`) list |
 | `and`, `And` / `or`, `Or` / `not`, `Not` | `And`, `Or`, `Not` | `and(parts)`, `or(parts)`, `not(inner)` |
 | `numRange`, `NumRange`, `rangeContains` | `NumRange` | `{ lo, hi, loStrict, hiStrict }` (`null` for an open end) and its membership test |
 | `neg` | `neg` | an expression negated, in normal form (a negated `Term`, or the inner of a `Not`) |

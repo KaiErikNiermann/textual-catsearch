@@ -241,10 +241,11 @@ def _scan(source: str, i: int) -> tuple[Guarded, int]:
 
 
 def separated(text: str, sep: str) -> tuple[tuple[int, int], ...]:
-    """The ``[start, end)`` spans of ``text`` between its *unquoted* ``sep`` characters.
+    """The ``[start, end)`` spans of ``text`` between its *unquoted* separators.
 
-    :meth:`Guarded.split` for raw text, where the offsets are the point: completion splices
-    one segment of a comma list back into the source. Quoted is decided as :func:`_scan`
+    Each character of ``sep`` is a separator (``",+"`` cuts at both). :meth:`Guarded.split` for
+    raw text, where the offsets are the point: completion splices one segment of a list back
+    into the source. Quoted is decided as :func:`_scan`
     decides it — an odd number of quotes so far — and a doubled ``""`` adds two, so it never
     changes the answer.
     """
@@ -253,7 +254,7 @@ def separated(text: str, sep: str) -> tuple[tuple[int, int], ...]:
     for i, ch in enumerate(text):
         if ch == QUOTE:
             quoted = not quoted
-        elif ch == sep and not quoted:
+        elif ch in sep and not quoted:
             spans.append((start, i))
             start = i + 1
     return (*spans, (start, len(text)))

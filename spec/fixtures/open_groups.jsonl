@@ -264,8 +264,8 @@
 {"case": {"op": "open_groups", "source": "[]"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "genre:sci-fi*"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "*"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "person:A24+Neon"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "+"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "person:A24&Neon"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "&"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "A"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "B"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The Odyssey"}, "expect": 0}
@@ -483,6 +483,7 @@
 {"case": {"op": "open_groups", "source": "nope:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": " OR "}, "expect": 0}
 {"case": {"op": "open_groups", "source": ","}, "expect": 0}
+{"case": {"op": "open_groups", "source": "+"}, "expect": 0}
 {"case": {"op": "open_groups", "source": ">"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "depth"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:none,horror -tag:none"}, "expect": 0}
@@ -778,174 +779,189 @@
 {"case": {"op": "open_groups", "source": "nope:1 "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u001b\n\u009b"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "link"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "NAME:\"us\"  -genre:\"557 OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "name:'1540..2953' !actor:dune"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"odyssey=us\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!cast:'1457',\"x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!genre:\uff11\uff12,>2421,steam\t-sequel-of.theme:78s,\"\u00c5,2929..729"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "on:'Chalamet-' \u001c"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "cast:\"1844..362,NONE OR !on:63m,'horror',\"desert"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "51m !'\u30f1\u30f4\u30a1body horror' 2067"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "is:'80m'  -sequel-of.cast:\"144..1766\",\"Part\" OR (!cafe  kind:403..1921  theme:\"Two) genre:\u30f1\u30f4\u30a1,<1476 -prequel-of.on:Part(Two  !Chalamet"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "-(!62"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "tag:\"\ud55c\uad6d\uc5b4\",'Dune' a OR 2717 OR !platform:\"Two)dune\" genre:\"level\",dune,\u0411\u0440\u0430\u0442 \"odyssey=us\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(!state:'\u2028')\ttheme:steam,>=2780,/api\t'<271'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "director:\ud835\udfd9\ud835\udfda,'<2168' -(-())"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cast:\u0411\u0440\u0430\u0442,Sci-Fi\"body horror,\u85ac\u5c4b:Part\ttheme:\"Part+\"Part\"\ttheme:\"<733,\"156..2776\",\"horror\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequel-of.actor:\"\u03c2 title:1s OR !cafe\tkind:403..1921\ttitle:\"Two,22h,\"\u01c5\thorror=OR OR year:\"Dune,>1266 season:\"dune(Two"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-("}, "expect": 1}
 {"case": {"op": "open_groups", "source": "\"1795..1722 !'Dune'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "2635  -actor:a(x  !theme:'\uff24' OR (!<1916 !person:Chalametus,\"x\")"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-genre:2169 tag:\"<=2327\",'37x' -title:\"1845..1226,\"1104\",'659..2622' OR cast:\"\u001c\" name:\"2114\",'dune',\"1921..2911\" !on:\"NONEChalamet,\"x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-title:none#level,\"557,cafe X:'2346..756','7x',\"cafe '\ud55c\uad6d\uc5b4'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\uff11\uff12 (a OR '/api' !\">=1125) !tag:735..253"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "Stra\u00dfe  \"DE\"  x:188"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-reacher500\t-prequel-of."}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"Dune"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-prequel-of.actor:DE)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "actors:/api"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-nope:'1247' !caf\u00e9"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"\ufb01 GENRE:\"85s\",\"odyssey,969..1077"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "prequel-of.is:zena\u0000bdaya"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-\"\ufb01\" OR a Dune \"\u0000\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-() '<796'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "2714..970\t(year:>2278,dune,\"the\" OR prequel-of.season:x\u0301,'x',\"1097..1884\" -() -(-season:\"cafe))\tPLATFORM:765..1992"}, "expect": 2}
-{"case": {"op": "open_groups", "source": "!theme:\"reacher_Two,OR,x  a OR \"65m\"  season:'81h'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"<=1142\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\u0085'a'\tTITLE:17h,<1065"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-Dune nope:>=1300 (name:2065..1805\t!cast:\"\u0441\u043a\u043e\u0440\u043e\",\"1068..763\",89..1952)  -(-sequel-of.tag:body horror)  -prequel-of.state:'1356..1372' OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-((!state:'e\u0301\u0301' !\u0149) actor:651..1744 \"\ud835\udd18\ud835\udd2b\ud835\udd26)"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "(platform:\"none)  season:26"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "kind:>=1510  prequel-of.cast:\">=2970  on:\"netflixnone\",\"horror"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "2635 -actors:us kind:<813+'\uff11\uff12'  !<1916 OR year:1176,\"x\",\"\u13a0\t2171..2307\tSci-Fi OR a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(!'37x'\tprequel-of.nope:\"58h\tgenre:\"\u0639\u0631\u0628\u064a\" OR !kind:\uff09\tsequel-of.platform:\"2114\"\ttheme:2313 actors:>=1781 54x)\t-state:us+or\t\"\u0663\""}, "expect": 1}
+{"case": {"op": "open_groups", "source": "prequel-of.genre:\"<914\"  prequel-of.cast:\">=2943\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-((\"OR\") -'2573' state:OR)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "season:'Stra\u00dfe',\"1608..2771,\"\u85ac\u5c4b\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "title:\"1401..2987\",1550\tprequel-of.name:'dune'  prequel-of.state:\"974..2190\"  !\"841\" OR -prequel-of.actor:DE OR !actors:/api OR person:'Stra\u00dfe','1247',\"DE\" !\"Sci-Fi state:\"\ufb01 -()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "56s"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "pre\u30f1\u30f4\u30a1quel-of.season:1267"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "name:\u30f1\u30f4\u30a1 horror|odyssey 'steam' name:\"Part\" Dune OR a a OR !sequel-of.cast:\"354..1618,'<598' OR a 'body horror'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(() \"1286..2223 nope:>1097,\"2636..462\")"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "x:'2913..1349'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-on:body horror,\"500\" name:\"Sci-Fi,'10' () sequel-of.x:\"1897..28\u03c250 OR none\t'a'\t-TITLE:17h,<1065 OR a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "is:1573..2126,>557 \"Chalamet-NONE !theme:\"1923,a_Dune"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "()  prequel-of.director:\"69m\"  ()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-\"us\"\"x\","}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(nope:\u201d prequel-of.theme:\u202e)\t!season:445 1947 OR !actors:e\u0301\u0301\t\"2785\" OR platform:body horror'caf\u00e9 \">2568 -35x  Sci-Fi,us  actor:651..1744"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!person:\"<2287,'239',\u0639\u0631\u0628\u064a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "title:4  title:'500/api'\tactors:'1946' OR \"NONE\" !is:/api\t-() OR a  Two'cafe"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequel-of.on:\u202e+44s+\"DE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!is:\"2974 PREQUEL-OF.IS:x,>=291 x:500"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!platform:'Part',2845..1902,'b'"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-()"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(actor:Sci-Fi  !\"Sci-Fi=\u0411\u0440\u0430\u0442 OR a  is:\"horror\",\"2974) -PREQUEL-OF.IS:x,>=291 x:500"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!season:x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!\"Two\" person:2917,\"<1882\",\"steam -(is:\"50h\t!sequel-of.actor:desert,'d"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!theme:\"\ud83d\ude00,\"311..777,/api_none  -season:us  ()"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-is:\"\u00df\"\ttitle:\"\u201c\"\t->2291 OR state:'Sci-Fireacher'  nope:xhorror,\"1120\" OR actors:544..2150) a OR (!theme:58m -cast:dune,\"1220..128,le"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "prequel-o\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67f.person:18s \">=2425"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "season:\"11\",\"44x\" -actors:\">=1274 (is:\"none\"zendaya,'Stra\u00dfe'\t-(is:a)\tis:odyssey !actor:\"1868..1105 OR us)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(prequel-of.state:\"/api,\u0411\u0440\u0430\u0442'netflix,x:Stra\u00dfe !year:'330',body horrorb)"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "-OR\t\"51m\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "title:\u201c  kind:\u0411\u0440\u0430\u0442,\"dune  is:>1563"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-((-prequel-of.actors:caf\u00e9)\t-Stra\u00dfe\t-()) -() -(sequel-of.is:'horror')"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "x:\"2933..611\",5s,\"\u00c5  '60'  x:\"2123..2231\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "zendaya"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(-\"2213..1531 !sequel-of.genre:'x'"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "-\u2014X:\"1828\",'b-dune',\"<652\" a OR -nope:\"2422\",'Chalamet',OR\tSEQUEL-OF.PLATFORM:'\u03c2',\"Chalamet,OR\t!is:Dune,\"\u1e9e\",'Stra\u00dfe' genre:Two,>=811,\"<2111\" OR -(!'caf\u00e9') !cast:x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "OR_\u043d\u0435\u0442OR"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "prequel-of.on:'34x'  ()"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-\"<=1384\" -((director:'500',\"943..2127,'level(\u0411\u0440\u0430\u0442')) PERSON:422..5\ud55c\uad6d\uc5b445"}, "expect": 2}
+{"case": {"op": "open_groups", "source": "kind:\u3000"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequel-of.actors:\ud835\udfd9\ud835\udfda,desert"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!s\u01c5equel-of.on:>1092+'Two'+\"<=2659"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!cast:netflix  !\"\uff091669"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!sequel-of.season:>=2510  -season:body horror-caf\u00e9+'us'+us  ()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-title:\"\u00df\",b.DE,\"38m\"\ud835\udd18\ud835\udd2b\ud835\udd26  ->2291  -sequel-of.theme:\"NONE OR -actor:\"85s \"1120\" !32s  \"<=1819)\t1747"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "SEASON:desert=steam,b,dune  -year:\"a.zendaya\"  sequel-of.x:\"2502+b OR prequel-of.platform:\"DE  !>=1826"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:\u043d\u0435\u0442  !'1227'  -season:\"11\",\"44x\" OR 'OR'x'  is:\"OR,\"500  -'/api,DE'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "season:>=755+2101 \"us OR >1874 sequel-of.theme:>1135,2437"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "prequel-of.state:us#none,<=2488  !prequel-of.theme:704..1406  cast:Two"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!season:\"steam\",\"51m\",DE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!platform:83 !\u6f22\u5b57"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"1563..2897"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-\"\u85ac\u5c4b\" !prequel-of.title:desert Stra\u00dfe:\u85ac"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "name:'horror',caf\u00e9,500,>=1128"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:>880\tcast:us,Dune,desert,'reacher'\t('\u0663' zendaya 28)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.genre:'x' \"43m"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-genre:\"1828\"+'b-dune'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "()  !nope:\"2422\",'Chalamet',OR"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "SEQUEL-OF.PLATFORM:OR\t!is:2435+\"\u1e9e\"+'Stra\u00dfe'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:Sci-Fi:desert steam OR () -x is:\"384\"  OR_OR OR a cast:'34x',\"the,380..462 !kind:2381..571,'reachernone' OR !is:\"943..2127"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "PERSON:\u85ac\u5c4b+\"1269+\u30f1\u30f4\u30a1422..545"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "person:\"Chalamet"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "state:68 !\">=2003"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "state:2545 !\">=2003"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "a OR -\"level  us"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!TI\u0085TLE:1142\ta OR -actor:'1208',\"108..1733,\">1589"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "PREQUEL-OF.NOPE:'the',19m\t-cast:'1281..498',\"\ud83d\ude00\"\t!sequel-of.actors:>155,\"\u85ac\u5c4b\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!director:'79x' title:x\u0301  is:2578 OR !is:\"\u0149\" tag:the,>1094 !2792 OR Chalamet\t\"us\"\t/api@us"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR \"zendaya\"  on:>=1223"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-actors:<2181,odyssey  (tag:\"3\uff244x\",'\ud83d\ude00',37h  !actors:1x  !prequel-of.tag:\"zendayacafe)"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "season:'1s'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(29m !\u85ac\u5c4b) -(ON:DE \"\u001c) sequel-of.x:\">=2905\""}, "expect": 1}
-{"case": {"op": "open_groups", "source": "\"\u85ac\u5c4b  >=2195  name:\"890..2395 OR -platform:zendaya\t!\"<=2024\t-state:\"43h\"\tACTOR:1490..2063,/api OR prequel-of.state:'500'  sequel-of.season:'<=71'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-prequel-of.name:2545,>91,\"59m\" OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-\"\u200b"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(nope:'>=2510' -()) (a OR a  year:\"dune\"  a OR -IS:\"\u00c5\" !\"<2393) -actors:\"362..1448\",24h"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "nope:\"\uff1a cast:steam,'858',\u03c2z"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(sequel\u0441\u043a\u043e\u0440\u043e-of.title:\">610\"  ()  \"<1250)"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "!theme:\"4..684\",\"75h\"\tGENRE:'the',\"x\u0301\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67  \"<152"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR \"us  -'\u0411\u0440\u0430\u0442!Two'  a OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-tia\u0000btle:\u00df\t85"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "person:876"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(prequel-of.actor:NONE\t(sequel-of.season:\ud835\udfd9\ud835\udfda  -genre:901..356,Chalamet  !actors:\"33m\",2921,\"odyssey)\t!reacher) !\"\u0411\u0440\u0430\u0442 OR prequel-of.name:\"NONE,23"}, "expect": 2}
-{"case": {"op": "open_groups", "source": "2338"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"2713\"\tcast:x\u0301\ta OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!actor:\"2036..2864\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(sequel-of.director:Stra\u00dfe prequel-of.is:71,\"/api\" kind:\"500,'b)Stra\u00dfe')\t-kind:\"\ufb01\",\"2161..830,\"\u13a0\"\t-x:'2422..863'"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "state:\"\uff09NONE"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-sequel-of.actors:>1650 !sequel-of.cast:\"<654"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-() -kind:dune,\"\ufb01\" -() OR !1834"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-nope:>=58:8,steam,\"\u00c5)  state:\"zendaya'the,>1949,\"1288..64\"\tx:1306 OR 'a\u0000b'\tsequel-of.director:\"500\"\t!sequel-of.theme:OR=Part,dune  (\"<646\tprequel-of.theme:\"\ud800,\"80x,"}, "expect": 2}
-{"case": {"op": "open_groups", "source": "-tag:Part  sequel-of.tag:\"Dune-/api\"  a OR (-prequel-of.kind:\u13a0) is:level,\"2230"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-prequel-of.genre:\"body horror\",'<2130',\"1780 -director:\"or\",'\u043d\u0435\uff11\uff12\u0442','levelb' !season:\"442,1006 actor:>1311,\"\u0411\u0440\u0430\u0442\" OR a OR -state:\"none:OR\"\tNOPE:<=2041,\"e\u0301\u0301\"  -theme:'Chalamet'  -1835 OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "sequel-of.sea\"son:steam"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!sequel-of.genre:x\u0301,>2191"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"h\u2028orror'zendaya -prequel-of.season:75x,caf\u00e9 prequel-of.title:Dune@500"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(!acto\u0085r:\"\u0130\",\"1391,28 -(\"1996  \"\u03c2  -'/api')) -b,netflix"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "prequel-of.cast:\"<=703\"  !name:\"\ufb01\",\"1411\",'\u0441\u043a\u043e\u0440\u043e'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-director:'<=1175'  cast:\ufeff,Sci-Fi_odyssey  CAST\uff1a:/api_body horror\t-genre:odyssey,netflix,a\u0000b\t!500(steam OR !title:\u043d\u0435\u0442,\"772..90\",1122..943"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!35x (-cast:\"level\"  !\"/api\"  -(-is:500Stra\u00dfe))"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "nope:none-desert  (prequel-of.season:'none')"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-director:'5"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "SEQUEL-OF.GENRE:>959,'>=856' \"<=294 person:\"14\u201d37\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-((!caf\u00e9))  prequel-of.nope:<1329,\u03c2"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR 731 prequel-of.year:2809..219,Chalamet,5h ()\t-(PREQUEL-OF.STATE:\"cafe!Two\",\"level\" state:\"85m -prequel-of.kind:\"500\"x,'\u03c2' OR !cast:a,\"437  season:\"2273\")"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR a -kind:\"2090\",\"26x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR -name:'1590..2073' Sci-Fi <=1008 season:odyssey-DE,\"79m OR season:'NONE' tag:\"odyssey,\"2261..489\" year:\"odyssey\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "('\u03a3648') \"steamhorror\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "sequel-of.yea\ud83c\uddef\ud83c\uddf5r:steam#none,\"202"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!person:\"\u1e9e,<2344 on:OR@Chalamet,'\u0411\u0440\u0430\u0442level' OR \"netflix'body horror\"  -(\uff08 prequel-of.director:NONE|netflix -x:2845) sequel-of.nope:628..1692,\"the,>=743 -actors:\"desert:500\",odyssey,x)NONE"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "GENRE:\"the theme:2423..2543 !X:\"2846..882\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-is:\ufb01\t\u0411\u0440\u0430\u0442 OR a >=452 prequel-of.title:\"\uff1a\",<1404) !kind:<=180 -(season:\"a\" (-on:653..1636,4m,\"NONE\"))"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-()\t\"us\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!sequel-of.genre:\"\u85ac\u5c4b\",\"1009..2750,'>1876' !director:levelcafe,\"<=2472\",89 !netflix"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!PERSON:2696,'\u13a0',1587 \"a-:us a OR (\"2212\"\tplatform:\u0663,\"14s\",>=1284)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "/api -()\ttheme:r"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-sequel-of.is:\"81s,'>=2467',netflix  the-netflix kind:\"88s OR !tag:\"666..2986\"\t\"2965\" OR season:\"215..1900  -(state:or  !'a'  sequel-of.director:\u0000,1435..2368)  -nope:\"Dune"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "tag:'\ud835\udd18\ud835\udd2b\ud835\udd26'\t(-title:\"body horror\",\"1667..2133)\t!person:422..856 OR -(-'Two|dune') -(x:\">761\",2003 -()) prequel-of.tag:258"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "on:559..338"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!'1856..2729' SEASON:\u01c5 !2845 kind:the OR cast:\"21..1495\",2m,\"DEOR\" -prequel-of.tag:\"the,'>=386'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(platform:\"2841..430  -cast:Stra\u00dfe OR !sequel-of.x:'<=407' -(SEASON:'none(odyssey' kind:\"\u043d\u0435\u0442) person:>2\u201d96) 1764 OR person:\ud55c\uad6d\uc5b4,horror,zendaya !\"25x\"\t!<1517\tseason:\"2810\" OR -prequel-of.platform:\"<=1789 ->=2308"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-TAG:<2336"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-'1057..712' -\u03c2prequel-of.genre:none zendaya"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "'500'\t!x:'\u200b"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR -\"Stra\u00dfe\" -304 \"level\" -season:\"\u3000\",'733..2381','1452..1017' OR name:dune 1002 -\">=1423\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "sequel-of.kind:\u6f22\u5b57 -'Stra\u00dfe!x'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!is:"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(cast:\"1366\",reacher  'OR'  -director:\"\u001c,/api) >=2308 OR -()  prequel-of.nope:'\ud83c\uddef\ud83c\uddf5'  -season:Two,<2990 cast:2397..1391,\"1781..367\""}, "expect": 1}
-{"case": {"op": "open_groups", "source": "(se\u1e9equel-of.nope:'2348..2886',\u0663,1374)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-on:Two#Dune"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "'2992' /api () Chalamet OR a OR a sequel-of.actor:'steam' !<=654 sequel-of.actor:<=1020"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR !director"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR -person:caf\u00e9"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(year:\"84 theme:\u01c5,\"\u200b\")  ((!sequel-of.person:\"\u201d,zendaya is:2321e\u0301\u0301..885,\"us,us|none) title:\"43x,NONE,'Dune' !\"2519)  -year:\"level,'zendaya'"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "-actors:\"DE  a OR !prequel-of.actor:\"NONE\"  -(season:497 !x:\"desert)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-(!NAME:2435..1449\tkind:\"2817..771\",caf\u00e9,'none')  sequel-of.actors:'Dune',\"a,\"500(Two  odyssey)\tactor:'OR',\"or\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "title:2421 sequel-of.cast:15m,80s,\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67 !prequel-of.nope:>1509,\"odyssey_steam"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "sequel-of.director:\"<=2651,2896,1568 -(season:\"cafe\" -(!theme:\"us\",odyssey -88s)) season:Dune"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "x:steam,the,7s"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "prequel-of.theme:\"\ufb01  (year:\"1728\"  PERSON:>11 OR name:reacher,'2832'  -\"450\"  !17)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!on:a,none,2195..1081 tag:'1490..669',\"359..2690,caf\u00e9 -\">=1646\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-is:"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "352.."}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-\"500\" -\"level( OR >=657"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "2291..1410  cast:\"horror\"  title:2092..2173"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR Stra\u00dfe prequel-of.kind:\"1050\",\"netflix -director:'>=1051' OR 500 -(state:\"125,\"a,zendaya)Part -actor:body horror 'level!cafe')"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-()  horror#b) \""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-kind:Two  <=1583"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "sequel-of.genre:Part"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-tag:1063,\"or:level\",40m OR !\"2183..879\" sequel-of.theme:\">1548\" -<=791 !genre:1179 KIND:\">=1713 OR sequel-of.state:1883..698  !name:'<=866'  (-(-prequel-of.actors:64s cast:\"dune@caf\u00e9\" prequel-of.tag:2066))"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "cast:\"netflix  86s  -48s OR on:\"OR OR -1716\tx:'odyssey'\tsequel-of.actors:\"level\tcafe\t!\"b"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"2698\" !'2636' kind:'x',x-OR"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "Two  "}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"body horror  a OR genre:'dunedune',x"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!x:\"500.Two,'/api'\t-name:\"63m\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "tag:12s -<13\ud80080"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "(tag:\uab70,cafe\tdirector:2513,\"OR,'level'\tDIRECTOR:705..68,'netflix')\tsequel-of.actor:\"steam,reacher,\"Dune"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "\">=1417\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-sequel-of.actor:229\uff098,\"caf\u00e9\",\"2525 actor:\">1694)\t()"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(!title:or\t-\"cafe\"\tPREQUEL-OF.ON:\"1108 OR a\t!\"\ud800 OR nope:\"/api\",'NONE',500@Stra\u00dfe \"reacher !\"Chalamet\")"}, "expect": 1}
-{"case": {"op": "open_groups", "source": "preq,uel-of.state:'body horror'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "a OR name:\"c\u201daf\u00e9  !actor:\"4h\"  !actors:b"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "!on:14s,54s\t\u85ac\u5c4b"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "'26m'\ta OR cast:<=2128,\"1767\"\t'>808'  prequel-of.person:'zendaya'  !person:\ud835\udd18\ud835\udd2b\ud835\udd26 OR -director:\"500\",\"x,1013 kind:\"\u85ac\u5c4b)cafe\",\"the,\"\u00c5 OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"\u3000steam"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "-(-(-'a\u0000b' -sequel-of.is:\"2613,horror,Part !'>=593')\t-\">=144\tgenre:\u85ac\u5c4b !theme:487,x,\u0000 OR -cast:us,Sci-Fi)  !sequel-of.state:'2771'  ON:\""}, "expect": 1}
-{"case": {"op": "open_groups", "source": "('b' 71..1729 title:867..1923,'177..2802',1954) OR -title:'x' -level actors:\"a(/api (-actor:NONE,netflix,\"a\u0000b prequel-of.platform:\"2735) OR a OR CAST:>278"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "actor:>494,1166..2067 !x:\"levelsteam,\"1011..1501\",'the'"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "PLATFORM:10m  (PREQUEL-OF.ON:1841  \"/api\" OR -2447  a OR -83)  \">2120\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "on:\"reacher\tname:\"27\u201d00..501\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"the_none\ud800\" OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "theme:the  theme:2102..2177  -(>=1708 \"<1084\" 1099)"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "NOPE:\"58h\" x director:'>2879' OR \"cafe\t2m OR a"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "theme:x,'us','1538'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!TITLE:1142 a OR -name:\"\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"dune\" !\"none tag:'<2198'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-on:'\u2028',\"cafe\",\ud835\udd18\ud835\udd2b\ud835\udd26\"dune OR !\"29s !actor:reacher"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(!actor:>155,\"\u85ac\u5c4b\",\"Part\")"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "title:'85m'+\"552..2115+'>1201'  on:NONE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-title"}, "expect": 0}
+{"case": {"op": "open_groups", "source": ">1314\t-SEQUEL-OF.GENRE:Stra\u00dfe+'Twodune'\tis:\"574,\uab70 OR sequel-of.genre:Chalamet,>2351  !\"\uff11\uff12\" OR KIND:<=2310 OR !year:45s+'346..1297' (!\"the\t'924'\t()) -(29m !\u85ac\u5c4b)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "ON:DE \"\u001c"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "season:685\t-"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "<1029 THEME:\"46m\" \ufb01"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-cast:2382\u202e..737,us,\u85ac\u5c4b"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-name:\"500,\u201d\t-(sequel-of.season:'\ud835\udfd9\ud835\udfdadune' on:reacher) -cast:>91 OR a\t-x:/api"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "459 (on:\"Chalame ORt)desert\"\t>613)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:\"dune\"\ta OR !cast:'\u85ac\u5c4bDune'\t!sequel-of.is:\u0411\u0440\u0430\u0442,\"cafe\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\">1754"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "x:\"32\t'<=2771'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(prequel-of.theme:\u0411\u0440\u0430\u0442  name:610..204  ()) \">=1221 a OR sequel-of.genre:\"Part\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:'t\u043d\u0435\u0442he',\"x\u0301\",<=197"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.theme:\"us#steam OR -(-'\u0411\u0440\u0430\u0442!Two'  \"995\") state:'netflix',\u00df,'Sci-Fi'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "prequel-of.person:'10',\"DE,1661..1399 !prequel-of.actor:NONE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "platfor:m:'2623..91'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "prequel-of.title:\"Sci-Fi,\u0639\u0631\u0628\u064a,2921"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!reacher\t-<1596"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-prequel-of.name:\"\u0441\u043a\u043e\u0440\u043e\" OR 'stea"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.x:\">2718\" sequel-of.nope:Sci-Fi OR !actor:\"2036..2864\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.director:Stra\u00dfe\tACTORS:the\t!\"odyssey|odyssey"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:'\u0411\u0440\u0430\u0442' -(!sequel-of.director:\"2161..830 -genre:25x !zendaya OR platform:1548..19 !sequel-of.actors:Dune+>1650 \">=971\")"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "-() -kind:dune+\"\ufb01\" -() OR !1834"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-nope:>=588+steam+\"\u00c5)  prequel-of(.tag:\">=394  -() OR -platform:\"\u043d\u0435\u0442  !director:28s"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "actor:dune,4,'cafe' nope:\"20m ! ORStra\u00dfezendaya"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-genre:\"b\"  \"47s OR kind:none+'body horror'\tnope:1731\t!nope:\"1509\"+\"257\"\tsequel-of.tag:>=1524,\"2667\",\"Dune-/api\"\ta OR (-prequel-of.kind:\u13a0)  director:caf\u00e9,\"NONE)body horror\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'<2130' -(a OR tag:\"Stra\u00dfe+\"1207\" !X:'33h',\u0149\t!nope:2748..2152) platform:/api#cafe"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "(-prequel-of.state:'none'  platform:<=2041,\"e\u0301\u0301\",\"us\")"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.actors:\"dune\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR -(!500"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "'Chalamet' -(()  \"\u03c2  -'/api')"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "on:\"\u1e9e\",484,\"\u0663"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR a !PREQUEL-OF.IS:\"odyssey\"  a OR theme:\"1383\"+the|/api+us O"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!genre:netf"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!35x  (-pre"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "-actors:71s  actor:\"the|desert"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(state:'959..2515' a OR a (-\"\u0411\u0440\u0430\u0442(zendaya\"))"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"Sci-Fi\"  ()  !title:\"\uff09"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "YEAR:'2688..987' OR a  ()  title:\u13a0"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:'1797' -is:\"437+\"89m\" ()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-theme:\"5h\" -'cafe' sequel-of.cast:'\uff08'  -state:\"Sci-Fi\" OR name:<=1008"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!name:body"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequel-o\u0000f.director:1427..450+\"93..522+>=2239"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\">=277\" (>=2087) \u00c5()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(kind:8s  'x')  !x:\"\u1e9e,<2344,\ud835\udfd9\ud835\udfda  prequel-of.on:OR@Chalamet,'\u0411\u0440\u0430\u0442level',steam OR a state:12 -(sequel-of.title:NONE|netflix,\"\u0149\",/api\t!sequel-of.on:\"Dune)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "platform:427..2505"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-() -kind:or person:cafe+\"<=2103\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!NAME:'>2846'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-sequel-of.x:\"NONE -sequel-of.director:\"horror OR -prequel-of.title:<1404 kind:<=180 sequel-of.title:86h 20h)\t\u85ac\u5c4b\"Dune\t!'desert'\t!actor:\"1294..1075\",\"us\" OR !prequel-of.tag:\"1009..2750  64h  !prequel-of.th"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "DE\ta OR a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'656..461' \"2212\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-\"2843..859\" !sequel-of.x:\u0130 (g\u0639\u0631\u0628\u064aenre:\u0411\u0440\u0430"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "a OR a OR NONE  -sequel-of.nope:\u30f1\u30f4\u30a1,\uff09Two  2260..2921"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"202..909  '\u0411\u0440\u0430\u0442'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequel-of.is:\"81s+'>=2467'+netflix  the-netflix is:\">=2762\" OR !tag:\"666..2986\"\t\"2965\" OR season:\"215..1900\t-(person:none:,'body horror'\tseason:\"us\"\t-actor:1133,\"netflix)\t!'netflix:Sci-Fi' platform:<=1747 state:'horror' OR -kind:'\u03c2'"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "(\u3000\t-(223))  sequel-of.kind:43m)  a OR Sci-Fi  platform:2248..2153 OR -cast:'1856..2729' SEASON:\u01c5 -(cast:2571,66)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'Dune\uab70!or' !prequel-of.tag:\"the,'>=386' -()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'x' NONE (-actors:caf\u00e9 genre:'\u2028/api')"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-() \">1129\") x:\"966 !x:2178..1200"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "1764"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(!sequel-of.actors:'\u85ac\u5c4b')\tseason:\">=2261\",desert,\"2810\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "actors:dune\t(-\"1010\" -1255..2266)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!ON:dune OR -'1057..712' -on:horrorDE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.kind:\"\u01c5"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(cast:\"zendaya_"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "x:361..2555"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-platform:\"<=2886\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'2992' /api () Chalamet OR a OR a genre:\"20h\",279..2053,<2683 sequel-of.actor:steam -\"68\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(prequel-of.genre:2479,Chalamet) prequel-of.is:a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-\"2091 actors:\"1050\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.kind:'48h' sequel-of.per"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-is:\ufb01us|none"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!title:'Du"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!sequel-of.director:<326,the  -prequel-of.tag:>=1535,'\u0411\u0440\u0430\u0442'  !year:Dune#,'\ud83d\ude00'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!x:\"desert -name:1895 !year:dune. \u85ac\u5c4bOR -()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "is:'Dune'+\"a  -\"2504..1449\" a OR platform:\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67,caf\u00e9#or,Stra\u00dfe prequel-of.platform:b OR title:\"<43\" -(title:\"reacher  name:\u001c,\"<=2651,2896)  !caf\u00e9"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-theme:odyssey >2077)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.cast:Two,<=2075"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!state:\"2229\"\t1061 (prequel-of.season:\u0639\u0631\u0628\u064a PERSON:\"caf\u00e9\" !sequel-of.actors:38m) OR -sequel-of.on:\"450\"  -(prequel-of.on:x+\"level !actors:\"1382..2376\",\"Chalamet!odyssey\",'/apib')\tChalamet"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "x:\"NONE\t(352..2731  !season:\"\ud835\udfd9\ud835\udfda+or)\t\"842"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(-\"lev"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "-\u0441\u043a\u043e\u0440\u043e a OR -title:2092..2173  !"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'Stra\u00dfe\"the' \u03a3"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "nope:\"<=2087\"+1044\tcast:32"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(a OR a \"or\" -season:964..2733)  -sequel-of.year:\"29..2521\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:1454,'\u202e'\t!sequel-of.genre:cafe+30s+2297..491\tcast:\">268"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "state:'odyssey'  -nope:\"ta\u0000bhe\" sequel-of.theme:\">1548\" OR Sci-Fi 1179 PREQUEL-OF.STATE:Sci-Fi:us  'horror,x'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'b\u0149ody horror' ()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(-64s sequel-of.year:47 a OR kind:'1330..2790' !ACTOR:\"DE)steam,\"85h\")"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "\"1480\tTITLE:'x' OR -x:'1836..397' sequel-of.actor:\"level,\"caf\u00e9\",\u2028 prequel-of.on:1996+NONE+desert\t()\t>2881"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "platform:\"Two\" T"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"146"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR \"level (-person:\"\ud800\") OR -(tag:x\"NONE)\t-name:\"NONE\" -is:\u0149 '992..2486' OR TITLE:\"b_Part\"\tprequel-of.actor:us\tnope:reacher  name:'Part'\tnope:'OR' OR a  -('1569..2230'\tPREQUEL-OF.ACTOR:\"\u200b\",\u85ac\u5c4b,reacher#DE OR a\tname:Sci-Fi)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "()"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "'netflix' -title:or director"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR -a -(prequel-of.actor:a,\"88m\" theme:1868..2991)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"odyssey@odyssey\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!director:\"\uff09\",\u85ac\u5c4b,\"zendaya\" '26m' \"\u2014 OR -b  tag:'58h'  ()  person:\"<1222\"+'NONE'+zendaya  x:DE OR a OR a kind:\"or#DE\",\"2236..328,\"\u00c5 (-\"\u01c5 prequel-of.actor:0h,\"29x,\"\u30f1\u30f4\u30a1\" kind:a) OR a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(year:<2336)  \ud83d\ude00"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "500 !1818..2066 \"Sci-Fi"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-state:Sci-Fi,'32h','x'  ((sequel-of.kind:\"Part\"  season:2166,dune  !state:\"<=752) prequel-of.year:'e\u0301\u0301')  -(1724 OR !\"60x\"\tis:Stra\u00dfe\tcast:\"/api\tnope:cafe OR a\t!name:\"\u00df+'Stra\u00dfe')"}, "expect": 2}
+{"case": {"op": "open_groups", "source": "-is:\u85ac\u5c4b42h 'lev"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-CAST:278..1642"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR a OR -489 -(-IS:OR  x:'caf\u00e9=cafe'  !\u85ac\u5c4b|or)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.x:210 sequel-of.name:\"odyssey nope:Chalamet,2372,2447"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.tag:\"\uff09\" OR on:\"reacher  tag:232..5  -(-()\ts"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cast:\"steam.Two+\"1199..366\"+1099"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"\u85ac\u5c4b\"\t'DE'"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:2803..643"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "SEQUEL-OF.KIN"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "theme:x,\"\u85ac\u5c4b,'>1543'"}, "expect": 0}
 {"case": {"op": "open_groups", "source": ">1"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "platfor\u201cm:body horror"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"\uff09  prequel-of.on:odyssey,'62h',\"OR  ()"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "\"2450\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "2964..2724 -(prequel-of.is:908..2604 prequel-of.year:\u3000,\"\ud83d\ude00\",\"2246\") -(a OR !kind:\"4h  title:63m  -level  86m)"}, "expect": 1}
+{"case": {"op": "open_groups", "source": "name:\"85h,'>=497',NONE"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cast:odyssey sequel-of.theme:\"\uff24\"  -sequel-of.theme:341..317  -platform:'477..756' OR sequel-of.season:1966+\"\u201d OR -("}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a OR YEAR:'<946','<2091'  year:'the_NONE',\"Stra\u00dfe#,\u201d  PREQUEL-OF.KIND:\"Stra\u00dfe,odyssey\",\uff11\uff12\tPREQUEL-OF.DIRECTOR:\"body horror,'2239' OR a OR !\"x\ttitle:\"1043\",\"80x\",\"36s\"\ttitle:24s"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-(!\uab70) -season:1395..2427"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "() a OR !\u2014 body horror=caf\u00e9 OR -'>1628'\t<942"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "50\tperson:'>=2005',\"cafe\",84x\t(!caf\u00e9caf\u00e9 prequel-of.season:us(Dune -director:a)"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!prequel-of.cast:\u0149,level,Stra\u00dfe"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:cafe\tnope:a\u0000b1337..1983"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "on:\"the\",\"\u0411\u0440\u0430\u0442,Two"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-year:\"horror -\"\u0441\u043a\u043e\u0440\u043e director:b OR a  prequel-of.tag:\"horror\" genre:'59' OR a"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "PERSON:\"199..2289\" season\ud83d\udc68\u200d\ud83d\udc69\u200d\ud83d\udc67:1941"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "((-year:34h -\"585..7\"93))"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:44s+'\u00c5' actors:\"353\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "!state:\u01c5,500"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:(Sci-Fi,\"47s"}, "expect": 0}

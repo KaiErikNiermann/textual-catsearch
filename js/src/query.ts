@@ -28,6 +28,8 @@ export const Fault = {
   TOO_NESTED: "too-nested",
   DANGLING_OR: "dangling-or",
   INVALID_VALUE: "invalid-value",
+  MIXED_LIST: "mixed-list",
+  NONE_AND_VALUE: "none-and-value",
 } as const;
 
 export type Fault = (typeof Fault)[keyof typeof Fault];
@@ -58,6 +60,8 @@ export const WORDING: Readonly<Record<Fault, (d: Diagnostic) => string>> = {
   [Fault.STRAY_CLOSE]: () => "stray ) — ignored",
   [Fault.DANGLING_OR]: (d) => `${d.text} with nothing after it`,
   [Fault.INVALID_VALUE]: (d) => `${d.text}: ${d.reason}`,
+  [Fault.MIXED_LIST]: (d) => `${d.text}: , and + in one list — group them: (key:a,b) key:c+d`,
+  [Fault.NONE_AND_VALUE]: (d) => `${d.text}: none and a value at once — matches nothing`,
   [Fault.TOO_NESTED]: () => `more than ${MAX_GROUPS} nested groups — the rest read as text`,
 };
 

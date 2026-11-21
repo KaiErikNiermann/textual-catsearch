@@ -73,12 +73,15 @@ def with_term[Row](
     ``among``, only the category values are taken out of that clause and the rest ride along
     with ``term`` — a key written twice is one clause (``is:blocked is:unread`` *is*
     ``is:blocked,unread``), so replacing it wholesale would drop ``blocked``. ``none`` is never
-    a category, so it rides along too, as :func:`without` keeps it. Returns source text, ready
+    a category, so it rides along too, as :func:`without` keeps it. What rides along keeps the
+    clause's kind: pinning ``is:unread`` over ``is:read+starred`` gives ``is:unread+starred``,
+    since ``starred`` was a condition there, not an alternative. Returns source text, ready
     for the bar.
     """
     is_category = _category(among)
     others: list[str] = []
     absent = term.absent
+    every = term.every
     kept: list[Expr] = []
     for part in _top_level(query.expr):
         if (
@@ -88,9 +91,12 @@ def with_term[Row](
         ):
             others.extend(v for v in part.values if not is_category(v))
             absent = absent or part.absent
+            every = every or part.every
         else:
             kept.append(part)
-    pin = replace(term, values=tuple(dict.fromkeys((*term.values, *others))), absent=absent)
+    values = tuple(dict.fromkeys((*term.values, *others)))
+    every = every and len(values) + absent > 1
+    pin = replace(term, values=values, absent=absent, every=every)
     return render(And((pin, *kept)), query.schema)
 
 
@@ -107,7 +113,8 @@ def without[Row](query: Query[Row], field: str, *, among: Collection[str] | None
         if isinstance(part, Term) and _here(part, field):
             rest = tuple(v for v in part.values if not is_category(v))
             if rest or part.absent:
-                kept.append(replace(part, values=rest))
+                every = part.every and len(rest) + part.absent > 1
+                kept.append(replace(part, values=rest, every=every))
             continue
         kept.append(part)
     return render(And(tuple(kept)), query.schema)

@@ -369,6 +369,11 @@ def _merged[Row](parts: Sequence[Expr], schema: Schema[Row]) -> tuple[Expr, ...]
     back out, so the query the bar echoes is the query that ran. The terms of a key are
     gathered first and widened once: widening at each repeat rebuilt the whole term every time,
     which made a long run of one key quadratic.
+
+    An all-of clause (``tag:gore+slasher``) cannot be widened — its values are conditions, not
+    alternatives — so it joins the key's other clauses as an alternative of its own:
+    ``tag:horror tag:gore+slasher`` is ``tag:horror OR tag:gore+slasher``, as a key written
+    twice reads everywhere else.
     """
     at: dict[tuple[str, tuple[str, ...]], tuple[int, list[Term]]] = {}
     out: list[Expr] = []
@@ -382,7 +387,12 @@ def _merged[Row](parts: Sequence[Expr], schema: Schema[Row]) -> tuple[Expr, ...]
             seen[1].append(part)
     for index, terms in at.values():
         if len(terms) > 1:
-            out[index] = _widened(terms, schema)
+            plain = [t for t in terms if not t.every]
+            alternatives = (
+                *((_widened(plain, schema),) if plain else ()),
+                *(t for t in terms if t.every),
+            )
+            out[index] = alternatives[0] if len(alternatives) == 1 else Or(alternatives)
     return tuple(out)
 
 
@@ -443,7 +453,8 @@ def _named[Row](
     via: tuple[str, ...],
 ) -> _Read:
     """A clause whose field was recognised — what its values came to, and what was lost."""
-    pieces = tuple(piece for piece in (p.strip() for p in value.split(",")) if piece.text)
+    split, every, mixed = _list_of(value, spec)
+    pieces = tuple(piece for piece in (p.strip() for p in split) if piece.text)
     if not pieces:
         # `kind:` mid-typing constrains nothing — unless the string names something, where
         # dropping it would eat a word out of the name. See :func:`parse`.
@@ -451,8 +462,23 @@ def _named[Row](
         return _Read(kept, _noticed(token, Fault.EMPTY_VALUE, body))
     absent = any(_says_nothing(piece) for piece in pieces)
     kept_values = tuple(piece.text for piece in pieces if not _says_nothing(piece))
-    term = _typed_term(spec, kept_values, negated=negated, absent=absent, via=via)
-    return _Read(term, _noticed_about(token, spec, pieces, term, body))
+    term = _typed_term(spec, kept_values, negated=negated, absent=absent, via=via, every=every)
+    return _Read(term, _noticed_about(token, spec, pieces, term, body, mixed=mixed))
+
+
+def _list_of[Row](value: Guarded, spec: Field[Row]) -> tuple[tuple[Guarded, ...], bool, bool]:
+    """The value cut into its list, whether that list is all-of, and whether it mixed the two.
+
+    ``,`` lists alternatives and ``+`` conditions that must all hold. One list is one or the
+    other: ``tag:a,b+c`` has no reading anyone would guess, so it is read as the ``,`` list it
+    starts as, with ``+`` as a character, and reported. A field that declares ``+`` as its own
+    (a regex field's ``a+``) keeps it as a character and never has an all-of list.
+    """
+    plus = "+" not in unquoted(spec) and len(value.split("+")) > 1
+    comma = len(value.split(",")) > 1
+    if plus and not comma:
+        return tuple(value.split("+")), True, False
+    return tuple(value.split(",")), False, plus and comma
 
 
 def stepped[Row](head: str, schema: Schema[Row]) -> tuple[tuple[str, ...], Field[Row] | None]:
@@ -483,7 +509,13 @@ def _says_nothing(piece: Guarded) -> bool:
 
 
 def _noticed_about[Row](
-    token: Token, spec: Field[Row], pieces: Sequence[Guarded], term: Term, body: str
+    token: Token,
+    spec: Field[Row],
+    pieces: Sequence[Guarded],
+    term: Term,
+    body: str,
+    *,
+    mixed: bool = False,
 ) -> tuple[Diagnostic, ...]:
     """What was worth saying about a clause the parser could otherwise read.
 
@@ -492,8 +524,13 @@ def _noticed_about[Row](
     raised, and more than one can be true of the same clause.
     """
     found: list[Diagnostic] = []
-    if held := claimed(reserved("".join(piece.free_text() for piece in pieces), unquoted(spec))):
+    if mixed:  # says what to do about the `+`, so `+` is not also reported as punctuation
+        found.append(Diagnostic(Fault.MIXED_LIST, body, token.start, token.end))
+    allowed = unquoted(spec) + ("+" if mixed else "")
+    if held := claimed(reserved("".join(piece.free_text() for piece in pieces), allowed)):
         found.append(Diagnostic(Fault.RESERVED, held, token.start, token.end))
+    if term.every and term.absent:
+        found.append(Diagnostic(Fault.NONE_AND_VALUE, body, token.start, token.end))
     numbers = [piece for piece in pieces if not _says_nothing(piece)]
     if isinstance(spec, NumberField) and len(term.ranges) < len(numbers):
         found.append(Diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end))
@@ -541,6 +578,7 @@ def _typed_term[Row](
     negated: bool,
     absent: bool = False,
     via: tuple[str, ...] = (),
+    every: bool = False,
 ) -> Term:
     """One recognised ``field:value`` clause.
 
@@ -553,7 +591,9 @@ def _typed_term[Row](
     ranges: tuple[NumRange, ...] = ()
     if isinstance(spec, NumberField):
         ranges = tuple(_ranges(values, spec.parse))
-    return Term(spec.name, values, ranges, negated, absent, via)
+    # All-of needs two conditions to be anything but any-of; with one it is spelt without `+`.
+    every = every and len(values) + absent > 1
+    return Term(spec.name, values, ranges, negated, absent, via, every)
 
 
 def _ranges(values: Iterable[str], unit: Unit | None = None) -> Iterable[NumRange]:

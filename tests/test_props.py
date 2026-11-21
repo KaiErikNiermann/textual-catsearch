@@ -120,7 +120,8 @@ def _clause(draw: st.DrawFn) -> str:
         return f"{sign}{draw(st.sampled_from(_ABSENCE_FIELDS))}:{NOTHING}"
     field = draw(st.sampled_from(_TEXT_FIELDS if shape == "text" else _NUMERIC_FIELDS))
     values = draw(st.lists(_VALUE if shape == "text" else _NUMERIC_VALUE, min_size=1, max_size=3))
-    return f"{sign}{field}:" + ",".join(quote(v) for v in values)
+    joiner = draw(st.sampled_from((",", "+")))  # any-of and all-of lists both obey the laws
+    return f"{sign}{field}:" + joiner.join(quote(v) for v in values)
 
 
 def _joined(parts: list[str]) -> str:
@@ -187,7 +188,7 @@ _AWKWARD = (
     "\u202e", "\u200b", "\u3000", "Ｄ", "ß", "İ",
 )  # fmt: skip
 QUOTES = frozenset("'\"")
-_GRAMMAR = ("kind:", "year:", "nope:", "(", ")", " OR ", " ", "-", '"', ":", ",", ">")
+_GRAMMAR = ("kind:", "year:", "nope:", "(", ")", " OR ", " ", "-", '"', ":", ",", "+", ">")
 
 
 @_SETTINGS

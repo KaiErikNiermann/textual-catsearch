@@ -88,6 +88,7 @@ def encode_expr(expr: Expr) -> Json:
                 "negated": expr.negated,
                 "absent": expr.absent,
                 "via": list(expr.via),
+                "every": expr.every,
             }
         case And(parts=parts):
             return {"kind": "and", "parts": [encode_expr(p) for p in parts]}
@@ -115,6 +116,7 @@ def decode_expr(data: Json) -> Expr:
                 data["negated"],
                 data["absent"],
                 tuple(data["via"]),
+                data.get("every", False),
             )
         case "and":
             return And(tuple(decode_expr(p) for p in data["parts"]))

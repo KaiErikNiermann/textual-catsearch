@@ -185,15 +185,17 @@ function fieldValues<Row>(
   const spec = schema.field(field);
   if (spec === undefined) return [];
   const caret = Math.max(0, Math.min(at.caret - (at.end - value.length), value.length));
-  const [lo, hi] = separated(value, ",").find(([a, b]) => a <= caret && caret <= b) ?? [0, value.length];
+  const extra = unquoted(spec);
+  // `,` and `+` both end a value, unless the field spells its values with `+` (a regex).
+  const spans = separated(value, extra.includes("+") ? "," : ",+");
+  const [lo, hi] = spans.find(([a, b]) => a <= caret && caret <= b) ?? [0, value.length];
   const lead = value.slice(0, lo);
   const segment = value.slice(lo, hi);
   const rest = value.slice(hi);
-  const extra = unquoted(spec);
   // The list's other values are already asked for: offering `drama` again after `genre:drama,`
   // would only write the clause's own value in twice.
   const listed = new Set(
-    separated(value, ",")
+    spans
       .filter(([a, b]) => a !== lo || b !== hi)
       .map(([a, b]) => listedValue(value.slice(a, b))),
   );

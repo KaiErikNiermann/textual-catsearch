@@ -55,17 +55,22 @@ export function withTerm<Row>(query: Query<Row>, pin: Term, options: AmongOption
   const isCategory = category(options.among);
   const others: string[] = [];
   let absent = pin.absent;
+  // What rides along keeps the clause's kind: `is:read+starred` pinned to unread is
+  // `is:unread+starred`, since `starred` was a condition there, not an alternative.
+  let every = pin.every;
   const kept: Expr[] = [];
   for (const part of topLevel(query.expr)) {
     if (part.kind === "term" && here(part, pin.field) && part.values.some((v) => isCategory(v))) {
       others.push(...part.values.filter((v) => !isCategory(v)));
       absent ||= part.absent;
+      every ||= part.every;
     } else {
       kept.push(part);
     }
   }
   const values = [...new Set([...pin.values, ...others])];
-  return render(and([{ ...pin, values, absent }, ...kept]), query.schema);
+  every &&= values.length + (absent ? 1 : 0) > 1;
+  return render(and([{ ...pin, values, absent, every }, ...kept]), query.schema);
 }
 
 /** The query with no pin on `field` (the "all" tab), every other clause left intact. */
@@ -75,7 +80,7 @@ export function without<Row>(query: Query<Row>, field: string, options: AmongOpt
   for (const part of topLevel(query.expr)) {
     if (part.kind === "term" && here(part, field)) {
       const rest = part.values.filter((v) => !isCategory(v));
-      if (rest.length > 0 || part.absent) kept.push({ ...part, values: rest });
+      if (rest.length > 0 || part.absent) kept.push({ ...part, values: rest, every: part.every && rest.length + (part.absent ? 1 : 0) > 1 });
       continue;
     }
     kept.push(part);

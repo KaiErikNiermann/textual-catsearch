@@ -215,7 +215,7 @@ def test_every_fault_has_a_wording(fault: Fault) -> None:
         ("tag:a|b", "|"),
         ("kind:one-of[tv,film]", "[]"),
         ("genre:sci-fi*", "*"),
-        ("person:A24+Neon", "+"),
+        ("person:A24&Neon", "&"),  # `+` was here until all-of lists took it (test_all_of)
     ],
 )
 def test_punctuation_an_unquoted_value_may_not_carry_is_named(source: str, held: str) -> None:

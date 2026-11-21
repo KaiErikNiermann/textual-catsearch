@@ -223,16 +223,15 @@ def _field_values[Row](
     # `value` is the tail of the token, so this is the caret's offset into it — clamped, since a
     # caret back in the field name still completes the value, and the spans cover [0, len].
     caret = max(0, min(at.caret - (at.end - len(value)), len(value)))
-    lo, hi = next(span for span in separated(value, ",") if span[0] <= caret <= span[1])
-    lead, segment, rest = value[:lo], value[lo:hi], value[hi:]
     extra = unquoted(spec)
+    # `,` and `+` both end a value, unless the field spells its values with `+` (a regex).
+    seps = "," if "+" in extra else ",+"
+    spans = separated(value, seps)
+    lo, hi = next(span for span in spans if span[0] <= caret <= span[1])
+    lead, segment, rest = value[:lo], value[lo:hi], value[hi:]
     # The list's other values are already asked for: offering `drama` again after
     # `genre:drama,` would only write the clause's own value in twice.
-    listed = {
-        fold(value[a:b].strip().strip(QUOTE))
-        for a, b in separated(value, ",")
-        if (a, b) != (lo, hi)
-    }
+    listed = {fold(value[a:b].strip().strip(QUOTE)) for a, b in spans if (a, b) != (lo, hi)}
     ranked = rank_values(schema, field, vocab, _needle(segment, lead), limit=limit + len(listed))
     return tuple(
         Suggestion(
