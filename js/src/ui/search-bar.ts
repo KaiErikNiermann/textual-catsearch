@@ -8,12 +8,12 @@
  */
 
 import { apply, suggest } from "../complete.ts";
-import { applied, correct } from "../correct.ts";
-import type { Change, Correction, Reason } from "../correct.ts";
+import { correct } from "../correct.ts";
 import { activeSpan } from "../lexer.ts";
-import { rstrip, strip } from "../unicode.ts";
+import type { Correction } from "../correct.ts";
+import { rstrip } from "../unicode.ts";
 import { parse } from "../parser.ts";
-import { Fault, describe, noticeOf } from "../query.ts";
+import { describe, noticeOf } from "../query.ts";
 import type { Diagnostic, Query } from "../query.ts";
 import { Vocabulary } from "../schema.ts";
 import type { Schema } from "../schema.ts";
@@ -157,9 +157,6 @@ const ON: Required<Highlight> = { keys: true, terms: true, connectives: true, gr
 
 /** Each bar's element ids are its own, so two bars on one page do not share any. */
 const ids = { next: 0 };
-
-/** What a query still being typed has open at its end, rather than wrong. */
-const STILL_OPEN: ReadonlySet<Reason> = new Set([Fault.DANGLING_OR, Fault.EMPTY_ITEM, Fault.UNCLOSED_GROUP, Fault.UNCLOSED_QUOTE]);
 
 /** `aria-autocomplete`: a list of completions, an inline preview, both, or neither. */
 function autocomplete(list: boolean, inline: boolean): string {
@@ -377,14 +374,13 @@ export class SearchBar<Row> {
 
   #key(event: KeyboardEvent): void {
     if ((this.#walk !== null && this.#walking(event)) || this.#commits(event)) return;
-    if (this.#options.length === 0) {
-      // Nothing to complete: Tab takes a correction on offer, else moves focus as ever.
-      if (event.key === "Tab" && !event.shiftKey && this.#correction !== null) {
-        event.preventDefault();
-        this.#takeCorrection();
-      }
+    if (event.key === "Tab" && !event.shiftKey && this.#correctionFirst()) {
+      event.preventDefault();
+      this.#takeCorrection();
       return;
     }
+    // Closed, every other key keeps its default: Tab moves focus.
+    if (this.#options.length === 0) return;
     switch (event.key) {
       case "Tab": {
         event.preventDefault();
@@ -600,8 +596,13 @@ export class SearchBar<Row> {
    * candidates, takes the line instead, as the Textual hint line does.
    */
   #paintNotice(): void {
-    const stripShown = this.#mode === "strip" && this.#options.length > 0;
     this.#correction = this.#correctionsOn ? this.#offer() : null;
+    // In the strip, as on the Textual hint line, a correction comes before every field name.
+    const stripShown = this.#mode === "strip" && this.#options.length > 0 && !this.#correctionFirst();
+    if (!stripShown && this.#mode === "strip") {
+      this.#strip.hidden = true;
+      this.#counter.hidden = true;
+    }
     const shown = this.diagnostics;
     const caret = this.#caret();
     const here = shown.find((d) => d.start <= caret && caret <= d.end);
@@ -615,19 +616,7 @@ export class SearchBar<Row> {
 
   /** The correction for the text, less any change in the clause still being typed. */
   #offer(): Correction | null {
-    const text = this.text;
-    const found = correct(text, this.#schema, this.#vocabulary);
-    if (found === null || !this.#focused()) return found;
-    const caret = this.#caret();
-    const [start, end] = activeSpan(text, caret);
-    if (start === end && caret !== text.length) return found;
-    // A change touching the clause at the caret waits until the clause is done, and so does the
-    // close of something still open only spaces before a caret at the end: `kind:tv OR `,
-    // `genre:a, `, `(kind:tv`. A finished clause's own fix (a typo, a quote) shows at once.
-    const atEnd = caret === text.length;
-    const open = (c: Change): boolean =>
-      (c.start <= end && start <= c.end) || (atEnd && STILL_OPEN.has(c.reason) && strip(text.slice(c.end, caret)) === "");
-    return applied(text, found.changes.filter((c) => !open(c)));
+    return correct(this.text, this.#schema, this.#vocabulary, this.#focused() ? this.#caret() : null);
   }
 
   #paintCorrection(correction: Correction | null, notice: string): void {
@@ -650,6 +639,16 @@ export class SearchBar<Row> {
     parts.push(document.createTextNode(shown.slice(at)));
     this.#correctionButton.replaceChildren(...parts);
     this.#correctionButton.title = notice === "" ? "Tab to take it" : `${notice} · Tab to take it`;
+  }
+
+  /**
+   * Does the correction come before the completions, for Tab? When nothing is typed at the
+   * caret, where the completions are every field name and say less than "did you mean".
+   */
+  #correctionFirst(): boolean {
+    if (this.#correction === null) return false;
+    const [start, end] = activeSpan(this.text, this.#caret());
+    return this.#options.length === 0 || start === end;
   }
 
   #takeCorrection(): void {

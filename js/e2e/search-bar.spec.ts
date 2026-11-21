@@ -323,6 +323,27 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await expect(page.locator(".result-name")).toHaveText(["The Bear", "Fleabag"]);
   });
 
+  test("with nothing typed at the caret, Tab takes the correction before every field name", async ({ page }) => {
+    await typeQuery(page, "gnere:drama ");
+    await expect(options(page).first()).toBeVisible(); // the field names are on offer
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText("genre:drama ");
+    // Something typed: completing it comes first again.
+    await page.keyboard.type("ki");
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText("genre:drama kind:");
+  });
+
+  test("in the strip, a correction takes the line before every field name", async ({ page }) => {
+    await page.getByText("Features").click();
+    await page.getByLabel("Strip").check();
+    await typeQuery(page, "gnere:drama ");
+    await expect(page.locator(".cs-correction").getByRole("button")).toHaveText("genre:drama");
+    await expect(page.getByRole("listbox", { name: "Completions" })).toBeHidden();
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText("genre:drama ");
+  });
+
   test("Tab takes a correction when there is nothing to complete", async ({ page }) => {
     await typeQuery(page, "cast:O.Connor ");
     await page.keyboard.press("Escape");
