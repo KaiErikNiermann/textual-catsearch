@@ -1,0 +1,13 @@
+/* The embedded web example: a hairline frame in the page's own surface. demo-embed.js grows the frame to the example's height, so it never scrolls on its own. */
+.cs-demo {
+  display: block;
+  inline-size: 100%;
+  min-block-size: var(--cs-demo-min-block);
+  border: var(--cs-hairline) solid var(--color-sidebar-background-border);
+  border-radius: var(--cs-demo-radius);
+  background: var(--color-background-primary);
+}
+
+.cs-demo-fallback {
+  color: var(--color-foreground-secondary);
+}
