@@ -10,7 +10,6 @@
   --text-body: 0.8125rem;
   --text-input: 0.9375rem;
   --text-title: 1.25rem;
-  --text-mono-scale: 0.9em;
   --duration-none: 0s;
   --leading-body: 1.5;
   --leading-title: 1.25;
@@ -25,6 +24,8 @@
   --size-page: 44rem;
   --size-menu: 20rem;
   --size-gutter: 1rem;
+  --size-legend: 6.5rem;
+  --tracking-caps: 0.06em;
 
   /* The page column: its measure, or the viewport less a gutter each side. */
   --size-page-inline: min(var(--size-page), 100% - 2 * var(--size-gutter));
@@ -66,7 +67,6 @@
   --hover: light-dark(#eef0f4, #2b2d32);
   --selected: light-dark(#e2e7fb, #333a5c);
   --notice: light-dark(#7a4b00, #f2c27a);
-  --notice-surface: light-dark(#fdf3e2, #3a2e1c);
   --shadow-menu: 0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080);
 }
 

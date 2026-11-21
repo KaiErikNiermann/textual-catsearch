@@ -71,14 +71,6 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .notice {
-    padding-inline: var(--space-3);
-    border-radius: var(--radius-chip);
-    background: var(--notice-surface);
-    color: var(--notice);
-    font-size: var(--text-small);
-  }
-
   .examples {
     display: flex;
     flex-wrap: wrap;
@@ -96,6 +88,57 @@
 
   .example:hover {
     background: var(--hover);
+  }
+
+  /* The features panel: one group per line, a quiet label, then its switches. */
+  .features {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .features-summary {
+    color: var(--ink-secondary);
+    font-size: var(--text-small);
+    cursor: pointer;
+  }
+
+  .features-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  /* Label, then the switches; switches that wrap stay in their own column. */
+  .feature-group {
+    display: grid;
+    grid-template-columns: var(--size-legend) 1fr;
+    gap: var(--space-3);
+    align-items: baseline;
+  }
+
+  .feature-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-4);
+  }
+
+  .feature-legend {
+    color: var(--ink-secondary);
+    font-size: var(--text-caption);
+    font-weight: 600;
+    letter-spacing: var(--tracking-caps);
+    text-transform: uppercase;
+  }
+
+  .feature {
+    display: inline-flex;
+    gap: var(--space-2);
+    align-items: center;
+    min-block-size: var(--size-row);
+    font-size: var(--text-small);
+    white-space: nowrap;
+    cursor: pointer;
   }
 
   .results {
@@ -122,7 +165,8 @@
   }
 
   @media (pointer: coarse) {
-    .example {
+    .example,
+    .feature {
       min-block-size: var(--size-row-touch);
     }
 

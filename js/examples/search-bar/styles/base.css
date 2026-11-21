@@ -7,9 +7,10 @@
     line-height: var(--leading-body);
   }
 
+  /* An absolute size: 0.9em of the 13px body would be 11.7px, under the 12px floor. */
   code {
     font-family: var(--font-mono);
-    font-size: var(--text-mono-scale);
+    font-size: var(--text-small);
   }
 
   :focus-visible {

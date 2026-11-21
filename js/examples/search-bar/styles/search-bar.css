@@ -1,134 +1,16 @@
-/* The bar, its field-key chips, and the completion dropdown under it. */
+/* The search bar's look is catsearch/ui's own; the page only binds the bar's tokens to its own. */
 @layer components {
-  .search {
-    position: relative;
-    isolation: isolate;
-  }
-
-  .query {
-    display: block;
-    align-content: center;
-    min-block-size: var(--size-field);
-    padding: var(--space-3) var(--space-4);
-    overflow: auto;
-    border: var(--border-hairline) solid var(--line);
-    border-radius: var(--radius-field);
-    background: var(--surface-sunken);
-    font-size: var(--text-input);
-    line-height: var(--leading-tight);
-    white-space: pre;
-    cursor: text;
-    scrollbar-width: none;
-  }
-
-  .query:focus-visible {
-    border-color: var(--focus-ring);
-    outline: none;
-  }
-
-  .query:empty::before {
-    content: attr(data-placeholder);
-    color: var(--ink-secondary);
-    pointer-events: none;
-  }
-
-  /* A field the schema knows: a code chip, so a filter reads apart from the words searched. */
-  .token-key {
-    padding-inline: var(--space-1);
-    border-radius: var(--radius-chip);
-    background: var(--chip);
-    color: var(--chip-ink);
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-scale);
-  }
-
-  /* A key with its value attached, as Discord draws `from: user`: one chip around both, the key
-     in the chip's mono ink and the value in body ink, so the value reads as the chip's content. */
-  .token-term {
-    padding-block: var(--space-1);
-    padding-inline: var(--space-2);
-    border: var(--border-hairline) solid var(--term-line);
-    border-radius: var(--radius-chip);
-    background: var(--chip);
-    color: var(--ink);
-  }
-
-  /* The term's chip is the key's background; the key keeps only its mono ink. */
-  .token-term > .token-key {
-    padding-inline: 0;
-    background: transparent;
-  }
-
-  .token-operator {
-    color: var(--operator-ink);
-    font-family: var(--font-mono);
-    font-size: var(--text-mono-scale);
-    font-weight: 600;
-  }
-
-  .suggestions {
-    position: absolute;
-    inset-block-start: calc(100% + var(--space-2));
-    inset-inline: 0;
-    z-index: var(--z-menu);
-    display: flex;
-    flex-direction: column;
-    max-block-size: var(--size-menu-max);
-    padding: var(--space-2);
-    overflow: auto;
-    border: var(--border-hairline) solid var(--line);
-    border-radius: var(--radius-field);
-    background: var(--surface-raised);
-    box-shadow: var(--shadow-menu);
-  }
-
-  .suggestions [role="option"] {
-    display: flex;
-    gap: var(--space-4);
-    align-items: center;
-    justify-content: space-between;
-    min-block-size: var(--size-row);
-    padding-inline: var(--space-3);
-    border-radius: var(--radius-option);
-    cursor: pointer;
-    transition: background-color var(--duration-quick);
-  }
-
-  .suggestions [role="option"]:hover {
-    background: var(--hover);
-  }
-
-  .suggestions [aria-selected="true"] {
-    background: var(--selected);
-  }
-
-  .option-label {
-    overflow: hidden;
-    font-family: var(--font-mono);
-    font-size: var(--text-small);
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-
-  .option-detail {
-    flex-shrink: 0;
-    color: var(--ink-secondary);
-    font-size: var(--text-caption);
-    font-variant-numeric: tabular-nums;
-  }
-
-  @media (pointer: coarse) {
-    .query {
-      min-block-size: var(--size-field-touch);
-      font-size: var(--text-input-touch);
-    }
-
-    .suggestions {
-      max-block-size: var(--size-menu-max-touch);
-    }
-
-    .suggestions [role="option"] {
-      min-block-size: var(--size-row-touch);
-    }
+  .cs-bar {
+    --cs-font: var(--font-sans);
+    --cs-font-mono: var(--font-mono);
+    --cs-surface: var(--surface-sunken);
+    --cs-surface-raised: var(--surface-raised);
+    --cs-ink: var(--ink);
+    --cs-ink-secondary: var(--ink-secondary);
+    --cs-line: var(--line);
+    --cs-focus: var(--focus-ring);
+    --cs-hover: var(--hover);
+    --cs-selected: var(--selected);
+    --cs-notice: var(--notice);
   }
 }

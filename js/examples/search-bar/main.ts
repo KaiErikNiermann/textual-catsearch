@@ -2,7 +2,8 @@
 
 import { Schema, enumField, flagField, numberField, textField } from "../../src/index.ts";
 import type { Query } from "../../src/index.ts";
-import { SearchBar } from "./search-bar.ts";
+import { SearchBar } from "../../src/ui/index.ts";
+import type { CompletionsMode, SearchBarOptions } from "../../src/ui/index.ts";
 import { themeToggle } from "./theme.ts";
 import "./styles/index.css";
 
@@ -72,13 +73,10 @@ function element(id: string): HTMLElement {
 
 const results = element("results");
 const count = element("count");
-const notice = element("notice");
 
 function show(query: Query<Title>): void {
   const kept = query.filter(TITLES);
   count.textContent = `${kept.length} of ${TITLES.length}`;
-  notice.textContent = query.notice;
-  notice.hidden = query.notice === "";
   results.replaceChildren(
     ...kept.map((t) => {
       const row = document.createElement("li");
@@ -98,17 +96,48 @@ function show(query: Query<Title>): void {
 const toggle = element("theme");
 if (toggle instanceof HTMLButtonElement) themeToggle(toggle);
 
-const bar = new SearchBar({
-  editor: element("query"),
-  listbox: element("suggestions"),
-  schema: SCHEMA,
-  vocabulary: SCHEMA.vocabulary(TITLES),
-  onQuery: show,
+const host = element("search");
+const features = element("features");
+const VOCABULARY = SCHEMA.vocabulary(TITLES);
+const COMPLETIONS: readonly CompletionsMode[] = ["dropdown", "strip", "none"];
+
+/** The bar's options as the features panel has them. */
+function chosen(value: string): SearchBarOptions<Title> {
+  const form = new FormData(features as HTMLFormElement);
+  const on = (name: string): boolean => form.has(name);
+  const completions = COMPLETIONS.find((mode) => mode === form.get("completions")) ?? "dropdown";
+  return {
+    schema: SCHEMA,
+    vocabulary: VOCABULARY,
+    value,
+    placeholder: "Search, or type a field…",
+    completions,
+    ghost: on("ghost"),
+    notices: on("notices"),
+    highlight: {
+      keys: on("keys"),
+      terms: on("terms"),
+      connectives: on("connectives"),
+      grouping: on("grouping"),
+      freeText: on("freeText"),
+      diagnostics: on("diagnostics"),
+    },
+    onQuery: show,
+  };
+}
+
+/** The bar on the page; a feature switched builds it again around the same text. */
+const current = { bar: new SearchBar(host, chosen("")) };
+
+features.addEventListener("change", () => {
+  const text = current.bar.text;
+  current.bar.destroy();
+  current.bar = new SearchBar(host, chosen(text));
 });
 
 for (const button of document.querySelectorAll<HTMLButtonElement>("[data-example]")) {
   button.addEventListener("click", () => {
-    bar.set(button.dataset["example"] ?? "");
-    element("query").focus();
+    current.bar.focus();
+    current.bar.set(button.dataset["example"] ?? "");
   });
 }

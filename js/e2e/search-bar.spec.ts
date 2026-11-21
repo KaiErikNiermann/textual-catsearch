@@ -1,5 +1,5 @@
 /**
- * The example search bar does what its page says: field keys drawn as code chips, a key and its
+ * The example search bar (catsearch/ui with the page's features panel) does what its page says: field keys drawn as code chips, a key and its
  * completed value drawn as one chip, a dropdown that narrows as you type, Tab to take and walk on
  * a keyboard, a tap to take on a phone, and results that follow the query. Every assertion is
  * web-first (it retries), so nothing waits on a timer.
@@ -20,7 +20,7 @@ function options(page: Page): Locator {
 
 /** The labels on offer, in order: each option's first span. */
 function labels(page: Page): Locator {
-  return options(page).locator(".option-label");
+  return options(page).locator(".cs-option-label");
 }
 
 function toggle(page: Page): Locator {
@@ -45,56 +45,56 @@ test.describe("everywhere", () => {
   test("draws a known field key as a monospace code chip and leaves the rest as text", async ({ page }) => {
     await typeQuery(page, "kind:movie nope:x dune");
     await expect(bar(page)).toHaveText("kind:movie nope:x dune");
-    const chips = bar(page).locator(".token-key");
+    const chips = bar(page).locator(".cs-term-key");
     await expect(chips).toHaveText(["kind:"]);
     await expect(chips.first()).toHaveCSS("font-family", /mono/iu);
     // The key's value is complete, so key and value share one chip with its own background.
-    const terms = bar(page).locator(".token-term");
+    const terms = bar(page).locator(".cs-term");
     await expect(terms).toHaveText(["kind:movie"]);
     const chipBackground = await terms.first().evaluate((el) => getComputedStyle(el).backgroundColor);
     const barBackground = await bar(page).evaluate((el) => getComputedStyle(el).backgroundColor);
     expect(chipBackground).not.toBe(barBackground);
-    await expect(page.locator("#notice")).toHaveText("nope: not a field — searched as text");
+    await expect(page.locator(".cs-notice")).toHaveText("nope: not a field — searched as text");
   });
 
   test("draws keys reached through a path, negated keys and the OR operator", async ({ page }) => {
     await typeQuery(page, "(kind:tv OR -genre:drama)");
-    await expect(bar(page).locator(".token-key")).toHaveText(["kind:", "genre:"]);
-    await expect(bar(page).locator(".token-operator")).toHaveText(["OR"]);
+    await expect(bar(page).locator(".cs-term-key, .cs-key")).toHaveText(["kind:", "genre:"]);
+    await expect(bar(page).locator(".cs-connective")).toHaveText(["OR"]);
   });
 
   test("attaches a value to its key once the clause is done, as one chip", async ({ page }) => {
     await typeQuery(page, "kind:mov");
     // Still being typed: the key is a chip, the value plain text after it.
-    await expect(bar(page).locator(".token-key")).toHaveText(["kind:"]);
-    await expect(bar(page).locator(".token-term")).toHaveCount(0);
+    await expect(bar(page).locator(".cs-key")).toHaveText(["kind:"]);
+    await expect(bar(page).locator(".cs-term")).toHaveCount(0);
     await page.keyboard.type("ie ");
-    await expect(bar(page).locator(".token-term")).toHaveText(["kind:movie"]);
-    await expect(bar(page).locator(".token-term .token-key")).toHaveText(["kind:"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["kind:movie"]);
+    await expect(bar(page).locator(".cs-term .cs-term-key")).toHaveText(["kind:"]);
     // The caret stays after the space, so typing goes on outside the chip.
     await page.keyboard.type("dune");
     await expect(bar(page)).toHaveText("kind:movie dune");
-    await expect(bar(page).locator(".token-term")).toHaveText(["kind:movie"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["kind:movie"]);
   });
 
   test("keeps a value the parser rejects apart from its key", async ({ page }) => {
     await typeQuery(page, "year:abc ");
-    await expect(bar(page).locator(".token-key")).toHaveText(["year:"]);
-    await expect(bar(page).locator(".token-term")).toHaveCount(0);
+    await expect(bar(page).locator(".cs-key")).toHaveText(["year:"]);
+    await expect(bar(page).locator(".cs-term")).toHaveCount(0);
   });
 
   test("attaches values inside groups, leaving the brackets and OR outside", async ({ page }) => {
     await typeQuery(page, "(kind:tv OR kind:game) ");
-    await expect(bar(page).locator(".token-term")).toHaveText(["kind:tv", "kind:game"]);
-    await expect(bar(page).locator(".token-operator")).toHaveText(["OR"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["kind:tv", "kind:game"]);
+    await expect(bar(page).locator(".cs-connective")).toHaveText(["OR"]);
     await expect(bar(page)).toHaveText("(kind:tv OR kind:game) ");
   });
 
   test("leaving the bar attaches the clause last typed", async ({ page }) => {
     await typeQuery(page, "genre:drama");
-    await expect(bar(page).locator(".token-term")).toHaveCount(0);
+    await expect(bar(page).locator(".cs-term")).toHaveCount(0);
     await page.locator(".title").click();
-    await expect(bar(page).locator(".token-term")).toHaveText(["genre:drama"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:drama"]);
   });
 
   test("narrows the dropdown as you type", async ({ page }) => {
@@ -145,6 +145,34 @@ test.describe("everywhere", () => {
     const box = await page.getByRole("listbox", { name: "Completions" }).boundingBox();
     expect(box).not.toBeNull();
     expect((box?.x ?? -1) >= 0 && (box?.x ?? 0) + (box?.width ?? 0) <= width).toBe(true);
+  });
+  test("draws a comma list as one chip, the space after a comma included", async ({ page }) => {
+    await typeQuery(page, 'genre:drama, comedy cast:"Zendaya", "Amy Adams" ');
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:drama, comedy", 'cast:"Zendaya", "Amy Adams"']);
+    await expect(bar(page).locator(".cs-term").first().locator(".cs-value")).toHaveText(["drama", "comedy"]);
+    await expect(page.locator(".result-name")).toHaveText(["Dune", "Dune: Part Two", "Arrival"]);
+  });
+
+  test("underlines what the parser found fault with once it is typed, and names it", async ({ page }) => {
+    await typeQuery(page, "kind:");
+    // An empty value at the caret is still being typed: not marked, not named.
+    await expect(bar(page).locator(".cs-mark")).toHaveCount(0);
+    await expect(page.locator(".cs-notice")).toBeHidden();
+    await page.keyboard.type(" nope:x dune");
+    await expect(bar(page).locator(".cs-mark")).toHaveText(["kind:", "nope"]);
+    await expect(page.locator(".cs-notice")).toContainText("nope: not a field — searched as text");
+  });
+
+  test("a switched-off feature stops being drawn, and the text survives the switch", async ({ page }) => {
+    // The panel first: once typing, the dropdown may cover it.
+    await page.getByText("Features").click();
+    await typeQuery(page, "kind:tv OR kind:game ");
+    await page.getByLabel("Terms").uncheck();
+    await expect(bar(page)).toHaveText("kind:tv OR kind:game ");
+    await expect(bar(page).locator(".cs-term")).toHaveCount(0);
+    await expect(bar(page).locator(".cs-key")).toHaveText(["kind:", "kind:"]);
+    await page.getByLabel("Connectives").uncheck();
+    await expect(bar(page).locator(".cs-connective")).toHaveCount(0);
   });
 });
 
@@ -207,7 +235,7 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await page.keyboard.press("Tab");
     await expect(bar(page)).toHaveText("kind:movie");
     // A taken value is complete: it attaches at once, with no space typed.
-    await expect(bar(page).locator(".token-term")).toHaveText(["kind:movie"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["kind:movie"]);
     await page.keyboard.press("Tab");
     await expect(bar(page)).toHaveText("kind:tv");
     await expect(options(page).nth(1)).toHaveAttribute("aria-selected", "true");
@@ -223,7 +251,7 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await typeQuery(page, "kind:");
     await page.keyboard.press("ArrowDown");
     await expect(options(page).nth(1)).toHaveAttribute("aria-selected", "true");
-    await expect(bar(page)).toHaveAttribute("aria-activedescendant", "suggestions-1");
+    await expect(bar(page)).toHaveAttribute("aria-activedescendant", /-dropdown-1$/u);
     await page.keyboard.press("Enter");
     await expect(bar(page)).toHaveText("kind:tv");
     await page.keyboard.type(" ");
@@ -238,7 +266,7 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await page.keyboard.press("Home");
     await page.keyboard.type("kind:movie ");
     await expect(bar(page)).toHaveText("kind:movie dune");
-    await expect(bar(page).locator(".token-key")).toHaveText(["kind:"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["kind:movie"]);
   });
 
   test("Enter with nothing on offer adds no line", async ({ page }) => {
@@ -247,6 +275,36 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await page.keyboard.press("Enter");
     await expect(bar(page)).toHaveText("zzz");
     expect(await bar(page).evaluate((el) => el.querySelectorAll("br, div").length)).toBe(0);
+  });
+  test("the strip walks with Tab and counts where it is", async ({ page }) => {
+    await page.getByText("Features").click();
+    await page.getByLabel("Strip").check();
+    await typeQuery(page, "kind:");
+    const strip = page.getByRole("listbox", { name: "Completions" });
+    await expect(strip).toHaveAttribute("aria-orientation", "horizontal");
+    await expect(strip.getByRole("option")).toHaveText(["movie", "tv", "game"]);
+    await expect(page.locator(".cs-counter")).toHaveText("1/3");
+    await page.keyboard.press("Tab");
+    await page.keyboard.press("Tab");
+    await expect(bar(page)).toHaveText("kind:tv");
+    await expect(page.locator(".cs-counter")).toHaveText("2/3");
+    // Enter in the strip submits; it never takes an option.
+    await page.keyboard.press("Enter");
+    await expect(bar(page)).toHaveText("kind:tv");
+  });
+
+  test("the preview shows the rest of the value, filters by it, and a space takes it", async ({ page }) => {
+    await page.getByText("Features").click();
+    await page.getByLabel("Preview").check();
+    await typeQuery(page, "is:wa");
+    await expect(bar(page).locator(".cs-ghost")).toHaveAttribute("data-ghost", "tched");
+    await expect(bar(page)).toHaveText("is:wa"); // the tail is not part of the text
+    await expect(page.locator("#count")).toHaveText(`13 of ${TOTAL}`);
+    await page.keyboard.type(" ");
+    await expect(bar(page)).toHaveText("is:watched ");
+    // An empty value previews nothing: `kind:` asks for no kind yet.
+    await page.keyboard.type("kind:");
+    await expect(bar(page).locator(".cs-ghost")).toHaveCount(0);
   });
 });
 
@@ -262,7 +320,7 @@ test.describe("on a phone", { tag: "@touch" }, () => {
     await expect(labels(page).first()).toHaveText("drama");
     await options(page).filter({ hasText: "sci-fi" }).tap();
     await expect(bar(page)).toHaveText("genre:sci-fi");
-    await expect(bar(page).locator(".token-term")).toHaveText(["genre:sci-fi"]);
+    await expect(bar(page).locator(".cs-term")).toHaveText(["genre:sci-fi"]);
     await expect(page.locator("#count")).toHaveText(`9 of ${TOTAL}`);
   });
 

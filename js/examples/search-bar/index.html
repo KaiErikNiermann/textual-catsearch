@@ -26,29 +26,10 @@
         </p>
       </header>
 
-      <div class="search">
-        <div
-          id="query"
-          class="query"
-          role="combobox"
-          aria-label="Search"
-          aria-autocomplete="list"
-          aria-controls="suggestions"
-          aria-expanded="false"
-          aria-multiline="false"
-          spellcheck="false"
-          autocapitalize="off"
-          autocorrect="off"
-          enterkeyhint="search"
-          tabindex="0"
-          data-placeholder="Search, or type a field…"
-        ></div>
-        <ul id="suggestions" class="suggestions" role="listbox" aria-label="Completions" hidden></ul>
-      </div>
+      <div id="search" class="search"></div>
 
       <div class="status">
         <output id="count" class="count" aria-live="polite"></output>
-        <p id="notice" class="notice" role="status" hidden></p>
       </div>
 
       <div class="examples" aria-label="Example queries">
@@ -57,6 +38,38 @@
         <button type="button" class="example" data-example="(kind:tv OR kind:game) is:favourite">(kind:tv OR kind:game) is:favourite</button>
         <button type="button" class="example" data-example='cast:"chalamet" dune'>cast:"chalamet" dune</button>
       </div>
+
+      <details class="features">
+        <summary class="features-summary">Features</summary>
+        <form id="features" class="features-form">
+          <div class="feature-group" role="radiogroup" aria-labelledby="features-completions">
+            <span id="features-completions" class="feature-legend">Completions</span>
+            <div class="feature-options">
+              <label class="feature"><input type="radio" name="completions" value="dropdown" checked /> Dropdown</label>
+              <label class="feature"><input type="radio" name="completions" value="strip" /> Strip</label>
+              <label class="feature"><input type="radio" name="completions" value="none" /> None</label>
+            </div>
+          </div>
+          <div class="feature-group" role="group" aria-labelledby="features-draw">
+            <span id="features-draw" class="feature-legend">Draw</span>
+            <div class="feature-options">
+              <label class="feature"><input type="checkbox" name="keys" checked /> Keys</label>
+              <label class="feature"><input type="checkbox" name="terms" checked /> Terms</label>
+              <label class="feature"><input type="checkbox" name="connectives" checked /> Connectives</label>
+              <label class="feature"><input type="checkbox" name="grouping" checked /> Brackets</label>
+              <label class="feature"><input type="checkbox" name="freeText" /> Free text</label>
+              <label class="feature"><input type="checkbox" name="diagnostics" checked /> Diagnostics</label>
+            </div>
+          </div>
+          <div class="feature-group" role="group" aria-labelledby="features-bar">
+            <span id="features-bar" class="feature-legend">Bar</span>
+            <div class="feature-options">
+              <label class="feature"><input type="checkbox" name="ghost" /> Preview</label>
+              <label class="feature"><input type="checkbox" name="notices" checked /> Notices</label>
+            </div>
+          </div>
+        </form>
+      </details>
 
       <ol id="results" class="results"></ol>
     </main>
