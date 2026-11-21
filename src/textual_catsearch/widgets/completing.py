@@ -23,6 +23,7 @@ from textual.binding import Binding, BindingType
 from textual.message import Message
 
 from textual_catsearch.complete import Suggestion, apply, rank_values
+from textual_catsearch.lexer import QUOTE, separated
 from textual_catsearch.schema import Schema, Vocabulary
 from textual_catsearch.text import printable
 from textual_catsearch.widgets.inputs import TextInput
@@ -67,6 +68,17 @@ def field_suggester[Row](
         )
 
     return suggest
+
+
+def _typed_value(token: str) -> str:
+    """What has been typed of the value at the end of ``token``, without quotes or padding.
+
+    The text after the token's last unquoted ``:`` and then its last unquoted ``,``: empty for
+    ``format:``, ``genre:drama,`` and ``genre:drama, ``, and ``le gu`` for ``author:"le gu``.
+    """
+    after_key = token[separated(token, ":")[-1][0] :]
+    segment = after_key[separated(after_key, ",")[-1][0] :]
+    return segment.strip().strip(QUOTE)
 
 
 def completion_hint(picks: Sequence[Suggestion], active: int) -> Text:
@@ -250,10 +262,11 @@ class CompletingInput(TextInput):
         pick = walk.picks[walk.index]
         if pick.kind != "value" or walk.origin_caret != len(walk.origin):
             return None
-        if pick.start == pick.end:
+        if pick.start == pick.end or not _typed_value(walk.origin[pick.start : walk.origin_caret]):
             # Nothing has been typed for the candidate to extend. An empty field means
             # "nothing", not "the first name in the list", and offering one there turns
-            # leaving the field into a way to fill it in by accident.
+            # leaving the field into a way to fill it in by accident. The same holds for an
+            # empty value in a query: `format:` and `genre:drama, ` ask for nothing yet.
             return None
         candidate = apply(walk.origin, pick)
         extends = candidate.startswith(walk.origin) and len(candidate) > len(walk.origin)

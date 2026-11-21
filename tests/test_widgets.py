@@ -182,6 +182,22 @@ async def test_space_takes_the_previewed_completion() -> None:
         assert app.shown == ["Dune: Part Three"]
 
 
+@pytest.mark.parametrize("typed", ["kind:", "genre:horror,", "genre:horror, "])
+async def test_an_empty_value_previews_nothing(typed: str) -> None:
+    """`kind:` asks for no kind yet: a preview there would filter by, and a space or leaving
+    would write in, a value nobody typed (the first candidate, or the list's own first value
+    again)."""
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, typed)
+        assert bar.input.ghost == ""
+        assert bar.source == typed
+        assert bar.picks  # the candidates are still offered on the hint line
+        app.query_one("#rows").focus()
+        await pilot.pause()
+        assert bar.value == typed
+
+
 async def test_leaving_the_bar_commits_the_preview() -> None:
     """The tail stops being painted on blur, so the filter must stop being invisible."""
     app = Browse()
@@ -299,7 +315,8 @@ async def test_a_sole_completion_hands_off_to_the_next_stage() -> None:
     """`gen` -> `genre:` has nowhere to cycle, so it must hand off to the values.
 
     The field name goes in on the first tab and the offer moves straight on to what can follow
-    the colon, so the second tab takes a value and the third walks to the next one.
+    the colon: the values are on the hint line (not previewed, since none is typed yet), the
+    second tab takes the first of them and the third walks to the next one.
     """
     app = Browse()
     async with app.run_test(size=(140, 24)) as pilot:
@@ -307,14 +324,15 @@ async def test_a_sole_completion_hands_off_to_the_next_stage() -> None:
         await pilot.press("tab")
         await pilot.pause()
         assert bar.value == "genre:"
-        offered = bar.source
-        assert offered.startswith("genre:") and offered != "genre:"
+        assert bar.source == "genre:"
+        offered = [p.insert for p in bar.picks]
+        assert len(offered) > 1 and all(o.startswith("genre:") and o != "genre:" for o in offered)
         await pilot.press("tab")
         await pilot.pause()
-        assert bar.value == offered
+        assert bar.value == offered[0]
         await pilot.press("tab")
         await pilot.pause()
-        assert bar.value != offered
+        assert bar.value == offered[1]
 
 
 async def test_tab_is_focus_movement_once_there_is_nothing_to_complete() -> None:
