@@ -1,0 +1,240 @@
+/* The bar, what it draws in the text, the dropdown, and the chin under it (strip and notice). */
+@layer catsearch {
+  .cs-bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--_space-2);
+    color: var(--_ink);
+    font-family: var(--cs-font);
+  }
+
+  .cs-field {
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* One line that scrolls sideways under the caret, never wraps. */
+  .cs-editor {
+    display: block;
+    align-content: center;
+    min-block-size: var(--_field-height);
+    padding-block: var(--_space-3);
+    padding-inline: var(--_space-4);
+    overflow: auto hidden;
+    border: var(--_border) solid var(--_line);
+    border-radius: var(--_radius);
+    background: var(--_surface);
+    font-size: var(--_text);
+    line-height: var(--_leading);
+    white-space: pre;
+    cursor: text;
+    scrollbar-width: none;
+  }
+
+  .cs-editor:focus-visible {
+    border-color: var(--_focus);
+    outline: none;
+  }
+
+  .cs-editor:empty::before {
+    content: attr(data-placeholder);
+    color: var(--_ink-secondary);
+    pointer-events: none;
+  }
+
+  /* A field the schema knows, its value still being typed: a code chip. */
+  .cs-key {
+    padding-inline: var(--_space-1);
+    border-radius: var(--_radius-chip);
+    background: var(--_chip);
+    color: var(--_chip-ink);
+    font-family: var(--_font-mono);
+    font-size: var(--_mono-scale);
+  }
+
+  /* A key with its value attached, as Discord draws `from: user`: one chip around both, the key in
+     the chip's mono ink, the values in body ink and the commas between them quieter. */
+  .cs-term {
+    padding-block: var(--_space-1);
+    padding-inline: var(--_space-2);
+    border: var(--_border) solid var(--_term-line);
+    border-radius: var(--_radius-chip);
+    background: var(--_chip);
+    color: var(--_ink);
+  }
+
+  .cs-term-key {
+    color: var(--_chip-ink);
+    font-family: var(--_font-mono);
+    font-size: var(--_mono-scale);
+  }
+
+  .cs-separator {
+    color: var(--_ink-secondary);
+  }
+
+  .cs-connective {
+    color: var(--_connective);
+    font-family: var(--_font-mono);
+    font-size: var(--_mono-scale);
+    font-weight: var(--_weight-strong);
+  }
+
+  .cs-sign {
+    color: var(--_connective);
+    font-weight: var(--_weight-strong);
+  }
+
+  .cs-group {
+    color: var(--_group);
+    font-weight: var(--_weight-strong);
+  }
+
+  .cs-free {
+    border-radius: var(--_radius-chip);
+    background: var(--_free);
+    color: var(--_free-ink);
+  }
+
+  .cs-mark {
+    text-decoration: underline wavy var(--_mark);
+    text-decoration-skip-ink: none;
+    text-underline-offset: var(--_space-1);
+  }
+
+  /* The preview: drawn from an attribute, so it is never part of the text. */
+  .cs-ghost::after {
+    content: attr(data-ghost);
+    color: var(--_ink-secondary);
+  }
+
+  .cs-dropdown {
+    position: absolute;
+    inset-block-start: calc(100% + var(--_space-2));
+    inset-inline: 0;
+    z-index: var(--_z-menu);
+    display: flex;
+    flex-direction: column;
+    max-block-size: var(--_menu-max);
+    margin: 0;
+    padding: var(--_space-2);
+    overflow: auto;
+    border: var(--_border) solid var(--_line);
+    border-radius: var(--_radius);
+    background: var(--_surface-raised);
+    box-shadow: var(--_shadow);
+    list-style: none;
+  }
+
+  .cs-option {
+    display: flex;
+    gap: var(--_space-4);
+    align-items: center;
+    justify-content: space-between;
+    min-block-size: var(--_row);
+    padding-inline: var(--_space-3);
+    border-radius: var(--_radius-chip);
+    font-size: var(--_text-option);
+    cursor: pointer;
+    transition: background-color var(--_duration);
+  }
+
+  .cs-option:hover {
+    background: var(--_hover);
+  }
+
+  .cs-option[aria-selected="true"] {
+    background: var(--_selected);
+  }
+
+  .cs-option-label {
+    overflow: hidden;
+    font-family: var(--_font-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cs-option-detail {
+    flex: none;
+    color: var(--_ink-secondary);
+    font-size: var(--_text-small);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The line under the bar: the strip of completions, or the notice, at one steady height. */
+  .cs-chin {
+    display: flex;
+    gap: var(--_space-3);
+    align-items: center;
+    min-block-size: var(--_chin-height);
+    padding-inline: var(--_space-2);
+    font-size: var(--_text-small);
+  }
+
+  .cs-strip {
+    display: flex;
+    flex: 1 1 auto;
+    gap: var(--_space-2);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    overflow: auto hidden;
+    list-style: none;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: none;
+  }
+
+  .cs-strip > .cs-option {
+    flex: none;
+    min-block-size: var(--_chin-height);
+    scroll-snap-align: start;
+  }
+
+  .cs-strip .cs-option-label {
+    overflow: visible;
+  }
+
+  .cs-counter {
+    flex: none;
+    margin-inline-start: auto;
+    color: var(--_ink-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cs-notice {
+    min-inline-size: 0;
+    margin: 0;
+    overflow: hidden;
+    color: var(--_notice);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  /* Single-line labels centred on their capitals, where the engine can (see text-box). */
+  @supports (text-box: trim-both cap alphabetic) {
+    .cs-strip .cs-option-label,
+    .cs-counter {
+      text-box: trim-both cap alphabetic;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .cs-editor {
+      min-block-size: var(--_field-height-touch);
+      font-size: var(--_text-touch);
+    }
+
+    .cs-dropdown {
+      max-block-size: var(--_menu-max-touch);
+    }
+
+    .cs-option,
+    .cs-strip > .cs-option {
+      min-block-size: var(--_row-touch);
+    }
+
+    .cs-chin {
+      min-block-size: var(--_row-touch);
+    }
+  }
+}

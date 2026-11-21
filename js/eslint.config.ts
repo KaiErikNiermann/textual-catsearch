@@ -85,7 +85,7 @@ export default defineConfig([
     },
   },
   {
-    files: ["examples/**/*.css"],
+    files: ["examples/**/*.css", "src/ui/*.css"],
     language: "css/css",
     plugins: { css },
     extends: ["css/recommended"],

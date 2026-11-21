@@ -18,12 +18,21 @@
   },
   "bugs": "https://github.com/KaiErikNiermann/textual-catsearch/issues",
   "type": "module",
-  "sideEffects": false,
+  "sideEffects": [
+    "*.css"
+  ],
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
-    }
+    },
+    "./ui": {
+      "types": "./dist/ui/index.d.ts",
+      "default": "./dist/ui/index.js"
+    },
+    "./ui/style.css": "./dist/ui/style.css",
+    "./ui/tokens.css": "./dist/ui/tokens.css",
+    "./ui/bar.css": "./dist/ui/bar.css"
   },
   "files": [
     "dist"
@@ -32,9 +41,9 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && stylelint 'examples/**/styles/*.css' && pnpm lint:docs",
+    "lint": "eslint . && stylelint 'examples/**/styles/*.css' 'src/ui/*.css' && pnpm lint:docs",
     "test": "vitest run",
     "bench": "node bench/catsearch.bench.ts",
     "size": "node scripts/size.ts",

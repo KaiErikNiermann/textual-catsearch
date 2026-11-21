@@ -1,0 +1,732 @@
+/**
+ * A Discord-style search bar over a schema: field keys drawn as code chips while you type, a key
+ * and its value drawn as one chip once the value is complete, completions in a dropdown or a
+ * strip under the bar, an optional preview of the leading completion, and the parser's notices.
+ *
+ * Every feature has a switch and a default, and every look is a `--cs-*` custom property in
+ * `catsearch/ui/style.css` (or a class name of your own, see {@link SearchBarClasses}).
+ */
+
+import { apply, suggest } from "../complete.ts";
+import { parse } from "../parser.ts";
+import { describe, noticeOf } from "../query.ts";
+import type { Diagnostic, Query } from "../query.ts";
+import { Vocabulary } from "../schema.ts";
+import type { Schema } from "../schema.ts";
+import type { Suggestion } from "../complete.ts";
+import { pinned, withTerm, without } from "../transform.ts";
+import { term } from "../tree.ts";
+import { paint, settled, typedValue } from "./paint.ts";
+import type { Piece } from "./paint.ts";
+
+/** Where the completions are shown: a list under the bar, a one-line strip, or nowhere. */
+export type CompletionsMode = "dropdown" | "strip" | "none";
+
+/** What the bar draws in the text. Each is a switch; all but `freeText` are on by default. */
+export interface Highlight {
+  /** A known field key (`kind:`) as a code chip while its value is being typed. */
+  readonly keys?: boolean;
+  /** A key and its finished value (`kind:movie`, `genre:drama, comedy`) as one chip. */
+  readonly terms?: boolean;
+  /** `OR` and `|`. */
+  readonly connectives?: boolean;
+  /** Group brackets and the `-`/`!` that negates. */
+  readonly grouping?: boolean;
+  /** Words searched as text. Off by default: they are most of what people type. */
+  readonly freeText?: boolean;
+  /** An underline under what the parser found fault with, once it is not still being typed. */
+  readonly diagnostics?: boolean;
+}
+
+/** The class names the bar puts on what it builds. Pass your own to style it without the stylesheet. */
+export interface SearchBarClasses {
+  readonly root: string;
+  readonly field: string;
+  readonly editor: string;
+  readonly dropdown: string;
+  readonly option: string;
+  readonly optionLabel: string;
+  readonly optionDetail: string;
+  readonly chin: string;
+  readonly strip: string;
+  readonly counter: string;
+  readonly notice: string;
+  readonly key: string;
+  readonly term: string;
+  readonly termKey: string;
+  readonly value: string;
+  readonly separator: string;
+  readonly connective: string;
+  readonly group: string;
+  readonly sign: string;
+  readonly free: string;
+  readonly mark: string;
+  readonly ghost: string;
+}
+
+export const DEFAULT_CLASSES: SearchBarClasses = {
+  root: "cs-bar",
+  field: "cs-field",
+  editor: "cs-editor",
+  dropdown: "cs-dropdown",
+  option: "cs-option",
+  optionLabel: "cs-option-label",
+  optionDetail: "cs-option-detail",
+  chin: "cs-chin",
+  strip: "cs-strip",
+  counter: "cs-counter",
+  notice: "cs-notice",
+  key: "cs-key",
+  term: "cs-term",
+  termKey: "cs-term-key",
+  value: "cs-value",
+  separator: "cs-separator",
+  connective: "cs-connective",
+  group: "cs-group",
+  sign: "cs-sign",
+  free: "cs-free",
+  mark: "cs-mark",
+  ghost: "cs-ghost",
+};
+
+export interface SearchBarOptions<Row> {
+  readonly schema: Schema<Row>;
+  /** The values on offer, usually `schema.vocabulary(rows)`; settable later as `bar.vocabulary`. */
+  readonly vocabulary?: Vocabulary;
+  /** The text to start with. */
+  readonly value?: string;
+  readonly placeholder?: string;
+  /** The bar's accessible name. Default "Search". */
+  readonly label?: string;
+  /** Which field names are offered (all of the schema's by default). Values are unaffected. */
+  readonly fields?: Iterable<string>;
+  /** How many completions to offer. Default 8. */
+  readonly limit?: number;
+  /** Default `"dropdown"`. */
+  readonly completions?: CompletionsMode;
+  /**
+   * Preview the highlighted value completion as a dim tail after the caret, as the Textual bar
+   * does, and let `onQuery` see the query with it (`is:u` filters as `is:upcoming`). Off by default.
+   */
+  readonly ghost?: boolean;
+  /**
+   * With `ghost`, a space at the end or leaving the bar takes the preview, so what was on screen
+   * stays. Default true; off, leaving keeps what was typed.
+   */
+  readonly implicitAccept?: boolean;
+  /** Default: everything but `freeText`. */
+  readonly highlight?: Highlight;
+  /**
+   * A line under the bar naming the diagnostic under the caret, else what the parser noticed.
+   * Default true. In strip mode the strip shares the line, as the Textual bar's hint line does.
+   */
+  readonly notices?: boolean;
+  /** Replace any of the class names; the rest stay the defaults. */
+  readonly classes?: Partial<SearchBarClasses>;
+  /** What the bar means changed: `source` is the text (with the preview, if one is shown). */
+  readonly onQuery?: (query: Query<Row>, source: string) => void;
+  /** Enter, with no completion taken by it. */
+  readonly onSubmit?: (query: Query<Row>, source: string) => void;
+}
+
+/** A run of Tab presses: the text before the first one, its completions, and which is taken. */
+interface Walk {
+  readonly base: string;
+  readonly options: readonly Suggestion[];
+  index: number;
+}
+
+const ON: Required<Highlight> = { keys: true, terms: true, connectives: true, grouping: true, freeText: false, diagnostics: true };
+
+/** Each bar's element ids are its own, so two bars on one page do not share any. */
+const ids = { next: 0 };
+
+/** `aria-autocomplete`: a list of completions, an inline preview, both, or neither. */
+function autocomplete(list: boolean, inline: boolean): string {
+  if (list) return inline ? "both" : "list";
+  return inline ? "inline" : "none";
+}
+
+function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string): HTMLElementTagNameMap[K] {
+  const el = document.createElement(tag);
+  el.className = className;
+  return el;
+}
+
+export class SearchBar<Row> {
+  readonly #schema: Schema<Row>;
+  readonly #classes: SearchBarClasses;
+  readonly #draws: Required<Highlight>;
+  readonly #mode: CompletionsMode;
+  readonly #ghostOn: boolean;
+  readonly #implicitAccept: boolean;
+  readonly #noticesOn: boolean;
+  readonly #fields: readonly string[] | undefined;
+  readonly #limit: number;
+  readonly #onQuery: ((query: Query<Row>, source: string) => void) | undefined;
+  readonly #onSubmit: ((query: Query<Row>, source: string) => void) | undefined;
+  readonly #dropdown: HTMLUListElement;
+  readonly #strip: HTMLUListElement;
+  readonly #counter: HTMLElement;
+  readonly #notice: HTMLElement;
+  readonly #chin: HTMLElement;
+  readonly #id: string;
+  readonly #abort = new AbortController();
+  #vocabulary: Vocabulary;
+  #options: readonly Suggestion[] = [];
+  #active = 0;
+  #walk: Walk | null = null;
+  #composing = false;
+  #ghost = "";
+  /** The text and caret the open suggestions were made for. */
+  #suggestedFor = "";
+  #announced: string | null = null;
+  readonly host: HTMLElement;
+  /** The text field: a one-line `contenteditable` with the combobox role. */
+  readonly editor: HTMLElement;
+
+  constructor(host: HTMLElement, options: SearchBarOptions<Row>) {
+    this.host = host;
+    this.#schema = options.schema;
+    this.#vocabulary = options.vocabulary ?? new Vocabulary();
+    this.#classes = { ...DEFAULT_CLASSES, ...options.classes };
+    this.#draws = { ...ON, ...options.highlight };
+    this.#mode = options.completions ?? "dropdown";
+    this.#ghostOn = options.ghost ?? false;
+    this.#implicitAccept = options.implicitAccept ?? true;
+    this.#noticesOn = options.notices ?? true;
+    this.#fields = options.fields === undefined ? undefined : [...options.fields];
+    this.#limit = options.limit ?? 8;
+    this.#onQuery = options.onQuery;
+    this.#onSubmit = options.onSubmit;
+    ids.next += 1;
+    this.#id = `cs-${ids.next}`;
+
+    const c = this.#classes;
+    host.classList.add(c.root);
+    host.dataset["completions"] = this.#mode;
+    const field = element("div", c.field);
+    this.editor = element("div", c.editor);
+    this.#dropdown = element("ul", c.dropdown);
+    this.#chin = element("div", c.chin);
+    this.#strip = element("ul", c.strip);
+    this.#counter = element("span", c.counter);
+    this.#notice = element("p", c.notice);
+    this.#build(field, options);
+    host.replaceChildren(field, ...(this.#mode === "strip" || this.#noticesOn ? [this.#chin] : []));
+    this.#listen();
+    this.#draw(options.value ?? "", (options.value ?? "").length);
+    this.#refresh(false);
+  }
+
+  #build(field: HTMLElement, options: SearchBarOptions<Row>): void {
+    const editor = this.editor;
+    editor.id = `${this.#id}-editor`;
+    editor.role = "combobox";
+    editor.ariaLabel = options.label ?? "Search";
+    editor.ariaAutoComplete = autocomplete(this.#mode !== "none", this.#ghostOn);
+    editor.ariaExpanded = "false";
+    editor.ariaMultiLine = "false";
+    editor.spellcheck = false;
+    editor.tabIndex = 0;
+    editor.enterKeyHint = "search";
+    editor.setAttribute("autocapitalize", "off");
+    editor.setAttribute("autocorrect", "off");
+    if (options.placeholder !== undefined) editor.dataset["placeholder"] = options.placeholder;
+    editor.contentEditable = "plaintext-only";
+    // Engines before plaintext-only (Firefox before 136) get rich editing; pastes are taken by
+    // hand in both, as plain text on one line, since a pasted newline would break the bar.
+    if (editor.contentEditable !== "plaintext-only") editor.contentEditable = "true";
+    for (const [list, orientation] of [
+      [this.#dropdown, "vertical"],
+      [this.#strip, "horizontal"],
+    ] as const) {
+      list.id = `${this.#id}-${list === this.#dropdown ? "dropdown" : "strip"}`;
+      list.role = "listbox";
+      list.ariaLabel = "Completions";
+      list.ariaOrientation = orientation;
+      list.hidden = true;
+    }
+    this.#notice.role = "status";
+    this.#notice.hidden = true;
+    this.#counter.ariaHidden = "true";
+    this.#counter.hidden = true;
+    if (this.#mode !== "none") editor.setAttribute("aria-controls", this.#list.id);
+    field.append(editor, ...(this.#mode === "dropdown" ? [this.#dropdown] : []));
+    this.#chin.append(...(this.#mode === "strip" ? [this.#strip, this.#counter] : []), this.#notice);
+  }
+
+  get #list(): HTMLUListElement {
+    return this.#mode === "strip" ? this.#strip : this.#dropdown;
+  }
+
+  #listen(): void {
+    const signal = this.#abort.signal;
+    const editor = this.editor;
+    const on = <K extends keyof HTMLElementEventMap>(target: HTMLElement, type: K, handler: (event: HTMLElementEventMap[K]) => void): void => {
+      target.addEventListener(type, handler, { signal });
+    };
+    on(editor, "input", () => {
+      this.#walk = null;
+      this.#refresh(!this.#composing);
+    });
+    // A phone keyboard composes whole words; redrawing mid-word would break the composition.
+    on(editor, "compositionstart", () => (this.#composing = true));
+    on(editor, "compositionend", () => {
+      this.#composing = false;
+      this.#refresh(true);
+    });
+    on(editor, "keydown", (event) => {
+      this.#key(event);
+    });
+    on(editor, "focus", () => {
+      this.#refresh(false);
+    });
+    // Leaving the bar accepts what is shown: the preview, and the clause last typed attaches.
+    on(editor, "blur", () => {
+      if (this.#ghost !== "" && this.#implicitAccept) this.#acceptGhost();
+      this.#ghost = "";
+      this.#close();
+      if (!this.#composing) this.#draw(this.text, this.text.length);
+      this.#announce();
+    });
+    on(editor, "paste", (event) => {
+      event.preventDefault();
+      this.#insert(event.clipboardData?.getData("text/plain") ?? "");
+    });
+    // One line: the query has no newlines, and Enter means "take this" or "submit".
+    on(editor, "beforeinput", (event) => {
+      if (event.inputType === "insertParagraph" || event.inputType === "insertLineBreak") event.preventDefault();
+    });
+    for (const list of [this.#dropdown, this.#strip]) {
+      // Mouse and touch alike: `pointerdown` with the default prevented keeps focus (and the
+      // phone keyboard) in the editor, where `click` would blur it first.
+      on(list, "pointerdown", (event) => {
+        event.preventDefault();
+      });
+      on(list, "click", (event) => {
+        const option = (event.target as Element).closest<HTMLElement>("[role=option]");
+        const picked = this.#options.at(Number(option?.dataset["index"] ?? NaN));
+        if (picked !== undefined) this.#take(picked);
+      });
+    }
+    // The caret moved without an edit (a click, an arrow, Home): suggest for where it is now.
+    // Only if it moved: the bar's own redraws put the caret back and fire this too, late, and
+    // answering those would reset a highlight the arrows have just moved.
+    document.addEventListener(
+      "selectionchange",
+      () => {
+        if (document.activeElement !== editor || this.#composing || this.#walk !== null) return;
+        if (this.#where() !== this.#suggestedFor) this.#suggest();
+      },
+      { signal },
+    );
+  }
+
+  /** Plain text in at the caret, on one line, then handled as any edit. */
+  #insert(pasted: string): void {
+    const selection = document.getSelection();
+    if (selection === null || selection.rangeCount === 0) return;
+    const range = selection.getRangeAt(0);
+    range.deleteContents();
+    const node = document.createTextNode(pasted.replaceAll(/\s+/gu, " "));
+    range.insertNode(node);
+    selection.setBaseAndExtent(node, node.length, node, node.length);
+    this.editor.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+
+  #key(event: KeyboardEvent): void {
+    if ((this.#walk !== null && this.#walking(event)) || this.#commits(event)) return;
+    // Closed, every other key keeps its default: Tab moves focus.
+    if (this.#options.length === 0) return;
+    switch (event.key) {
+      case "Tab": {
+        event.preventDefault();
+        this.#step(event.shiftKey ? -1 : 1);
+        break;
+      }
+      case "ArrowDown":
+      case "ArrowUp": {
+        // The strip runs sideways, where the arrows move the caret.
+        if (this.#mode !== "dropdown") break;
+        event.preventDefault();
+        this.#highlight(this.#active + (event.key === "ArrowDown" ? 1 : -1));
+        break;
+      }
+      case "Escape": {
+        this.#close();
+        break;
+      }
+      default: {
+        break;
+      }
+    }
+  }
+
+  /** Space with a preview shown takes it; Enter takes the highlighted option or submits. */
+  #commits(event: KeyboardEvent): boolean {
+    if (event.key === " " && this.#ghost !== "" && this.#implicitAccept) {
+      // A space ends the token, so it means "keep what I can see".
+      event.preventDefault();
+      this.#acceptGhost(" ");
+      return true;
+    }
+    if (event.key !== "Enter") return false;
+    event.preventDefault();
+    const picked = this.#mode === "dropdown" ? this.#options.at(this.#active) : undefined;
+    if (picked === undefined) this.#submit();
+    else this.#take(picked);
+    return true;
+  }
+
+  /** A key during a Tab walk: Tab (and in the dropdown the arrows) step, Enter keeps what is
+   * filled in, Escape closes, and anything else ends the walk before it acts. True when used. */
+  #walking(event: KeyboardEvent): boolean {
+    const vertical = this.#mode === "dropdown" && (event.key === "ArrowDown" || event.key === "ArrowUp");
+    if (vertical || event.key === "Tab") {
+      event.preventDefault();
+      this.#step(event.key === "ArrowUp" || (event.key === "Tab" && event.shiftKey) ? -1 : 1);
+      return true;
+    }
+    if (event.key === "Enter" || event.key === "Escape") {
+      event.preventDefault();
+      this.#walk = null;
+      if (event.key === "Enter") this.#suggest();
+      else this.#close();
+      return true;
+    }
+    if (event.key === "Shift") return true;
+    this.#walk = null;
+    return false;
+  }
+
+  /** Tab: take the highlighted completion, then walk the same list in place. */
+  #step(direction: 1 | -1): void {
+    if (this.#walk === null) {
+      if (this.#options.length === 0) return;
+      // The first Tab takes the highlighted option, the first Shift+Tab the one before it.
+      this.#walk = { base: this.text, options: this.#options, index: this.#active - (direction === 1 ? 1 : 0) };
+    }
+    const walk = this.#walk;
+    const n = walk.options.length;
+    walk.index = (((walk.index + direction) % n) + n) % n;
+    const picked = walk.options[walk.index];
+    if (picked === undefined) return;
+    this.#ghost = "";
+    this.#draw(apply(walk.base, picked), picked.start + picked.insert.length);
+    this.#announce();
+    // The list stays the walk's own, highlighted where it stands, so the next Tab steps on.
+    this.#render(walk.options, walk.index);
+    // A sole completion has nowhere to walk: the next Tab moves on (`gen` -> `genre:` -> values).
+    if (n === 1) this.#walk = null;
+  }
+
+  /** Fill `picked` in. Mid-walk, the walk's options are offsets into the text before it. */
+  #take(picked: Suggestion): void {
+    const base = this.#walk?.base ?? this.text;
+    this.#walk = null;
+    this.#ghost = "";
+    this.#draw(apply(base, picked), picked.start + picked.insert.length);
+    this.#suggest();
+    this.#announce();
+  }
+
+  #acceptGhost(then = ""): void {
+    const text = this.text + this.#ghost + then;
+    this.#ghost = "";
+    this.#draw(text, text.length);
+    this.#suggest();
+    this.#announce();
+  }
+
+  #submit(): void {
+    this.#onSubmit?.(parse(this.source, this.#schema), this.source);
+  }
+
+  #refresh(redraw: boolean): void {
+    this.#suggest();
+    if (redraw) this.#draw(this.text, this.#caret(), true);
+    this.#announce();
+  }
+
+  #announce(): void {
+    const source = this.source;
+    if (source === this.#announced) return;
+    this.#announced = source;
+    this.#onQuery?.(parse(source, this.#schema), source);
+  }
+
+  /** The text and caret, as one comparable key. */
+  #where(): string {
+    return `${this.#caret()}:${this.text}`;
+  }
+
+  #focused(): boolean {
+    return document.activeElement === this.editor;
+  }
+
+  #suggest(): void {
+    this.#suggestedFor = this.#where();
+    const wanted = this.#focused() && (this.#mode !== "none" || this.#ghostOn);
+    const options = wanted
+      ? suggest(this.text, this.#caret(), this.#schema, this.#vocabulary, {
+          limit: this.#limit,
+          ...(this.#fields !== undefined && { fields: this.#fields }),
+        })
+      : [];
+    this.#render(options, 0);
+  }
+
+  #close(): void {
+    this.#render([], 0);
+  }
+
+  #highlight(index: number): void {
+    const n = this.#options.length;
+    if (n === 0) return;
+    this.#render(this.#options, ((index % n) + n) % n);
+  }
+
+  /** The preview the highlighted option makes, when it only extends what was typed at the end. */
+  #ghostFor(option: Suggestion | undefined): string {
+    if (!this.#ghostOn || this.#walk !== null || option?.kind !== "value" || !this.#focused()) return "";
+    const text = this.text;
+    const caret = this.#caret();
+    // Nothing typed of the value (`format:`, `genre:drama, `) asks for nothing yet.
+    if (caret !== text.length || option.start === option.end || typedValue(text.slice(option.start, caret)) === "") return "";
+    const candidate = apply(text, option);
+    return candidate.length > text.length && candidate.startsWith(text) ? candidate.slice(text.length) : "";
+  }
+
+  #render(options: readonly Suggestion[], active: number): void {
+    this.#options = options;
+    this.#active = active;
+    const ghost = this.#ghostFor(options[active]);
+    if (ghost !== this.#ghost) {
+      this.#ghost = ghost;
+      this.#paintGhost();
+    }
+    if (this.#mode !== "none") this.#renderList(options, active);
+    this.#paintNotice();
+  }
+
+  #renderList(options: readonly Suggestion[], active: number): void {
+    const list = this.#list;
+    const c = this.#classes;
+    const items = options.map((option, i) => {
+      const item = element("li", c.option);
+      item.id = `${list.id}-${i}`;
+      item.role = "option";
+      item.dataset["index"] = String(i);
+      item.dataset["kind"] = option.kind;
+      item.ariaSelected = String(i === active);
+      const label = element("span", c.optionLabel);
+      label.textContent = option.label;
+      if (this.#mode === "strip") {
+        item.append(label);
+        item.title = option.detail;
+      } else {
+        const detail = element("span", c.optionDetail);
+        detail.textContent = option.detail;
+        item.append(label, detail);
+      }
+      return item;
+    });
+    list.replaceChildren(...items);
+    list.hidden = items.length === 0;
+    this.editor.ariaExpanded = String(items.length > 0);
+    // The attribute carries a value, which toggleAttribute cannot set.
+    // eslint-disable-next-line unicorn/prefer-toggle-attribute
+    if (items.length > 0) this.editor.setAttribute("aria-activedescendant", `${list.id}-${active}`);
+    else this.editor.removeAttribute("aria-activedescendant");
+    if (this.#mode !== "strip") {
+      return;
+    }
+
+    this.#counter.hidden = items.length < 2;
+    this.#counter.textContent = `${active + 1}/${items.length}`;
+    items[active]?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }
+
+  /** The line under the bar: the diagnostic under the caret, else the parser's summary. The
+   * strip, when it has candidates, takes the line instead, as the Textual hint line does. */
+  #paintNotice(): void {
+    if (!this.#noticesOn) return;
+    const stripShown = this.#mode === "strip" && this.#options.length > 0;
+    const shown = this.diagnostics;
+    const caret = this.#caret();
+    const here = shown.find((d) => d.start <= caret && caret <= d.end);
+    let text = "";
+    if (!stripShown) text = here === undefined ? noticeOf(shown) : describe(here);
+    if (this.#notice.textContent !== text) this.#notice.textContent = text;
+    this.#notice.hidden = text === "";
+  }
+
+  #paintGhost(): void {
+    this.editor.querySelector(`.${CSS.escape(this.#classes.ghost)}`)?.remove();
+    if (this.#ghost === "") return;
+    // The tail is drawn by `::after` from an attribute, so it is never part of the text: not
+    // in `textContent`, not selectable, and the caret cannot land inside it.
+    const tail = element("span", this.#classes.ghost);
+    tail.dataset["ghost"] = this.#ghost;
+    tail.contentEditable = "false";
+    tail.ariaHidden = "true";
+    this.editor.append(tail);
+  }
+
+  /** Redraw the text as pieces and put the caret back at `caret`. `typing` says the caret is
+   * where someone is typing, so the clause there stays open. */
+  #draw(text: string, caret: number, typing = false): void {
+    const query = parse(text, this.#schema);
+    // Nobody is typing: a caret past the end, so nothing counts as still being typed.
+    const at = typing ? caret : text.length + 1;
+    const marks = this.#draws.diagnostics ? settled(query.diagnostics, at, text.length) : [];
+    const pieces = paint(text, this.#schema, { diagnostics: query.diagnostics, editing: typing ? caret : null, marks: marks.map((d) => [d.start, d.end] as const) });
+    this.editor.replaceChildren(...pieces.map((piece) => this.#node(piece)));
+    this.#paintGhost();
+    if (this.#focused()) this.#place(caret);
+  }
+
+  #node(piece: Piece): Node {
+    const c = this.#classes;
+    if (piece.kind === "term") {
+      const key = piece.text.slice(0, piece.key);
+      if (!this.#draws.terms) {
+        // Drawn as it would be while typed: the key (if keys are drawn), then the value as text.
+        const fragment = document.createDocumentFragment();
+        fragment.append(this.#node({ kind: "key", text: key, start: piece.start, end: piece.start + piece.key, marked: false }), piece.text.slice(piece.key));
+        return fragment;
+      }
+      const span = element("span", c.term);
+      const keySpan = element("span", c.termKey);
+      keySpan.textContent = key;
+      const parts = piece.values.map((part) => {
+        const el = element("span", part.kind === "value" ? c.value : c.separator);
+        el.textContent = part.text;
+        return el;
+      });
+      span.append(keySpan, ...parts);
+      return span;
+    }
+    const h = this.#draws;
+    const classOf: Record<Exclude<Piece["kind"], "term">, string | null> = {
+      plain: null,
+      key: h.keys ? c.key : null,
+      free: h.freeText ? c.free : null,
+      connective: h.connectives ? c.connective : null,
+      group: h.grouping ? c.group : null,
+      sign: h.grouping ? c.sign : null,
+    };
+    const className = [classOf[piece.kind], piece.marked ? c.mark : null].filter((x) => x !== null).join(" ");
+    if (className === "") return document.createTextNode(piece.text);
+    const span = element("span", className);
+    span.textContent = piece.text;
+    return span;
+  }
+
+  /** The caret as a UTF-16 offset into the text, the unit the library's offsets are in. */
+  #caret(): number {
+    const selection = document.getSelection();
+    if (selection === null || selection.rangeCount === 0) return this.text.length;
+    const range = selection.getRangeAt(0);
+    if (!this.editor.contains(range.endContainer)) return this.text.length;
+    const before = document.createRange();
+    before.selectNodeContents(this.editor);
+    before.setEnd(range.endContainer, range.endOffset);
+    return before.toString().length;
+  }
+
+  #place(caret: number): void {
+    const selection = document.getSelection();
+    if (selection === null) return;
+    const walker = document.createTreeWalker(this.editor, NodeFilter.SHOW_TEXT);
+    let left = caret;
+    for (let node = walker.nextNode(); node !== null; node = walker.nextNode()) {
+      const length = node.textContent?.length ?? 0;
+      if (left <= length) {
+        selection.setBaseAndExtent(node, left, node, left);
+        return;
+      }
+      left -= length;
+    }
+    selection.selectAllChildren(this.editor);
+    selection.collapseToEnd();
+  }
+
+  // --- the public surface -----------------------------------------------------------------
+
+  /** The text as typed, without any preview. */
+  get text(): string {
+    return this.editor.textContent;
+  }
+
+  /** The text plus the preview it is showing: what the results should show. */
+  get source(): string {
+    return this.text + this.#ghost;
+  }
+
+  /** {@link source}, parsed. */
+  get query(): Query<Row> {
+    return parse(this.source, this.#schema);
+  }
+
+  /** What the bar marks: the parse's diagnostics, less what is still being typed. */
+  get diagnostics(): Diagnostic[] {
+    const text = this.text;
+    return settled(parse(text, this.#schema).diagnostics, this.#focused() ? this.#caret() : text.length + 1, text.length);
+  }
+
+  /** The completions on offer (or being walked by Tab), and which is highlighted. */
+  get options(): readonly Suggestion[] {
+    return this.#options;
+  }
+
+  get vocabulary(): Vocabulary {
+    return this.#vocabulary;
+  }
+
+  /** Swap the values on offer (the rows changed) and start the offer over. */
+  set vocabulary(vocab: Vocabulary) {
+    this.#vocabulary = vocab;
+    this.#walk = null;
+    this.#suggest();
+  }
+
+  /** Replace the whole text, as a tab or a link would, and put the caret at `caret`. */
+  set(text: string, caret = text.length): void {
+    this.#walk = null;
+    this.#ghost = "";
+    this.#draw(text, caret);
+    this.#suggest();
+    this.#announce();
+  }
+
+  /** The value the query pins `field` to: which category tab is lit. */
+  pinned(field: string, among?: Iterable<string>): string | undefined {
+    return pinned(this.query, field, among);
+  }
+
+  /** Rewrite the query so it pins `field` to `value`, every other clause intact: what a
+   * category tab does. `among` limits which clauses count as the tab being replaced. */
+  pin(field: string, value: string, among?: Iterable<string>): void {
+    this.set(`${withTerm(this.query, term(field, { values: [value] }), among === undefined ? {} : { among })} `);
+  }
+
+  /** Rewrite the query so nothing pins `field` (the "all" tab), other clauses intact. */
+  unpin(field: string, among?: Iterable<string>): void {
+    const rewritten = without(this.query, field, among === undefined ? {} : { among });
+    this.set(rewritten === "" ? "" : `${rewritten} `);
+  }
+
+  focus(): void {
+    this.editor.focus();
+  }
+
+  /** Remove the bar's listeners and what it built in the host. */
+  destroy(): void {
+    this.#abort.abort();
+    this.host.replaceChildren();
+    this.host.classList.remove(this.#classes.root);
+    delete this.host.dataset["completions"];
+  }
+}

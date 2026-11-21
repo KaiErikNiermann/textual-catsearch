@@ -1,0 +1,15 @@
+/**
+ * `catsearch/ui`: a ready-made search bar for the browser, on top of the language in `catsearch`.
+ *
+ * ```ts
+ * import { SearchBar } from "catsearch/ui";
+ * import "catsearch/ui/style.css";
+ *
+ * new SearchBar(document.querySelector("#search")!, { schema, vocabulary, onQuery: (q) => show(q.filter(rows)) });
+ * ```
+ */
+
+export { DEFAULT_CLASSES, SearchBar } from "./search-bar.ts";
+export type { CompletionsMode, Highlight, SearchBarClasses, SearchBarOptions } from "./search-bar.ts";
+export { paint, settled, typedValue } from "./paint.ts";
+export type { PaintOptions, Piece, ValuePart } from "./paint.ts";

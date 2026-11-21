@@ -1,0 +1,53 @@
+/*
+ * Every value the search bar's stylesheet uses. Set any `--cs-*` property on the bar, or on any
+ * ancestor (`:root` included), to override it; each falls back to the default written here.
+ * Light and dark come from `light-dark()`, so the page's `color-scheme` picks between them.
+ */
+@layer catsearch {
+  .cs-bar {
+    --_font-mono: var(--cs-font-mono, ui-monospace, "SFMono-Regular", "IBM Plex Mono", "Fira Code", monospace);
+    --_text: var(--cs-text, 0.9375rem);
+    --_text-touch: var(--cs-text-touch, 1rem);
+    --_text-option: var(--cs-text-option, 0.8125rem);
+    --_text-small: var(--cs-text-small, 0.75rem);
+    --_mono-scale: var(--cs-mono-scale, 0.9em);
+    --_leading: var(--cs-leading, 1.2);
+    --_weight-strong: var(--cs-weight-strong, 600);
+    --_field-height: var(--cs-field-height, 2.25rem);
+    --_field-height-touch: var(--cs-field-height-touch, 2.75rem);
+    --_row: var(--cs-row, 1.75rem);
+    --_row-touch: var(--cs-row-touch, 2.75rem);
+    --_chin-height: var(--cs-chin-height, 1.75rem);
+
+    /* Eight and a half rows, so a longer list visibly scrolls. */
+    --_menu-max: var(--cs-menu-max, calc(8.5 * var(--_row)));
+    --_menu-max-touch: var(--cs-menu-max-touch, calc(8.5 * var(--_row-touch)));
+    --_space-1: var(--cs-space-1, 0.125rem);
+    --_space-2: var(--cs-space-2, 0.25rem);
+    --_space-3: var(--cs-space-3, 0.5rem);
+    --_space-4: var(--cs-space-4, 0.75rem);
+    --_radius: var(--cs-radius, 0.5rem);
+    --_radius-chip: var(--cs-radius-chip, 0.25rem);
+    --_border: var(--cs-border-width, 1px);
+    --_z-menu: var(--cs-z-menu, 1);
+    --_duration: var(--cs-duration, 120ms);
+    --_surface: var(--cs-surface, light-dark(#f4f5f7, #141518));
+    --_surface-raised: var(--cs-surface-raised, light-dark(#fff, #232428));
+    --_ink: var(--cs-ink, light-dark(#1d1f23, #e6e7ea));
+    --_ink-secondary: var(--cs-ink-secondary, light-dark(#5b606b, #a3a7b0));
+    --_line: var(--cs-line, light-dark(#d9dce1, #3a3c42));
+    --_focus: var(--cs-focus, light-dark(#3b5bdb, #8ea2ff));
+    --_chip: var(--cs-chip, light-dark(#e7eaf6, #2f3346));
+    --_chip-ink: var(--cs-chip-ink, light-dark(#28388a, #c5cffd));
+    --_term-line: var(--cs-term-line, light-dark(#c9d0ee, #474d6b));
+    --_connective: var(--cs-connective, light-dark(#8a4b00, #ffb86b));
+    --_group: var(--cs-group, light-dark(#5b606b, #a3a7b0));
+    --_free: var(--cs-free, light-dark(#eef6f1, #1f2c25));
+    --_free-ink: var(--cs-free-ink, light-dark(#1d4d33, #b8e3c8));
+    --_mark: var(--cs-mark, light-dark(#b45309, #f2c27a));
+    --_hover: var(--cs-hover, light-dark(#eef0f4, #2b2d32));
+    --_selected: var(--cs-selected, light-dark(#e2e7fb, #333a5c));
+    --_notice: var(--cs-notice, light-dark(#7a4b00, #f2c27a));
+    --_shadow: var(--cs-shadow, 0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080));
+  }
+}

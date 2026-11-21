@@ -1,0 +1,15 @@
+{
+  "//": "The browser module, catsearch/ui: the core's build plus the DOM, which only this part may use.",
+  "extends": "./tsconfig.build.json",
+  "compilerOptions": {
+    "lib": [
+      "es2023",
+      "dom",
+      "dom.iterable"
+    ]
+  },
+  "include": [
+    "src/ui"
+  ],
+  "exclude": []
+}

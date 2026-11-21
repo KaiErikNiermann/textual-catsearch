@@ -1,0 +1,232 @@
+/**
+ * What the search bar draws, worked out from the text alone: no DOM, so it runs (and is tested)
+ * anywhere. The bar turns the pieces into elements; a framework wrapper can do the same.
+ */
+
+import { QUOTE, activeSpan, lex, separated } from "../lexer.ts";
+import { parse } from "../parser.ts";
+import { Fault } from "../query.ts";
+import type { Diagnostic } from "../query.ts";
+import type { Schema } from "../schema.ts";
+import { strip, stripChars } from "../unicode.ts";
+
+/** One part of a term's value: a value, or the comma (and any space) between two. */
+export interface ValuePart {
+  readonly kind: "value" | "separator";
+  readonly text: string;
+}
+
+/**
+ * One run of the text, `[start, end)` in UTF-16 code units, in order and covering all of it.
+ *
+ * - `term`: a key with its value attached (`kind:movie`, `genre:drama, comedy`), drawn as one
+ *   chip as Discord draws `from: user`; `key` is the length of its key part, `values` the value
+ *   cut at its commas.
+ * - `key`: a field key whose value is still being typed, or that the parser found fault with.
+ * - `free`: words searched as text, including a key the schema does not know (`nope:x`).
+ * - `connective`: `OR` or `|`. `group`: a bracket that opens or closes a group. `sign`: the `-`
+ *   or `!` negating what follows.
+ * - `plain`: the rest: whitespace, and a value still being typed after its key.
+ *
+ * `marked` is true where a diagnostic worth showing covers the piece (see {@link settled});
+ * pieces are cut at the edges of those spans, so a mark never covers more than it should.
+ */
+export type Piece =
+  | {
+      readonly kind: "plain" | "free" | "key" | "connective" | "group" | "sign";
+      readonly text: string;
+      readonly start: number;
+      readonly end: number;
+      readonly marked: boolean;
+    }
+  | {
+      readonly kind: "term";
+      readonly text: string;
+      readonly start: number;
+      readonly end: number;
+      readonly marked: false;
+      readonly key: number;
+      readonly values: readonly ValuePart[];
+    };
+
+export interface PaintOptions {
+  /** The parse's diagnostics (`parse(text, schema).diagnostics`), to save a second parse. */
+  readonly diagnostics?: readonly Diagnostic[];
+  /**
+   * The caret while someone is typing, or `null` when nobody is (the bar is not focused, or a
+   * completion was just taken). The clause at the caret is still open, so it is not attached.
+   */
+  readonly editing?: number | null;
+  /** Spans to mark, usually {@link settled} diagnostics. */
+  readonly marks?: readonly (readonly [number, number])[];
+}
+
+/** Faults every quote or group has until it is closed: not worth marking while still at the end. */
+const OPEN_WHILE_TYPING: ReadonlySet<Fault> = new Set([Fault.UNCLOSED_QUOTE, Fault.UNCLOSED_GROUP]);
+
+/**
+ * The diagnostics that are not just the text still being typed, as the Textual `SearchBar` marks.
+ *
+ * `kind:` is an empty value for exactly as long as the caret sits after its colon, and every `(`
+ * is unclosed until its `)` is typed. Marking those would flash a warning on every keystroke, so
+ * a span ending at the caret, and an open quote or group while the caret is at the end, are left
+ * out. `typed` is the text's length; when nobody is typing, pass a caret past it (`typed + 1`).
+ */
+export function settled(diagnostics: readonly Diagnostic[], caret: number, typed: number): Diagnostic[] {
+  return diagnostics.filter((d) => d.end <= typed && d.end !== caret && !(caret === typed && OPEN_WHILE_TYPING.has(d.fault)));
+}
+
+/**
+ * What has been typed of the value at the end of `token`, without quotes or padding: the text
+ * after its last unquoted `:`, then after its last unquoted `,`. Empty for `format:`,
+ * `genre:drama,` and `genre:drama, `, so the bar previews nothing there.
+ */
+export function typedValue(token: string): string {
+  const afterKey = token.slice(separated(token, ":").at(-1)?.[0] ?? 0);
+  const segment = afterKey.slice(separated(afterKey, ",").at(-1)?.[0] ?? 0);
+  return stripChars(strip(segment), QUOTE);
+}
+
+const CONNECTIVES = new Set(["OR", "|"]);
+
+/** Where a key ends in a token's text: after the first unquoted `:`, or -1 for a bare word. */
+function keyEnd(raw: string): number {
+  let quoted = false;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw.charAt(i);
+    if (ch === QUOTE) quoted = !quoted;
+    else if (ch === ":" && !quoted) return i + 1;
+  }
+  return -1;
+}
+
+/** Does the schema read `key` (`kind:`, `sequel-of.year:`) as a field, not as text? */
+function isKey<Row>(key: string, schema: Schema<Row>): boolean {
+  // An unknown key reads as text and says so; the bare field's own key (`title:`) is a key.
+  const query = parse(`${key}x`, schema);
+  return query.terms.length === 1 && query.diagnostics.every((d) => d.fault !== Fault.UNKNOWN_FIELD);
+}
+
+/** A term's value cut at its unquoted commas, each comma keeping the space after it. */
+function valueParts(value: string): ValuePart[] {
+  const parts: ValuePart[] = [];
+  let at = 0;
+  for (const [a, b] of separated(value, ",")) {
+    if (a > at) parts.push({ kind: "separator", text: value.slice(at, a) });
+    const segment = value.slice(a, b);
+    const padding = segment.length - segment.trimStart().length;
+    if (padding > 0) parts.push({ kind: "separator", text: segment.slice(0, padding) });
+    if (padding < segment.length) parts.push({ kind: "value", text: segment.slice(padding) });
+    at = b;
+  }
+  // Separators between neighbours merge, so `, ` is one part.
+  return parts.reduce<ValuePart[]>((out, part) => {
+    const last = out.at(-1);
+    if (last?.kind === "separator" && part.kind === "separator") out[out.length - 1] = { kind: "separator", text: last.text + part.text };
+    else out.push(part);
+    return out;
+  }, []);
+}
+
+/** Cut pieces at the edges of `marks` and flag what they cover. Terms are never marked. */
+function marked(pieces: readonly Piece[], marks: readonly (readonly [number, number])[]): Piece[] {
+  if (marks.length === 0) return [...pieces];
+  const edges = marks.flatMap(([a, b]) => [a, b]);
+  const covered = (a: number, b: number): boolean => marks.some(([s, e]) => s < b && a < e);
+  return pieces.flatMap((piece): Piece[] => {
+    if (piece.kind === "term") return [piece];
+    const cuts = [piece.start, ...edges.filter((x) => x > piece.start && x < piece.end).toSorted((x, y) => x - y), piece.end];
+    return cuts.slice(1).map((end, i) => {
+      const start = cuts[i] ?? piece.start;
+      return { kind: piece.kind, text: piece.text.slice(start - piece.start, end - piece.start), start, end, marked: covered(start, end) };
+    });
+  });
+}
+
+/** Walks the tokens, keeping the open-group depth that decides which `)` close a group. */
+class Painter<Row> {
+  readonly #text: string;
+  readonly #schema: Schema<Row>;
+  readonly #faults: readonly Diagnostic[];
+  readonly #open: number;
+  readonly #out: Piece[] = [];
+  #at = 0;
+  #depth = 0;
+
+  constructor(text: string, schema: Schema<Row>, faults: readonly Diagnostic[], editing: number | null) {
+    this.#text = text;
+    this.#schema = schema;
+    this.#faults = faults;
+    this.#open = editing === null ? -1 : activeSpan(text, editing)[0];
+  }
+
+  #push(kind: Exclude<Piece["kind"], "term">, to: number): void {
+    if (to > this.#at) this.#out.push({ kind, text: this.#text.slice(this.#at, to), start: this.#at, end: to, marked: false });
+    this.#at = Math.max(this.#at, to);
+  }
+
+  /** The token's leading `(`, `-` and `!`, one piece each; returns where its body starts. */
+  #leads(start: number, end: number): number {
+    let i = start;
+    while (i < end && "(-!".includes(this.#text.charAt(i))) {
+      const ch = this.#text.charAt(i);
+      if (ch === "(") this.#depth++;
+      this.#push(ch === "(" ? "group" : "sign", i + 1);
+      i++;
+    }
+    return i;
+  }
+
+  /** Where the token's value ends: before the trailing `)` that close open groups. */
+  #closers(body: number, end: number): number {
+    const raw = this.#text.slice(body, end);
+    if ((raw.split(QUOTE).length - 1) % 2) return end; // inside an open quote, a bracket is a character
+    let n = 0;
+    while (n < raw.length && raw.charAt(raw.length - 1 - n) === ")") n++;
+    const closing = Math.min(n, this.#depth);
+    this.#depth -= closing;
+    return end - closing;
+  }
+
+  /** A value attaches when there is one, nothing is wrong with the clause, and it is not open. */
+  #attaches(start: number, end: number, valueStart: number, valueEnd: number): boolean {
+    const faulty = this.#faults.some((d) => d.start < end && start < d.end);
+    return valueEnd > valueStart && !faulty && this.#open !== start;
+  }
+
+  token(start: number, end: number): void {
+    this.#push("plain", start);
+    const raw = this.#text.slice(start, end);
+    if (CONNECTIVES.has(raw)) {
+      this.#push("connective", end);
+      return;
+    }
+    const body = this.#leads(start, end);
+    const valueEnd = this.#closers(body, end);
+    const keyAt = keyEnd(this.#text.slice(body, valueEnd));
+    const key = keyAt > 0 && isKey(this.#text.slice(body, body + keyAt), this.#schema) ? keyAt : -1;
+    if (key < 0) {
+      this.#push("free", valueEnd);
+    } else if (this.#attaches(start, end, body + key, valueEnd)) {
+      const text = this.#text.slice(body, valueEnd);
+      this.#out.push({ kind: "term", text, start: body, end: valueEnd, marked: false, key, values: valueParts(text.slice(key)) });
+      this.#at = valueEnd;
+    } else {
+      this.#push("key", body + key);
+      this.#push("plain", valueEnd);
+    }
+    this.#push("group", end);
+  }
+
+  finish(): Piece[] {
+    this.#push("plain", this.#text.length);
+    return this.#out;
+  }
+}
+
+/** The text cut into {@link Piece}s to draw. */
+export function paint<Row>(text: string, schema: Schema<Row>, options: PaintOptions = {}): Piece[] {
+  const painter = new Painter(text, schema, options.diagnostics ?? parse(text, schema).diagnostics, options.editing ?? null);
+  for (const token of lex(text)) painter.token(token.start, token.end);
+  return marked(painter.finish(), options.marks ?? []);
+}

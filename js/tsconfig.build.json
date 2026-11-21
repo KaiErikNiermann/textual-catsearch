@@ -8,8 +8,15 @@
     "sourceMap": true,
     "outDir": "dist",
     "rootDir": "src",
-    "lib": ["es2023"],
+    "lib": [
+      "es2023"
+    ],
     "types": []
   },
-  "include": ["src"]
+  "include": [
+    "src"
+  ],
+  "exclude": [
+    "src/ui"
+  ]
 }
