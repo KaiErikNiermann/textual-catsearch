@@ -247,6 +247,8 @@
 {"case": {"op": "open_groups", "source": "(tag:drama,comedy) kind:tv"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "hello,"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "world"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "horror"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "body horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The \"Burbs"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Ritchson"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Sten"}, "expect": 0}
@@ -304,6 +306,10 @@
 {"case": {"op": "open_groups", "source": "kind:tv-show"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:movie year:2026"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "on:none"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:horror,"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:\"Horror\", "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:horror,bo"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "tag:hor,horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "ca"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "director:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Denis Villeneuve"}, "expect": 0}
@@ -369,7 +375,6 @@
 {"case": {"op": "open_groups", "source": "xaby"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "year"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "season"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "reacher"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:tv"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast:Alan Ritchson"}, "expect": 0}
@@ -385,7 +390,6 @@
 {"case": {"op": "open_groups", "source": "Christopher Nolan"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "John David Washington"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Sci-Fi"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "body horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "nan"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "comedy"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "region"}, "expect": 0}
@@ -672,9 +676,12 @@
 {"case": {"op": "open_groups", "source": "Disk"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-Disk"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "t"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "typed"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the rows all have a director"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "label"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "words"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:horror,"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:horror, "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "apple"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "apricot"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "banana"}, "expect": 0}

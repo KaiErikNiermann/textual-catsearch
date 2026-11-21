@@ -226,6 +226,14 @@ def _field_values[Row](
     lo, hi = next(span for span in separated(value, ",") if span[0] <= caret <= span[1])
     lead, segment, rest = value[:lo], value[lo:hi], value[hi:]
     extra = unquoted(spec)
+    # The list's other values are already asked for: offering `drama` again after
+    # `genre:drama,` would only write the clause's own value in twice.
+    listed = {
+        fold(value[a:b].strip().strip(QUOTE))
+        for a, b in separated(value, ",")
+        if (a, b) != (lo, hi)
+    }
+    ranked = rank_values(schema, field, vocab, _needle(segment, lead), limit=limit + len(listed))
     return tuple(
         Suggestion(
             insert=f"{at.prefix}{at.stem}{field}:{lead}{quote(entry.value, extra)}{rest}",
@@ -234,8 +242,9 @@ def _field_values[Row](
             start=at.start,
             end=at.end,
         )
-        for entry, detail in rank_values(schema, field, vocab, _needle(segment, lead), limit=limit)
-    )
+        for entry, detail in ranked
+        if fold(entry.value) not in listed
+    )[:limit]
 
 
 def _needle(segment: str, lead: str) -> str:

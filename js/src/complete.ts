@@ -190,14 +190,29 @@ function fieldValues<Row>(
   const segment = value.slice(lo, hi);
   const rest = value.slice(hi);
   const extra = unquoted(spec);
-  return rankValues(schema, field, vocab, needleOf(segment, lead), limit).map(([entry, detail]) => ({
-    insert: `${at.prefix}${at.stem}${field}:${lead}${quote(entry.value, extra)}${rest}`,
-    label: entry.value,
-    detail: entry.uses ? `${detail} · ${entry.uses}` : detail,
-    start: at.start,
-    end: at.end,
-    kind: "value",
-  }));
+  // The list's other values are already asked for: offering `drama` again after `genre:drama,`
+  // would only write the clause's own value in twice.
+  const listed = new Set(
+    separated(value, ",")
+      .filter(([a, b]) => a !== lo || b !== hi)
+      .map(([a, b]) => listedValue(value.slice(a, b))),
+  );
+  return rankValues(schema, field, vocab, needleOf(segment, lead), limit + listed.size)
+    .filter(([entry]) => !listed.has(fold(entry.value)))
+    .slice(0, limit)
+    .map(([entry, detail]) => ({
+      insert: `${at.prefix}${at.stem}${field}:${lead}${quote(entry.value, extra)}${rest}`,
+      label: entry.value,
+      detail: entry.uses ? `${detail} · ${entry.uses}` : detail,
+      start: at.start,
+      end: at.end,
+      kind: "value",
+    }));
+}
+
+/** A list's value as it compares with the vocabulary's: unpadded, unquoted, folded. */
+function listedValue(segment: string): string {
+  return fold(stripChars(strip(segment), QUOTE));
 }
 
 /** What a value segment searches for: without quotes, and without the apostrophe opening a

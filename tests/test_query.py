@@ -121,7 +121,8 @@ def test_a_bare_words_comma_does_not_continue() -> None:
 
 def test_completion_after_a_lists_comma_and_space_offers_values() -> None:
     source = "tag:drama, "
-    picks = suggest(source, len(source), SCHEMA, SCHEMA.vocabulary(()))
+    picks = suggest(source, len(source), SCHEMA, _VOCAB)
+    assert [p.label for p in picks] == ["horror", "body horror"]
     assert all(p.kind == "value" for p in picks)
     assert active_span(source, len(source)) == (0, len(source))
 
@@ -396,6 +397,13 @@ _VOCAB = Vocabulary(
 
 def _suggest(source: str, cursor: int, *, limit: int = 8) -> tuple[str, ...]:
     return tuple(s.insert for s in suggest(source, cursor, SCHEMA, _VOCAB, limit=limit))
+
+
+def test_a_value_already_in_the_list_is_not_offered_again() -> None:
+    assert _labels("tag:horror,") == ["body horror"]
+    assert _labels('tag:"Horror", ') == ["body horror"]
+    assert _labels("tag:horror,bo") == ["body horror"]
+    assert _labels("tag:hor,horror", 7) == ["body horror"]  # the segment being edited is free
 
 
 def _labels(source: str, cursor: int | None = None, *, limit: int = 8) -> list[str]:

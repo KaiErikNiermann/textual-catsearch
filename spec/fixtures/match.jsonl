@@ -247,6 +247,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "(tag:drama,comedy) kind:tv"}, "expect": [4, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "hello,"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "world"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "horror"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Sten"}, "expect": []}
@@ -304,6 +306,10 @@
 {"case": {"op": "match", "schema": "catalog", "source": "kind:tv-show"}, "expect": [0, 4, 6, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:movie year:2026"}, "expect": [5]}
 {"case": {"op": "match", "schema": "catalog", "source": "on:none"}, "expect": [2, 3, 5, 8, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:horror,"}, "expect": [6]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:\"Horror\", "}, "expect": [6]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:horror,bo"}, "expect": [6]}
+{"case": {"op": "match", "schema": "catalog", "source": "tag:hor,horror"}, "expect": [6]}
 {"case": {"op": "match", "schema": "catalog", "source": "ca"}, "expect": [3, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "director:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "Denis Villeneuve"}, "expect": []}
@@ -369,7 +375,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "xaby"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "year"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "season"}, "expect": [0, 4]}
-{"case": {"op": "match", "schema": "catalog", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "reacher"}, "expect": [0]}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:tv"}, "expect": [0, 4, 6, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "cast:Alan Ritchson"}, "expect": []}
@@ -385,7 +390,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "Christopher Nolan"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "John David Washington"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Sci-Fi"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "nan"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "comedy"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "region"}, "expect": []}
@@ -672,9 +676,12 @@
 {"case": {"op": "match", "schema": "catalog", "source": "Disk"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-Disk"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "t"}, "expect": [1, 2, 3, 5, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "typed"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "the rows all have a director"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "label"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "words"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:horror,"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:horror, "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "apple"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "apricot"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "banana"}, "expect": []}
@@ -1191,6 +1198,8 @@
 {"case": {"op": "match", "schema": "units", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "hello,"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "world"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "horror"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Sten"}, "expect": []}
@@ -1248,6 +1257,10 @@
 {"case": {"op": "match", "schema": "units", "source": "kind:tv-show"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:movie year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "on:none"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:horror,"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:\"Horror\", "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:horror,bo"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "tag:hor,horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "ca"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "director:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Denis Villeneuve"}, "expect": []}
@@ -1313,7 +1326,6 @@
 {"case": {"op": "match", "schema": "units", "source": "xaby"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "season"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "reacher"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast:Alan Ritchson"}, "expect": []}
@@ -1329,7 +1341,6 @@
 {"case": {"op": "match", "schema": "units", "source": "Christopher Nolan"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "John David Washington"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Sci-Fi"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "nan"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "comedy"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "region"}, "expect": []}
@@ -1616,9 +1627,12 @@
 {"case": {"op": "match", "schema": "units", "source": "Disk"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-Disk"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "t"}, "expect": [2, 4]}
+{"case": {"op": "match", "schema": "units", "source": "typed"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "the rows all have a director"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "label"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "words"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:horror,"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:horror, "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "apple"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "apricot"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "banana"}, "expect": []}
@@ -2145,6 +2159,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "(tag:drama,comedy) kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "hello,"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "world"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "horror"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Sten"}, "expect": []}
@@ -2202,6 +2218,10 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:tv-show"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:movie year:2026"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "on:none"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:horror,"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:\"Horror\", "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:horror,bo"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "tag:hor,horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "ca"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "director:"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "Denis Villeneuve"}, "expect": []}
@@ -2267,7 +2287,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "xaby"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "year"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "season"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "reacher"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:tv"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast:Alan Ritchson"}, "expect": []}
@@ -2283,7 +2302,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "Christopher Nolan"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "John David Washington"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Sci-Fi"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "nan"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "comedy"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "region"}, "expect": []}
@@ -2570,9 +2588,12 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "Disk"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-Disk"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "t"}, "expect": [0, 1, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "typed"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "the rows all have a director"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "label"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "words"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:horror,"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:horror, "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "apple"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "apricot"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "banana"}, "expect": []}
