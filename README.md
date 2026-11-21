@@ -141,7 +141,7 @@ The Textual widgets are `SearchBar` (a completing input plus a candidate strip, 
 
 ## On the web
 
-The same language is available to JavaScript as a dependency-free TypeScript package in [`js/`](js/README.md): the same schemas, parsing, matching, rendering and completion, about 13 kB gzipped, with no Python and no Pyodide. It is held to the same answers as this package by a shared spec ([`spec/`](spec/README.md)): golden fixtures generated from the Python package, and a differential test that asks both implementations every case Hypothesis generates. [`js/examples/search-bar`](js/examples/search-bar) is a Discord-style search bar built on it, for the keyboard and for touch.
+The same language is available to JavaScript as a dependency-free TypeScript package in [`js/`](js/README.md): the same schemas, parsing, matching, rendering and completion, about 13 kB gzipped, with no Python and no Pyodide. It is held to the same answers as this package by a shared spec ([`spec/`](spec/README.md)): golden fixtures generated from the Python package, and a differential test that asks both implementations every case Hypothesis generates. It also ships a Discord-style search bar for the browser, `catsearch/ui`, for the keyboard and for touch; [`js/examples/search-bar`](js/examples/search-bar) is a page built on it.
 
 ## Development
 

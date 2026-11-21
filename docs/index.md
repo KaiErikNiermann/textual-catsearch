@@ -24,7 +24,7 @@ It comes in two forms that answer every query the same way:
 :link: demo
 :link-type: doc
 
-`catsearch`: the same language as a dependency-free package of about 13 kB gzipped. The demo is a search bar built on it, for the keyboard and for touch.
+`catsearch`: the same language as a dependency-free package of about 13 kB gzipped, plus a [web search bar](ui/web.md) in `catsearch/ui`, for the keyboard and for touch.
 :::
 
 ::::
@@ -34,7 +34,7 @@ The language is pure and has no UI; the [UI section](ui/index.md) holds the prem
 - [Install](guide/install.md) either package, then follow the [quickstart](guide/quickstart.md).
 - Try the language in the [demo](demo.md).
 - Read [the query language](guide/usage.md) for the full syntax and the field kinds.
-- Use the premade [UI](ui/index.md): the Textual widgets, in [full](ui/textual.md).
+- Use the premade [UI](ui/index.md): the [Textual widgets](ui/textual.md) or the [web search bar](ui/web.md).
 - Look names up in the [Python](reference/python.md) and [TypeScript](reference/typescript.md) API references.
 
 ```{toctree}
@@ -62,6 +62,7 @@ guide/usage
 
 ui/index
 ui/textual
+ui/web
 ```
 
 ```{toctree}

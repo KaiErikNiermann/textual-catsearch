@@ -23,7 +23,10 @@ def documented_python() -> set[str]:
 
 
 def exported_typescript() -> set[str]:
-    source = (ROOT / "js" / "src" / "index.ts").read_text(encoding="utf-8")
+    """What `catsearch` and `catsearch/ui` export."""
+    source = "".join(
+        (ROOT / "js" / "src" / path).read_text(encoding="utf-8") for path in ("index.ts", "ui/index.ts")
+    )
     return {
         name.strip()
         for group in _EXPORTS.findall(source)
@@ -46,5 +49,6 @@ def test_every_typescript_export_has_an_entry() -> None:
     page = (DOCS / "reference" / "typescript.md").read_text(encoding="utf-8")
     exports = exported_typescript()
     assert len(exports) > 50, "the export pattern no longer matches js/src/index.ts"
+    assert "SearchBar" in exports, "the export pattern no longer matches js/src/ui/index.ts"
     missing = {name for name in exports if f"`{name}`" not in page}
     assert missing == set(), f"add to docs/reference/typescript.md: {sorted(missing)}"

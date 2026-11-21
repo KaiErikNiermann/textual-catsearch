@@ -7,7 +7,6 @@ There is one UI layer per implementation. Each answers a query the way the langu
 | Layer | For | Page |
 | --- | --- | --- |
 | Textual widgets | terminal apps written with Textual, in the Python package | [Textual](textual.md) |
+| Web search bar | the browser, as `catsearch/ui` in the TypeScript package | [Web](web.md) |
 
-A web search bar for the TypeScript package is to come as a sibling page. Until then, the [demo](../demo.md) shows the one in the repository's `js/examples/search-bar`.
-
-<!-- Pages in this section are listed in the toctree of docs/index.md, under the UI caption. -->
+The two share their behaviour where it makes sense: Tab takes a completion and Tab again walks the others, a preview is only shown where it extends what was typed, and what is still being typed is not marked as a fault. The web bar adds what a browser has room for: chips in the text, and a choice of a dropdown or a strip for the completions. The [demo](../demo.md) shows the web bar with a panel to switch each feature.

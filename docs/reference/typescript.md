@@ -88,3 +88,18 @@ Trees are plain readonly objects tagged by `kind`, built by functions rather tha
 | `activeSpan` | `active_span` | `activeSpan(source, cursor)`: the token under the cursor, as `[start, end]` |
 | `separated` | (internal) | split a value on a separator outside quotes, as spans |
 | `Guarded` | `lexer.Guarded` | a value as quoted and free runs, so separators inside quotes are plain characters |
+
+## UI
+
+Exported from `catsearch/ui`, which needs a DOM; the guide is [Web search bar](../ui/web.md).
+
+| export | Python | shape |
+| --- | --- | --- |
+| `SearchBar` | `SearchBar` | `new SearchBar(host, options: SearchBarOptions<Row>)`; `.text`, `.source`, `.query`, `.diagnostics`, `.options`, `.vocabulary`, `.set(text, caret?)`, `.pin`, `.unpin`, `.pinned`, `.focus()`, `.destroy()` |
+| `SearchBarOptions` | `SearchBar(...)` arguments | `{ schema, vocabulary?, value?, placeholder?, label?, fields?, limit?, completions?, ghost?, implicitAccept?, highlight?, notices?, classes?, onQuery?, onSubmit? }` |
+| `CompletionsMode` | (none) | `"dropdown" \| "strip" \| "none"` |
+| `Highlight` | (none) | `{ keys?, terms?, connectives?, grouping?, freeText?, diagnostics? }` |
+| `SearchBarClasses`, `DEFAULT_CLASSES` | `COMPONENT_CLASSES` | the class names the bar uses, and their defaults (`cs-*`) |
+| `paint`, `Piece`, `ValuePart`, `PaintOptions` | (none) | `paint(text, schema, { diagnostics?, editing?, marks? }): Piece[]`: what the bar draws, without a DOM |
+| `settled` | `widgets.search_bar.settled` | `settled(diagnostics, caret, typed)`: the diagnostics that are not just the text still being typed |
+| `typedValue` | (internal) | what has been typed of the value at the end of a token |

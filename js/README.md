@@ -50,9 +50,26 @@ The language, the field kinds (`textField`, `enumField`, `numberField`, `flagFie
 - Integer bounds are doubles. `year:>9007199254740993` gives the same bound as in Python, but a row value that differs from it only past 2^53 can compare differently.
 - Normalisation (NFKD and NFC in `fold`) is the browser's, so a character assigned after Python's Unicode version may fold differently. Case folding, combining marks, whitespace, letters and digits come from tables generated from Python's `unicodedata` and do not depend on the browser.
 
+## A search bar: `catsearch/ui`
+
+The package also ships a ready-made search bar for the browser, in its own entry point so the language stays usable without a DOM:
+
+```ts
+import { SearchBar } from "catsearch/ui";
+import "catsearch/ui/style.css";
+
+const bar = new SearchBar(document.querySelector<HTMLElement>("#search")!, {
+  schema,
+  vocabulary: schema.vocabulary(books),
+  onQuery: (query) => render(query.filter(books)),
+});
+```
+
+Known keys are drawn as code chips as you type, and a finished `key:value` (a whole comma list too) as one chip, as Discord draws `from: user`. Completions come in a dropdown or a one-line strip; Tab takes one and Tab again walks to the next, and a tap takes one on a phone. A preview of the leading completion, the parser's notices and the highlighting of `OR`, brackets and free text are each a switch, and every look is a `--cs-*` custom property in the `catsearch` cascade layer. The [guide](https://kaierikniermann.github.io/textual-catsearch/ui/web.html) has every option.
+
 ## The example
 
-[`examples/search-bar`](examples/search-bar) is a search bar over a media catalogue; try it in the [docs](https://kaierikniermann.github.io/textual-catsearch/demo.html). Known field keys are drawn as monospace code chips as you type, and once a value is complete (a space typed after it, a completion taken, or the bar left) the key and its value become one chip, as Discord draws `from: user`. A value the parser rejects (`year:abc`) stays apart from its key. A dropdown of completions narrows as you type: on a keyboard, Tab takes the highlighted one and Tab again walks to the next (Shift+Tab back), arrows and Enter pick, Escape closes; on a phone, tapping an option fills in the rest of the keyword.
+[`examples/search-bar`](examples/search-bar) is that bar over a media catalogue, with a panel to switch each feature; try it in the [docs](https://kaierikniermann.github.io/textual-catsearch/demo.html).
 
 ```sh
 pnpm install
