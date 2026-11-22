@@ -23,11 +23,11 @@ from hypothesis import strategies as st
 
 from catalog import BUCKETS
 from conformance.corpus import AWKWARD, random_source
-from conformance.ops import encode_expr, run
+from conformance.ops import run
 from conformance.oracle import Oracle, node
 from conformance.schemas import SchemaName, schema, vocabulary
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
-from textual_catsearch import Term, parse, quote
+from textual_catsearch import Term, parse, quote, to_json
 
 _EXAMPLES = int(os.environ.get("CATSEARCH_DIFF_EXAMPLES", "200"))
 _SETTINGS = settings(
@@ -158,7 +158,7 @@ def test_lexing_and_grouping_agree(oracle: Oracle, named: tuple[SchemaName, str]
 def test_rendering_agrees(oracle: Oracle, named: tuple[SchemaName, str]) -> None:
     """A tree rendered on its own, apart from the parse that made it."""
     name, source = named
-    expr = encode_expr(parse(source, schema(name)).expr)
+    expr = to_json(parse(source, schema(name)).expr)
     _same(oracle, {"op": "render", "schema": name, "expr": expr})
 
 
@@ -167,7 +167,7 @@ def test_rendering_agrees(oracle: Oracle, named: tuple[SchemaName, str]) -> None
 def test_transforms_agree(oracle: Oracle, source: str, bucket: str) -> None:
     base = {"schema": "catalog", "source": source}
     among = list(BUCKETS)
-    pin = encode_expr(Term("is", (bucket,)))
+    pin = to_json(Term("is", (bucket,)))
     _same(oracle, {"op": "pinned", **base, "field": "is", "among": among})
     _same(oracle, {"op": "with_term", **base, "term": pin, "among": among})
     _same(oracle, {"op": "without", **base, "field": "is", "among": among})

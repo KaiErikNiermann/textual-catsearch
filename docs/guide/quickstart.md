@@ -54,13 +54,17 @@ A complete, runnable app is [`examples/books.py`](https://github.com/KaiErikNier
 Without the widget, the language is plain functions:
 
 ```python
-from textual_catsearch import parse, render, suggest
+from textual_catsearch import outline, parse, render, suggest
 
 query = parse('by:"le guin" -is:read', SCHEMA)
 query.filter(BOOKS)  # the rows it keeps
 query.notice  # what the parser noticed, for a status line ("" when nothing)
 render(query.expr, SCHEMA)  # 'author:"le guin" -is:read'
 suggest("by:le", 5, SCHEMA, SCHEMA.vocabulary(BOOKS))  # completions for the token under the caret
+print(outline(query.expr))  # the parsed tree, one node a line; to_json gives it as data
+# and
+# ├─ term author "le guin"
+# └─ term is "read" negated
 ```
 
 ## TypeScript
@@ -68,7 +72,7 @@ suggest("by:le", 5, SCHEMA, SCHEMA.vocabulary(BOOKS))  # completions for the tok
 The same schema, with camelCase names and options as objects:
 
 ```ts
-import { Schema, enumField, flagField, numberField, parse, render, suggest, textField } from "catsearch";
+import { Schema, enumField, flagField, numberField, outline, parse, render, suggest, textField } from "catsearch";
 
 interface Book {
   title: string;
@@ -93,6 +97,7 @@ const query = parse('by:"le guin" -is:read', schema);
 query.filter(books);
 render(query.expr, schema);
 suggest("by:le", 5, schema, schema.vocabulary(books));
+console.log(outline(query.expr)); // the same outline; toJson gives the tree as data
 ```
 
 Offsets in the TypeScript version (`Diagnostic.start`, `Suggestion.start`, the cursor passed to `suggest`) are UTF-16 code units, as the DOM counts them; Python counts code points. The [demo](../demo.md) wires this into a search bar with a dropdown of completions.

@@ -86,6 +86,10 @@ The transforms behind category tabs: each returns new query text.
 .. autoclass:: NumRange
 .. autofunction:: neg
 .. autodata:: NOTHING
+.. autofunction:: to_json
+.. autodata:: JsonExpr
+.. autofunction:: from_json
+.. autofunction:: outline
 ```
 
 ## Lexing

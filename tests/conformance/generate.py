@@ -17,9 +17,9 @@ from typing import Any, Final
 
 from catalog import BUCKETS
 from conformance.corpus import AWKWARD, CURATED, extracted, generated
-from conformance.ops import encode_expr, run
+from conformance.ops import run
 from conformance.schemas import SPEC, SchemaName, rows, schema
-from textual_catsearch import Term, TextField, parse
+from textual_catsearch import Term, TextField, parse, to_json
 from textual_catsearch.schema import strings_of
 
 __all__ = ["FIXTURES", "META", "fixtures", "render_file"]
@@ -90,8 +90,8 @@ def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
 
 
 def _transform_cases() -> Iterator[tuple[str, Case]]:
-    pin = encode_expr(Term("is", ("watched",)))
-    kind = encode_expr(Term("kind", ("movie",)))
+    pin = to_json(Term("is", ("watched",)))
+    kind = to_json(Term("kind", ("movie",)))
     for source in (*CURATED[:40], *generated("catalog", 80, 1)):
         base = {"schema": "catalog", "source": source}
         yield "transform", {"op": "pinned", **base, "field": "is", "among": list(BUCKETS)}
@@ -102,7 +102,7 @@ def _transform_cases() -> Iterator[tuple[str, Case]]:
         yield "transform", {"op": "without", **base, "field": "kind"}
     # `none` in the clause a pin replaces rides along like any value that is not a category;
     # the generated sources above never pin a field whose clause holds `none`.
-    tag = encode_expr(Term("tag", ("fantasy",)))
+    tag = to_json(Term("tag", ("fantasy",)))
     for source in (
         "tag:none,horror",
         "tag:none",
@@ -182,11 +182,13 @@ def _unassigned(start: int, end: int) -> list[list[int]]:
 
 
 def _render_cases() -> Iterator[tuple[str, Case]]:
-    """Trees `parse` produced, rendered on their own: the renderer's half of the round trip."""
+    """Trees `parse` produced, rendered on their own (the renderer's half of the round trip)
+    and drawn as outlines."""
     for name in _SCHEMAS:
         for source in generated(name, 120, 2):
-            expr = encode_expr(parse(source, schema(name)).expr)
+            expr = to_json(parse(source, schema(name)).expr)
             yield "render", {"op": "render", "schema": name, "expr": expr}
+            yield "outline", {"op": "outline", "expr": expr}
 
 
 def fixtures() -> dict[str, list[Mapping[str, Any]]]:

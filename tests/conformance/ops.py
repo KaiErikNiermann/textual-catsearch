@@ -9,122 +9,38 @@ them (the TypeScript harness converts to and from UTF-16). Numbers JSON cannot c
 from __future__ import annotations
 
 import hashlib
-import math
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any
 
 from conformance.schemas import SchemaName, rows, schema, vocabulary
 from textual_catsearch import (
-    And,
     Diagnostic,
-    Expr,
-    Not,
-    NumRange,
-    Or,
     Suggestion,
     Term,
     active_span,
     apply,
     correct,
     fold,
+    from_json,
     lex,
+    outline,
     parse,
     pinned,
     quote,
     rank_values,
     render,
     suggest,
+    to_json,
     with_term,
     without,
 )
 from textual_catsearch.parser import open_groups
 from textual_catsearch.text import word_prefixed
 
-__all__ = ["OPS", "decode_expr", "encode_expr", "run"]
+__all__ = ["OPS", "run"]
 
 type Json = Any
 type Case = Mapping[str, Json]
-
-
-# --- encoding ------------------------------------------------------------------------------
-def number(n: float) -> Json:
-    """A bound as JSON: a finite float, or a string for what JSON cannot write."""
-    if isinstance(n, int):
-        try:
-            n = float(n)
-        except OverflowError:
-            return "inf" if n > 0 else "-inf"
-    if math.isnan(n):
-        return "nan"
-    if math.isinf(n):
-        return "inf" if n > 0 else "-inf"
-    return n
-
-
-def _unnumber(n: Json) -> float:
-    return float(n) if isinstance(n, str) else n
-
-
-def _bound(n: float | None) -> Json:
-    return None if n is None else number(n)
-
-
-def _range(r: NumRange) -> Json:
-    return {
-        "lo": _bound(r.lo),
-        "hi": _bound(r.hi),
-        "loStrict": r.lo_strict,
-        "hiStrict": r.hi_strict,
-    }
-
-
-def encode_expr(expr: Expr) -> Json:
-    match expr:
-        case Term():
-            return {
-                "kind": "term",
-                "field": expr.field,
-                "values": list(expr.values),
-                "ranges": [_range(r) for r in expr.ranges],
-                "negated": expr.negated,
-                "absent": expr.absent,
-                "via": list(expr.via),
-                "every": expr.every,
-            }
-        case And(parts=parts):
-            return {"kind": "and", "parts": [encode_expr(p) for p in parts]}
-        case Or(parts=parts):
-            return {"kind": "or", "parts": [encode_expr(p) for p in parts]}
-        case Not(inner=inner):
-            return {"kind": "not", "inner": encode_expr(inner)}
-
-
-def decode_expr(data: Json) -> Expr:
-    match data["kind"]:
-        case "term":
-            return Term(
-                data["field"],
-                tuple(data["values"]),
-                tuple(
-                    NumRange(
-                        None if r["lo"] is None else _unnumber(r["lo"]),
-                        None if r["hi"] is None else _unnumber(r["hi"]),
-                        r["loStrict"],
-                        r["hiStrict"],
-                    )
-                    for r in data["ranges"]
-                ),
-                data["negated"],
-                data["absent"],
-                tuple(data["via"]),
-                data.get("every", False),
-            )
-        case "and":
-            return And(tuple(decode_expr(p) for p in data["parts"]))
-        case "or":
-            return Or(tuple(decode_expr(p) for p in data["parts"]))
-        case _:
-            return Not(decode_expr(data["inner"]))
 
 
 def _diagnostic(d: Diagnostic) -> Json:
@@ -192,7 +108,7 @@ def _parse(case: Case) -> Json:
     s = schema(_name(case))
     query = parse(case["source"], s, empty_as_text=case.get("emptyAsText", False))
     return {
-        "expr": encode_expr(query.expr),
+        "expr": to_json(query.expr),
         "diagnostics": [_diagnostic(d) for d in query.diagnostics],
         "notice": query.notice,
         "rendered": render(query.expr, s),
@@ -214,7 +130,11 @@ def _highlights(case: Case) -> Json:
 
 
 def _render(case: Case) -> Json:
-    return render(decode_expr(case["expr"]), schema(_name(case)))
+    return render(from_json(case["expr"]), schema(_name(case)))
+
+
+def _outline(case: Case) -> Json:
+    return outline(from_json(case["expr"]))
 
 
 def _quote(case: Case) -> Json:
@@ -283,7 +203,7 @@ def _pinned(case: Case) -> Json:
 
 def _with_term(case: Case) -> Json:
     query = parse(case["source"], schema(_name(case)))
-    term = decode_expr(case["term"])
+    term = from_json(case["term"])
     if not isinstance(term, Term):
         raise TypeError("with_term needs a term")
     return with_term(query, term, among=_among(case))
@@ -307,6 +227,7 @@ OPS: Mapping[str, Callable[[Case], Json]] = {
     "parse": _parse,
     "match": _match,
     "render": _render,
+    "outline": _outline,
     "quote": _quote,
     "suggest": _suggest,
     "correct": _correct,

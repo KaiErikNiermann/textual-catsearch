@@ -12,19 +12,22 @@ import {
   correct,
   describe as describeDiagnostic,
   fold,
+  fromJson,
   lex,
   openGroups,
+  outline,
   parse,
   pinned,
   quote,
   rankValues,
   render,
   suggest,
+  toJson,
   withTerm,
   without,
   wordPrefixed,
 } from "../../src/index.ts";
-import type { Diagnostic, Expr, NumRange, Query, Schema, Suggestion, Term } from "../../src/index.ts";
+import type { Diagnostic, Query, Schema, Suggestion, Term } from "../../src/index.ts";
 import { SCHEMA_NAMES, rowsOf, schemaOf, vocabularyOf } from "./schemas.ts";
 import type { SchemaName } from "./schemas.ts";
 
@@ -57,61 +60,6 @@ export function toCodePoints(text: string, units: number): number {
 }
 
 // --- encoding ---------------------------------------------------------------------------------
-// A bound is a number, or the string JSON writes in its place: two types on purpose.
-// eslint-disable-next-line sonarjs/function-return-type
-function number(n: number | null): Json {
-  if (n === null) return null;
-  if (Number.isNaN(n)) return "nan";
-  if (n === Infinity) return "inf";
-  if (n === -Infinity) return "-inf";
-  return n;
-}
-
-function unnumber(n: Json): number | null {
-  if (n === null) return null;
-  if (n === "nan") return NaN;
-  if (n === "inf") return Infinity;
-  if (n === "-inf") return -Infinity;
-  return n as number;
-}
-
-function encodeRange(r: NumRange): Json {
-  return { lo: number(r.lo), hi: number(r.hi), loStrict: r.loStrict, hiStrict: r.hiStrict };
-}
-
-export function encodeExpr(expr: Expr): Json {
-  switch (expr.kind) {
-    case "term": {
-      return {
-        kind: "term",
-        field: expr.field,
-        values: [...expr.values],
-        ranges: expr.ranges.map((r) => encodeRange(r)),
-        negated: expr.negated,
-        absent: expr.absent,
-        via: [...expr.via],
-        every: expr.every,
-      };
-    }
-    case "and":
-    case "or": {
-      return { kind: expr.kind, parts: expr.parts.map((p) => encodeExpr(p)) };
-    }
-    case "not": {
-      return { kind: "not", inner: encodeExpr(expr.inner) };
-    }
-  }
-}
-
-type JsonObject = Readonly<Record<string, Json>>;
-
-function obj(data: Json | undefined): JsonObject {
-  if (data === null || data === undefined || typeof data !== "object" || Array.isArray(data)) {
-    throw new TypeError(`expected an object, got ${JSON.stringify(data)}`);
-  }
-  return data;
-}
-
 function list(data: Json | undefined): Json[] {
   if (!Array.isArray(data)) throw new TypeError(`expected a list, got ${JSON.stringify(data)}`);
   return data;
@@ -129,39 +77,6 @@ function int(data: Json | undefined): number {
 
 function strings(data: Json | undefined): string[] {
   return list(data).map((v) => str(v));
-}
-
-export function decodeExpr(data: Json): Expr {
-  const o = obj(data);
-  switch (o["kind"]) {
-    case "term": {
-      return {
-        kind: "term",
-        field: str(o["field"]),
-        values: strings(o["values"]),
-        ranges: list(o["ranges"]).map((raw) => {
-          const r = obj(raw);
-          return {
-            lo: unnumber(r["lo"] ?? null),
-            hi: unnumber(r["hi"] ?? null),
-            loStrict: r["loStrict"] === true,
-            hiStrict: r["hiStrict"] === true,
-          };
-        }),
-        negated: o["negated"] === true,
-        absent: o["absent"] === true,
-        via: strings(o["via"]),
-        every: o["every"] === true,
-      };
-    }
-    case "and":
-    case "or": {
-      return { kind: o["kind"], parts: list(o["parts"]).map((p) => decodeExpr(p)) };
-    }
-    default: {
-      return { kind: "not", inner: decodeExpr(o["inner"] ?? null) };
-    }
-  }
 }
 
 function encodeDiagnostic(source: string, d: Diagnostic): Json {
@@ -233,7 +148,7 @@ function parseOp(c: Case): Json {
   const s = schema(c);
   const query = parse(source, s, { emptyAsText: c["emptyAsText"] === true });
   return {
-    expr: encodeExpr(query.expr),
+    expr: toJson(query.expr),
     diagnostics: query.diagnostics.map((d) => encodeDiagnostic(source, d)),
     notice: query.notice,
     rendered: render(query.expr, s),
@@ -309,7 +224,8 @@ const OPS: Readonly<Record<string, (c: Case) => Json>> = {
     for (const [i, row] of rows.entries()) if (query.matches(row)) kept.push(i);
     return kept;
   },
-  render: (c) => render(decodeExpr(c["expr"] ?? null), schema(c)),
+  render: (c) => render(fromJson(c["expr"] ?? null), schema(c)),
+  outline: (c) => outline(fromJson(c["expr"] ?? null)),
   quote: (c) => quote(str(c["value"]), typeof c["extra"] === "string" ? c["extra"] : ""),
   suggest: suggestOp,
   correct: correctOp,
@@ -334,7 +250,7 @@ const OPS: Readonly<Record<string, (c: Case) => Json>> = {
       .map(([e, detail]) => [e.value, e.uses, detail]),
   pinned: (c) => pinned(parsed(c), str(c["field"]), among(c)) ?? null,
   with_term: (c) => {
-    const pin = decodeExpr(c["term"] ?? null);
+    const pin = fromJson(c["term"] ?? null);
     if (pin.kind !== "term") throw new TypeError("with_term needs a term");
     return withTerm(parsed(c), pin satisfies Term, amongOptions(c));
   },

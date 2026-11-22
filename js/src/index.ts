@@ -11,6 +11,8 @@ export { apply, rankValues, suggest } from "./complete.ts";
 export type { Suggestion, SuggestOptions } from "./complete.ts";
 export { correct } from "./correct.ts";
 export type { Change, Correction, Reason } from "./correct.ts";
+export { fromJson, outline, toJson } from "./dump.ts";
+export type { JsonBound, JsonExpr, JsonGroup, JsonNot, JsonRange, JsonTerm } from "./dump.ts";
 export { holds } from "./evaluate.ts";
 export { highlights } from "./highlight.ts";
 export { Guarded, QUOTE, activeSpan, lex, separated } from "./lexer.ts";

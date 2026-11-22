@@ -80,6 +80,9 @@ Trees are plain readonly objects tagged by `kind`, built by functions rather tha
 | `numRange`, `NumRange`, `rangeContains` | `NumRange` | `{ lo, hi, loStrict, hiStrict }` (`null` for an open end) and its membership test |
 | `neg` | `neg` | an expression negated, in normal form (a negated `Term`, or the inner of a `Not`) |
 | `exprEquals` | `==` | structural equality of two trees |
+| `toJson`, `JsonExpr`, `JsonTerm`, `JsonGroup`, `JsonNot`, `JsonRange`, `JsonBound` | `to_json`, `JsonExpr` | `toJson(expr): JsonExpr`: the tree as JSON-ready data, the same JSON in both packages; a bound JSON has no number for is `"inf"`, `"-inf"` or `"nan"` |
+| `fromJson` | `from_json` | `fromJson(data): Expr`: the tree back from that JSON; left-out fields take their defaults, and data that is no tree throws a `TypeError` naming where |
+| `outline` | `outline` | `outline(expr): string`: the tree drawn one node a line, for reading while debugging; the same text in both packages |
 
 ## Lexing
 

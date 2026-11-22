@@ -12,6 +12,7 @@ from typing import TYPE_CHECKING, Any
 
 from textual_catsearch.complete import Suggestion, apply, rank_values, suggest
 from textual_catsearch.correct import Correction, correct
+from textual_catsearch.dump import JsonExpr, from_json, outline, to_json
 from textual_catsearch.evaluate import holds
 from textual_catsearch.highlight import highlights
 from textual_catsearch.lexer import Token, active_span, lex
@@ -47,6 +48,7 @@ __all__ = [
     "Fault",
     "Field",
     "FlagField",
+    "JsonExpr",
     "Not",
     "NumRange",
     "NumberField",
@@ -66,16 +68,19 @@ __all__ = [
     "apply",
     "correct",
     "fold",
+    "from_json",
     "highlights",
     "holds",
     "lex",
     "neg",
+    "outline",
     "parse",
     "pinned",
     "quote",
     "rank_values",
     "render",
     "suggest",
+    "to_json",
     "with_term",
     "without",
 ]
