@@ -98,6 +98,41 @@ test.describe("everywhere", () => {
     expect(list?.y ?? 0).toBeGreaterThanOrEqual((lineBox?.y ?? 0) + (lineBox?.height ?? 0));
   });
 
+  test("centres the text of every chip and of the field on its capitals, where the engine can", async ({ page }) => {
+    // An engine without trimming draws each on its line box, a pixel or so low: nothing to check.
+    const trims = await page.evaluate(() => CSS.supports("text-box: trim-both cap alphabetic"));
+    await typeQuery(page, "genre:sci-fi -is:watched kind:");
+    // How far the capitals' middle sits from the box's middle: the text's line rect is the
+    // font's content area, placed by its ascent; the cap height comes from the font itself.
+    const offsets = await page.evaluate((trimmed) => {
+      if (!trimmed) return [];
+      const context = document.createElement("canvas").getContext("2d");
+      if (context === null) return [];
+      const offset = (box: Element, text: Element): number => {
+        const style = getComputedStyle(text);
+        context.font = `${style.fontWeight} ${style.fontSize} ${style.fontFamily}`;
+        const m = context.measureText("H");
+        const range = document.createRange();
+        range.selectNodeContents(text);
+        const line = range.getBoundingClientRect();
+        const baseline = line.top + m.fontBoundingBoxAscent + (line.height - m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2;
+        // Borders are even, so the border box's middle is the padding box's.
+        const outer = box.getBoundingClientRect();
+        return baseline - m.actualBoundingBoxAscent / 2 - (outer.top + outer.bottom) / 2;
+      };
+      const editor = document.querySelector(".cs-editor");
+      const chips = [...document.querySelectorAll(".cs-term, .cs-key")];
+      const first = chips[0];
+      // A term's value is in the body font, which its trim follows; a key chip is all key.
+      return [
+        ...chips.map((chip) => offset(chip, chip.querySelector(".cs-value") ?? chip)),
+        ...(editor === null || first === undefined ? [] : [offset(editor, first.querySelector(".cs-value") ?? first)]),
+      ];
+    }, trims);
+    expect(offsets).toHaveLength(trims ? 4 : 0);
+    for (const o of offsets) expect(Math.abs(o)).toBeLessThan(0.75);
+  });
+
   test("attaches a value to its key once the clause is done, as one chip", async ({ page }) => {
     await typeQuery(page, "kind:mov");
     // Still being typed: the key is a chip, the value plain text after it.

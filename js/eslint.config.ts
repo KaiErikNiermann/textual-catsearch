@@ -72,7 +72,7 @@ export default defineConfig([
       "sonarjs/no-nested-functions": "off",
       "unicorn/no-process-exit": "off",
       // `page.evaluate` bodies run in the page, where `document` and friends are the globals.
-      "unicorn/isolated-functions": ["error", { overrideGlobals: { document: "readonly", window: "readonly", getComputedStyle: "readonly", ClipboardEvent: "readonly" } }],
+      "unicorn/isolated-functions": ["error", { overrideGlobals: { document: "readonly", window: "readonly", getComputedStyle: "readonly", ClipboardEvent: "readonly", CSS: "readonly" } }],
       // fast-check arbitraries are built by nesting combinators; that is the library's idiom.
       "unicorn/max-nested-calls": "off",
     },

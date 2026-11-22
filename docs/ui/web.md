@@ -165,6 +165,7 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 | `--cs-chin-height` | `1.75rem` |
 | `--cs-menu-max`, `--cs-menu-max-touch` | eight and a half rows |
 | `--cs-space-1` … `--cs-space-4` | `0.125rem`, `0.25rem`, `0.5rem`, `0.75rem` |
+| `--cs-chip-pad-block` | `0.375rem`: above and below a chip's text, where the engine trims text to its capitals (`text-box`); elsewhere a chip keeps `--cs-space-1` |
 | `--cs-radius`, `--cs-radius-chip` | `0.5rem`, `0.25rem` |
 | `--cs-border-width` | `1px` |
 | `--cs-z-menu` | `1` |

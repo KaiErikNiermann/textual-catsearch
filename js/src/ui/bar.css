@@ -222,6 +222,8 @@
   }
 
   .cs-notice {
+    align-content: center;
+    min-block-size: var(--_chin-height);
     min-inline-size: 0;
     margin: 0;
     overflow: hidden;
@@ -264,11 +266,35 @@
     font-weight: var(--_weight-strong);
   }
 
-  /* Single-line labels centred on their capitals, where the engine can. Only centring: without it
-     the labels sit on their line box. */
+  /* Single-line text centred on its capitals, where the engine can: the line in the field (which
+     then centres it), the labels in the strip, and each chip, whose background then reaches as
+     far above the capitals as below the baseline. Only centring: without it, each sits on its
+     line box, a pixel or two low, and the chips keep their thinner padding. */
   @supports (text-box: trim-both cap alphabetic) {
+    .cs-editor,
     .cs-strip .cs-option-label,
+    .cs-option-detail,
     .cs-counter {
+      text-box: trim-both cap alphabetic;
+    }
+
+    .cs-key,
+    .cs-term,
+    .cs-free {
+      padding-block: var(--_chip-pad-block);
+      text-box: trim-both cap alphabetic;
+    }
+
+    /* These clip for their ellipsis, at a height that leaves the descenders room. */
+    .cs-notice,
+    .cs-correction-text {
+      text-box: trim-both cap alphabetic;
+    }
+
+    /* The label clips for its ellipsis, so the padding keeps its descenders inside the clip;
+       being even, it keeps the capitals centred. */
+    .cs-dropdown .cs-option-label {
+      padding-block: var(--_space-2);
       text-box: trim-both cap alphabetic;
     }
   }
@@ -289,6 +315,7 @@
     }
 
     .cs-chin,
+    .cs-notice,
     .cs-correction-text {
       min-block-size: var(--_row-touch);
     }
