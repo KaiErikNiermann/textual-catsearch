@@ -13,6 +13,7 @@ from typing import TYPE_CHECKING, Any
 from textual_catsearch.complete import Suggestion, apply, rank_values, suggest
 from textual_catsearch.correct import Correction, correct
 from textual_catsearch.evaluate import holds
+from textual_catsearch.highlight import highlights
 from textual_catsearch.lexer import Token, active_span, lex
 from textual_catsearch.parser import parse
 from textual_catsearch.query import NOTHING, Diagnostic, Fault, Query
@@ -65,6 +66,7 @@ __all__ = [
     "apply",
     "correct",
     "fold",
+    "highlights",
     "holds",
     "lex",
     "neg",

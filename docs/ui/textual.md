@@ -215,6 +215,26 @@ class Tabbed(App[None]):
 
 The second handler keeps the lit tab in step with what is typed: typing `is:read` by hand lights Read, and deleting it lights All. The check in the first handler stops the two handlers from feeding each other. `pin`, `unpin` and `pinned` call the package's `with_term`, `without` and `pinned` functions, which are available without Textual for other front ends.
 
+### Marking results
+
+`Query.highlights(field, text)` gives the spans of `text`, one of a text field's values for a row, that the query's words match: `out` marks the `Out` of *Outer Wilds*, folded as the filter folds (`cafe` finds `Café`), and only from clauses that ask for something to be there. With Rich, style them on the cell:
+
+```python
+from rich.text import Text
+
+
+def show(self, rows: list[Book], query: Query[Book]) -> None:
+    table = self.query_one(DataTable)
+    table.clear()
+    for b in rows:
+        title = Text(b.title)
+        for start, end in query.highlights("title", b.title):
+            title.stylize("reverse", start, end)
+        table.add_row(title, b.author, str(b.year))
+```
+
+Offsets are code points, as Python indexes strings. Only text fields are marked; an enum, number or flag clause matches a whole value.
+
 ### Updating the vocabulary
 
 A `Vocabulary` is a snapshot of the values in the rows. When the rows change, build a new one and assign it:

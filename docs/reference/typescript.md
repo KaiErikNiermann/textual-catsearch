@@ -8,12 +8,13 @@ Everything below is exported from the package root (`import { parse } from "cats
 | --- | --- | --- |
 | `parse` | `parse` | `parse(source, schema, options?: ParseOptions): Query<Row>`; never throws |
 | `ParseOptions` | `empty_as_text=` | `{ emptyAsText? }`: an empty value stays literal text instead of being dropped (for text that names something, not a filter) |
-| `Query` | `Query` | `.expr`, `.diagnostics`, `.matches(row)`, `.filter(rows)`, `.terms`, `.first(field)`, `.unknownFields`, `.notice`, `.isEmpty`, `.text` |
+| `Query` | `Query` | `.expr`, `.diagnostics`, `.matches(row)`, `.filter(rows)`, `.highlights(field, text)`, `.terms`, `.first(field)`, `.unknownFields`, `.notice`, `.isEmpty`, `.text` |
 | `Diagnostic` | `Diagnostic` | `{ fault, text, start, end, reason }`, offsets in UTF-16 code units |
 | `diagnostic` | `Diagnostic(...)` | builds a `Diagnostic` |
 | `Fault` | `Fault` | the diagnostic kinds, as a frozen object of string constants and the union type of its values |
 | `WORDING`, `describe`, `noticeOf` | `WORDING`, `Diagnostic.render`, `Query.notice` | how a diagnostic, or a list of them, reads in a status line |
 | `holds` | `holds` | `holds(expr, row, schema): boolean` |
+| `highlights` | `highlights` | `highlights(expr, schema, field, text): [start, end][]`: the spans of `text`, one of a text field's values, that the query's words match, in UTF-16 code units, to mark in a result |
 | `openGroups` | (internal) | how many brackets are open at the end of a query |
 | `parseRange` | (internal) | a number field's value (`2020..2026`, `>=3`) as a `NumRange`, or `null` |
 | `MAX_GROUPS`, `OR_WORDS`, `NOTHING` | same | nesting limit, the words that mean OR (`OR`, `\|`), and `none` |

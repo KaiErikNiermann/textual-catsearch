@@ -18,6 +18,7 @@ Everything below is importable from `textual_catsearch`. The widgets import Text
    :members:
    :undoc-members:
 .. autofunction:: holds
+.. autofunction:: highlights
 ```
 
 ## Schema and fields

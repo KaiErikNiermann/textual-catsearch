@@ -12,6 +12,7 @@ export type { Suggestion, SuggestOptions } from "./complete.ts";
 export { correct } from "./correct.ts";
 export type { Change, Correction, Reason } from "./correct.ts";
 export { holds } from "./evaluate.ts";
+export { highlights } from "./highlight.ts";
 export { Guarded, QUOTE, activeSpan, lex, separated } from "./lexer.ts";
 export type { Run, Token } from "./lexer.ts";
 export { openGroups, parse, parseRange } from "./parser.ts";

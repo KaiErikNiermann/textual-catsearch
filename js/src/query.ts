@@ -1,6 +1,7 @@
 /** A parsed query, what the parser noticed about it, and running it against rows. */
 
 import { holds } from "./evaluate.ts";
+import { highlights } from "./highlight.ts";
 import type { Schema } from "./schema.ts";
 import { and, exprEquals } from "./tree.ts";
 import type { Expr, Term } from "./tree.ts";
@@ -104,6 +105,12 @@ export class Query<Row> {
     const out: Row[] = [];
     for (const r of rows) if (holds(this.expr, r, this.schema)) out.push(r);
     return out;
+  }
+
+  /** The spans of `text`, one of `field`'s values, that this query's words match: what to mark
+   * in a result (see {@link highlights}). */
+  highlights(field: string, text: string): (readonly [number, number])[] {
+    return highlights(this.expr, this.schema, field, text);
   }
 
   /** The clauses in the query's conjunctive core, its top-level `And`. */

@@ -18,8 +18,9 @@ from typing import Any, Final
 from catalog import BUCKETS
 from conformance.corpus import AWKWARD, CURATED, extracted, generated
 from conformance.ops import encode_expr, run
-from conformance.schemas import SPEC, SchemaName, schema
-from textual_catsearch import Term, parse
+from conformance.schemas import SPEC, SchemaName, rows, schema
+from textual_catsearch import Term, TextField, parse
+from textual_catsearch.schema import strings_of
 
 __all__ = ["FIXTURES", "META", "fixtures", "render_file"]
 
@@ -42,8 +43,38 @@ def _sources(name: SchemaName) -> tuple[str, ...]:
     return tuple(dict.fromkeys(pool))
 
 
+def _highlight_texts(name: SchemaName) -> dict[str, str]:
+    """For each text field, its values on every row in one line, plus spellings the folding
+    has to see through (an accent typed apart, a ligature, a sharp s, an astral character)."""
+    s = schema(name)
+    extra = " | Cafe\u0301 | ﬁle | Straße | İstanbul | Ｄｕｎｅ | 😀x"
+    return {
+        f.name: " | ".join(
+            dict.fromkeys(v for row in rows(name)[:12] for v in strings_of(f.get(row)))
+        )
+        + extra
+        for f in s.fields.values()
+        if isinstance(f, TextField)
+    }
+
+
 def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
-    for source in _sources(name):
+    texts = _highlight_texts(name)
+    for i, source in enumerate(_sources(name)):
+        for field, text in texts.items():
+            # Every query that finds something, and one in ten of the rest: what finds nothing
+            # is mostly the same answer, and each case carries the whole text.
+            if i % 10 == 0 or parse(source, schema(name)).highlights(field, text):
+                yield (
+                    "highlights",
+                    {
+                        "op": "highlights",
+                        "schema": name,
+                        "source": source,
+                        "field": field,
+                        "text": text,
+                    },
+                )
         yield "parse", {"op": "parse", "schema": name, "source": source}
         if ":" in source:  # the flag only changes what an empty `field:` value means
             yield "parse", {"op": "parse", "schema": name, "source": source, "emptyAsText": True}

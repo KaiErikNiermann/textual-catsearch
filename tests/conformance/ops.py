@@ -208,6 +208,11 @@ def _match(case: Case) -> Json:
     return [i for i, row in enumerate(rows(name)) if query.matches(row)]
 
 
+def _highlights(case: Case) -> Json:
+    query = parse(case["source"], schema(_name(case)))
+    return [list(span) for span in query.highlights(case["field"], case["text"])]
+
+
 def _render(case: Case) -> Json:
     return render(decode_expr(case["expr"]), schema(_name(case)))
 
@@ -305,6 +310,7 @@ OPS: Mapping[str, Callable[[Case], Json]] = {
     "quote": _quote,
     "suggest": _suggest,
     "correct": _correct,
+    "highlights": _highlights,
     "rank": _rank,
     "vocabulary": _vocabulary,
     "completions": _completions,

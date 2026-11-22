@@ -313,6 +313,12 @@ const OPS: Readonly<Record<string, (c: Case) => Json>> = {
   quote: (c) => quote(str(c["value"]), typeof c["extra"] === "string" ? c["extra"] : ""),
   suggest: suggestOp,
   correct: correctOp,
+  highlights: (c) => {
+    const text = str(c["text"]);
+    return parsed(c)
+      .highlights(str(c["field"]), text)
+      .map(([a, b]) => [toCodePoints(text, a), toCodePoints(text, b)]);
+  },
   rank: (c) =>
     rankValues(
       schema(c),

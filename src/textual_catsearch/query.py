@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Final
 
 from textual_catsearch.evaluate import holds
+from textual_catsearch.highlight import highlights
 from textual_catsearch.schema import Schema
 from textual_catsearch.tree import And, Expr, Term
 
@@ -123,6 +124,11 @@ class Query[Row]:
     def filter(self, rows: Iterable[Row]) -> list[Row]:
         """The rows this query keeps, in the order they came. Cheap enough per keystroke."""
         return [r for r in rows if holds(self.expr, r, self.schema)]
+
+    def highlights(self, field: str, text: str) -> tuple[tuple[int, int], ...]:
+        """The spans of ``text``, one of ``field``'s values, that this query's words match:
+        what to mark in a result (see :func:`highlight.highlights`)."""
+        return highlights(self.expr, self.schema, field, text)
 
     @property
     def terms(self) -> tuple[Term, ...]:
