@@ -238,9 +238,10 @@ export class SearchBar<Row> {
     this.#correctionButton = element("button", c.correctionText);
     this.#build(field, options);
     const chin = this.#mode === "strip" || this.#noticesOn || this.#correctionsOn;
-    // The dropdown hangs under the whole bar, chin included, so it never covers the line that
-    // says what is wrong or offers the fix.
-    host.replaceChildren(field, ...(chin ? [this.#chin] : []), ...(this.#mode === "dropdown" ? [this.#dropdown] : []));
+    // The dropdown hangs from the field: right under it, or under the chin while the chin says
+    // something (bar.css), so it never covers the line that says what is wrong or offers the fix.
+    if (this.#mode === "dropdown") field.append(this.#dropdown);
+    host.replaceChildren(field, ...(chin ? [this.#chin] : []));
     this.#listen();
     this.#draw(options.value ?? "", (options.value ?? "").length);
     this.#refresh(false);

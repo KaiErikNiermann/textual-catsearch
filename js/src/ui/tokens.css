@@ -26,6 +26,9 @@
     --_space-2: var(--cs-space-2, 0.25rem);
     --_space-3: var(--cs-space-3, 0.5rem);
     --_space-4: var(--cs-space-4, 0.75rem);
+
+    /* How far the dropdown drops past the field: bar.css sets it while the chin says something. */
+    --_drop: 0px;
     --_radius: var(--cs-radius, 0.5rem);
     --_radius-chip: var(--cs-radius-chip, 0.25rem);
     --_border: var(--cs-border-width, 1px);

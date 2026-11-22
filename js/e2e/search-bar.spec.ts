@@ -63,6 +63,27 @@ test.describe("everywhere", () => {
     await expect(bar(page).locator(".cs-connective")).toHaveText(["OR"]);
   });
 
+  test("the dropdown hangs right under the field, and under the line below it when that says something", async ({ page }) => {
+    const gap = async (): Promise<number> => {
+      const field = await bar(page).boundingBox();
+      const list = await page.getByRole("listbox", { name: "Completions" }).boundingBox();
+      return (list?.y ?? 0) - ((field?.y ?? 0) + (field?.height ?? 0));
+    };
+    const line = page.locator(".cs-chin");
+    await typeQuery(page, "genre:");
+    await expect(options(page).first()).toBeVisible();
+    await expect(page.locator(".cs-notice")).toBeHidden();
+    // Nothing to say: the list covers the empty line rather than leaving a hole above itself.
+    expect(await gap()).toBeLessThan(8);
+    await bar(page).press("ControlOrMeta+a");
+    await page.keyboard.type("year:abc kind:");
+    await expect(page.locator(".cs-notice")).toHaveText("year:abc: not a number");
+    await expect(options(page).first()).toBeVisible();
+    const lineBox = await line.boundingBox();
+    const list = await page.getByRole("listbox", { name: "Completions" }).boundingBox();
+    expect(list?.y ?? 0).toBeGreaterThanOrEqual((lineBox?.y ?? 0) + (lineBox?.height ?? 0));
+  });
+
   test("attaches a value to its key once the clause is done, as one chip", async ({ page }) => {
     await typeQuery(page, "kind:mov");
     // Still being typed: the key is a chip, the value plain text after it.

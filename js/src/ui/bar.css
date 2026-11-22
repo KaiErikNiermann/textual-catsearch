@@ -10,6 +10,16 @@
     font-family: var(--cs-font);
   }
 
+  /* The dropdown hangs from the field, right under it while the line below says nothing, and
+     below that line while it does, so it never covers a notice or a correction. */
+  .cs-field {
+    position: relative;
+  }
+
+  .cs-bar:has(.cs-chin > :not([hidden])) {
+    --_drop: calc(var(--_chin-height) + var(--_space-2));
+  }
+
   /* One line that scrolls sideways under the caret, never wraps. */
   .cs-editor {
     display: block;
@@ -107,7 +117,7 @@
 
   .cs-dropdown {
     position: absolute;
-    inset-block-start: calc(100% + var(--_space-2));
+    inset-block-start: calc(100% + var(--_space-2) + var(--_drop));
     inset-inline: 0;
     z-index: var(--_z-menu);
     display: flex;
@@ -268,6 +278,10 @@
     .cs-chin,
     .cs-correction-text {
       min-block-size: var(--_row-touch);
+    }
+
+    .cs-bar:has(.cs-chin > :not([hidden])) {
+      --_drop: calc(var(--_row-touch) + var(--_space-2));
     }
   }
 }
