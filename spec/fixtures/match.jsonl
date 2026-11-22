@@ -147,6 +147,11 @@
 {"case": {"op": "match", "schema": "catalog", "source": "tag:drama, -tag:horror"}, "expect": [4, 9, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:drama, (kind:tv)"}, "expect": [4, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": [0, 4, 6, 9, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "word"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "\"dune\""}, "expect": [1, 2]}
+{"case": {"op": "match", "schema": "catalog", "source": "\"dune\" \"arrival\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "OR \"dune\""}, "expect": [1, 2]}
+{"case": {"op": "match", "schema": "catalog", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": [5]}
 {"case": {"op": "match", "schema": "catalog", "source": "the odyssey"}, "expect": [5]}
 {"case": {"op": "match", "schema": "catalog", "source": "cast"}, "expect": []}
@@ -228,7 +233,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "actors:\"name 1, name 2\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "-tag:comedy"}, "expect": [0, 1, 2, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "   spaced   out   "}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Look"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Up"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The"}, "expect": [5, 9, 10]}
@@ -250,6 +254,13 @@
 {"case": {"op": "match", "schema": "catalog", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "The \"Burbs"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "a\"b\"c"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "abc"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "OR\"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "ORdune"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "kind:tv OR\" year:2020 \""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "OR year:2020 "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "-\"a\"b"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Sten"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Alan Ritchson, Maria Sten"}, "expect": []}
@@ -1125,6 +1136,11 @@
 {"case": {"op": "match", "schema": "units", "source": "tag:drama, -tag:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:drama, (kind:tv)"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "word"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "\"dune\" \"arrival\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "OR \"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "the odyssey"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "cast"}, "expect": []}
@@ -1206,7 +1222,6 @@
 {"case": {"op": "match", "schema": "units", "source": "actors:\"name 1, name 2\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-tag:comedy"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "   spaced   out   "}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Look"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Up"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The"}, "expect": []}
@@ -1228,6 +1243,13 @@
 {"case": {"op": "match", "schema": "units", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "The \"Burbs"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "a\"b\"c"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "abc"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "OR\"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "ORdune"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "kind:tv OR\" year:2020 \""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "OR year:2020 "}, "expect": [0, 1, 2]}
+{"case": {"op": "match", "schema": "units", "source": "-\"a\"b"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Sten"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Alan Ritchson, Maria Sten"}, "expect": []}
@@ -2095,6 +2117,11 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, -tag:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, (kind:tv)"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "word"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "\"dune\" \"arrival\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "OR \"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "the odyssey"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "cast"}, "expect": []}
@@ -2176,7 +2203,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "actors:\"name 1, name 2\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-tag:comedy"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "   spaced   out   "}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "Don't"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Look"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Up"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The"}, "expect": []}
@@ -2198,6 +2224,13 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "body horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "The \"Burbs"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "a\"b\"c"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "abc"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "OR\"dune\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "ORdune"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kind:tv OR\" year:2020 \""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "OR year:2020 "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "-\"a\"b"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "Ritchson"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Sten"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Alan Ritchson, Maria Sten"}, "expect": []}

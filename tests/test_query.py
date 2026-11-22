@@ -137,6 +137,27 @@ def test_a_doubled_quote_inside_quotes_is_the_character_itself() -> None:
     assert parse('"The ""Burbs"').terms[0].values == ('The "Burbs',)
 
 
+@pytest.mark.parametrize(
+    ("source", "word"),
+    [
+        ('a"b"c', "abc"),
+        ('OR"dune"', "ORdune"),  # a quote typed against the OR: the OR is no longer one
+        ('kind:tv OR" year:2020 "', "OR year:2020 "),  # a quote swallowing the clause after
+        ('-"a"b', "ab"),
+    ],
+)
+def test_a_word_quoted_in_part_is_one_word_and_said(source: str, word: str) -> None:
+    query = parse(source)
+    assert word in {v for t in query.terms for v in t.values}
+    assert [d.fault for d in query.diagnostics] == [Fault.PARTLY_QUOTED]
+
+
+@pytest.mark.parametrize("source", ['"dune"', '"dune" "arrival"', 'OR "dune"', "Don't"])
+def test_a_word_quoted_whole_or_not_at_all_is_no_slip(source: str) -> None:
+    faults = {d.fault for d in parse(source).diagnostics}
+    assert Fault.PARTLY_QUOTED not in faults
+
+
 # --- parsing --------------------------------------------------------------------------
 def test_bare_terms_become_the_search_text() -> None:
     q = parse("the odyssey kind:movie")

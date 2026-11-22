@@ -440,6 +440,21 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "drama", "reason": "empty-item", "start": 4}], "text": "tag:drama OR kind:tv"}}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": null}
 {"case": {"caret": 21, "op": "correct", "schema": "catalog", "source": "tag:drama, OR kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "drama", "reason": "empty-item", "start": 4}], "text": "tag:drama OR kind:tv"}}
+{"case": {"op": "correct", "schema": "catalog", "source": "word"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "word"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "word"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 16, "op": "correct", "schema": "catalog", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 22, "op": "correct", "schema": "catalog", "source": "the odyssey kind:movie"}, "expect": null}
@@ -679,9 +694,6 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "   spaced   out   "}, "expect": null}
-{"case": {"op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Look"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "Look"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "Look"}, "expect": null}
@@ -745,6 +757,27 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "The \"Burbs"}, "expect": {"changes": [{"end": 10, "insert": "\"", "reason": "unclosed-quote", "start": 10}], "text": "The \"Burbs\""}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "The \"Burbs"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "The \"Burbs"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "a\"b\"c"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "abc"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "abc"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "abc"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "OR\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "ORdune"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 23, "op": "correct", "schema": "catalog", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"op": "correct", "schema": "catalog", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "-\"a\"b"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "Ritchson"}, "expect": null}
@@ -3311,6 +3344,21 @@
 {"case": {"op": "correct", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": null}
 {"case": {"caret": 21, "op": "correct", "schema": "units", "source": "tag:drama, OR kind:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "word"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "word"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "units", "source": "word"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "units", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 16, "op": "correct", "schema": "units", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 4, "op": "correct", "schema": "units", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 9, "op": "correct", "schema": "units", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "units", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 22, "op": "correct", "schema": "units", "source": "the odyssey kind:movie"}, "expect": null}
@@ -3550,9 +3598,6 @@
 {"case": {"op": "correct", "schema": "units", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "units", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "units", "source": "   spaced   out   "}, "expect": null}
-{"case": {"op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "Look"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "Look"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "units", "source": "Look"}, "expect": null}
@@ -3616,6 +3661,27 @@
 {"case": {"op": "correct", "schema": "units", "source": "The \"Burbs"}, "expect": {"changes": [{"end": 10, "insert": "\"", "reason": "unclosed-quote", "start": 10}], "text": "The \"Burbs\""}}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "The \"Burbs"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "units", "source": "The \"Burbs"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "a\"b\"c"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "abc"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "abc"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "abc"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "units", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "units", "source": "OR\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "ORdune"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "units", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 23, "op": "correct", "schema": "units", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 13, "op": "correct", "schema": "units", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"op": "correct", "schema": "units", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "-\"a\"b"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "units", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 8, "op": "correct", "schema": "units", "source": "Ritchson"}, "expect": null}
@@ -6158,6 +6224,21 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "drama", "reason": "empty-item", "start": 4}], "text": "tag:drama OR kind:tv"}}
 {"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": null}
 {"case": {"caret": 21, "op": "correct", "schema": "dynamic", "source": "tag:drama, OR kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "drama", "reason": "empty-item", "start": 4}], "text": "tag:drama OR kind:tv"}}
+{"case": {"op": "correct", "schema": "dynamic", "source": "word"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "word"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "word"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "\"dune\""}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "dynamic", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"caret": 16, "op": "correct", "schema": "dynamic", "source": "\"dune\" \"arrival\""}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "OR \"dune\""}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " \"dune\""}}
+{"case": {"op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": null}
 {"case": {"caret": 22, "op": "correct", "schema": "dynamic", "source": "the odyssey kind:movie"}, "expect": null}
@@ -6397,9 +6478,6 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "   spaced   out   "}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "dynamic", "source": "   spaced   out   "}, "expect": null}
-{"case": {"op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "Don't"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "Look"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "Look"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "Look"}, "expect": null}
@@ -6463,6 +6541,27 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "The \"Burbs"}, "expect": {"changes": [{"end": 10, "insert": "\"", "reason": "unclosed-quote", "start": 10}], "text": "The \"Burbs\""}}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "The \"Burbs"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "The \"Burbs"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "a\"b\"c"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "a\"b\"c"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "abc"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "abc"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "abc"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "OR\"dune\""}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "dynamic", "source": "OR\"dune\""}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "ORdune"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "ORdune"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"caret": 23, "op": "correct", "schema": "dynamic", "source": "kind:tv OR\" year:2020 \""}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"caret": 13, "op": "correct", "schema": "dynamic", "source": "OR year:2020 "}, "expect": {"changes": [{"end": 2, "insert": "", "reason": "dangling-or", "start": 0}], "text": " year:2020 "}}
+{"case": {"op": "correct", "schema": "dynamic", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "-\"a\"b"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "-\"a\"b"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "Ritchson"}, "expect": null}
 {"case": {"caret": 8, "op": "correct", "schema": "dynamic", "source": "Ritchson"}, "expect": null}

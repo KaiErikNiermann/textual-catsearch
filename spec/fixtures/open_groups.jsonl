@@ -147,6 +147,11 @@
 {"case": {"op": "open_groups", "source": "tag:drama, -tag:horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, (kind:tv)"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, OR kind:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "word"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"dune\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "\"dune\" \"arrival\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "OR \"dune\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "Don't"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the odyssey kind:movie"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the odyssey"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "cast"}, "expect": 0}
@@ -228,7 +233,6 @@
 {"case": {"op": "open_groups", "source": "actors:\"name 1, name 2\""}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-tag:comedy"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "   spaced   out   "}, "expect": 0}
-{"case": {"op": "open_groups", "source": "Don't"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Look"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Up"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The"}, "expect": 0}
@@ -250,6 +254,13 @@
 {"case": {"op": "open_groups", "source": "horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "body horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "The \"Burbs"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "a\"b\"c"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "abc"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "OR\"dune\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "ORdune"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:tv OR\" year:2020 \""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "OR year:2020 "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-\"a\"b"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Ritchson"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Sten"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Alan Ritchson, Maria Sten"}, "expect": 0}

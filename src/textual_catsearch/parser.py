@@ -435,8 +435,11 @@ def _read[Row](item: Item, schema: Schema[Row], *, empty_as_text: bool) -> _Read
     if spec is None:
         # No colon is a bare word. A colon in front of something unrecognised is a colonated
         # *title* ("Andor: Season 2") far more often than it is a typo'd field, so it degrades
-        # to literal text rather than vanishing.
-        found = () if not sep else _noticed(token, Fault.UNKNOWN_FIELD, head)
+        # to literal text rather than vanishing. A bare word quoted in part (`OR"dune"`, a quote
+        # typed against a word) joins into one word, as a value does, and is reported as one.
+        found = _noticed(token, Fault.UNKNOWN_FIELD, head) if sep else ()
+        if not sep and _partly_quoted(body):
+            found = _noticed(token, Fault.PARTLY_QUOTED, body.text)
         return _Read(Term(schema.bare, (body.text,), negated=negated), found)
     return _named(token, spec, value, body.text, schema, empty_as_text, negated=negated, via=via)
 

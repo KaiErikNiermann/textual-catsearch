@@ -405,8 +405,11 @@ function read<Row>(it: Item, schema: Schema<Row>, emptyAsText: boolean): ReadCla
   const [via, spec] = sep ? stepped(head, schema) : [[], undefined];
   if (spec === undefined) {
     // A colon before something unrecognised is a colonated title ("Andor: Season 2") far more
-    // often than a typo'd field, so it degrades to literal text rather than vanishing.
-    const found = sep ? noticed(token, Fault.UNKNOWN_FIELD, head) : [];
+    // often than a typo'd field, so it degrades to literal text rather than vanishing. A bare
+    // word quoted in part (`OR"dune"`, a quote typed against a word) joins into one word, as a
+    // value does, and is reported as one.
+    let found = sep ? noticed(token, Fault.UNKNOWN_FIELD, head) : [];
+    if (!sep && partlyQuoted(body)) found = noticed(token, Fault.PARTLY_QUOTED, body.text);
     return { term: term(schema.bare, { values: [body.text], negated }), faults: found };
   }
   return named(token, spec, value, body.text, schema, emptyAsText, negated, via);

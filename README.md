@@ -75,7 +75,7 @@ A complete, runnable version is in [`examples/books.py`](examples/books.py): `po
 | `dune messiah` | bare words search the `bare` field; every word must match |
 | `author:herbert` | a field; comma-separated values are alternatives (`genre:sci-fi,fantasy`), and a space beside a comma keeps the list going (`cast:"Ada", "Grace"`) |
 | `genre:sci-fi+fantasy` | values joined by `+` must all hold: the rows tagged both, as `(genre:sci-fi) (genre:fantasy)` |
-| `author:"Le Guin"` | quotes make one value; `""` inside quotes is a literal quote |
+| `author:"Le Guin"` | quotes make one value; `""` inside quotes is a literal quote; a quote against a word joins it (`a"b c"` is `ab c`), and is reported |
 | `-genre:horror`, `!genre:horror` | negation |
 | `a OR b`, `a \| b` | alternation, binding tighter than juxtaposition: `a OR b c` is `(a OR b) c` |
 | `(…)`, `-(…)` | grouping, and negating a group |
