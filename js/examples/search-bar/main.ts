@@ -81,13 +81,20 @@ function show(query: Query<Title>): void {
     ...kept.map((t) => {
       const row = document.createElement("li");
       row.className = "result";
-      const name = document.createElement("span");
-      name.className = "result-name";
-      name.textContent = t.name;
-      const meta = document.createElement("span");
-      meta.className = "result-meta";
-      meta.textContent = [t.kind, String(t.year), ...t.genres].join(" · ");
-      row.append(name, meta);
+      // One cell per column, so every row's kind, year and genres start at the same edge.
+      const cells = [
+        ["result-name", t.name],
+        ["result-meta", t.kind],
+        ["result-meta result-year", String(t.year)],
+        // A no-break space keeps each dot with the genre before it when the column wraps.
+        ["result-meta", t.genres.join("\u{A0}· ")],
+      ].map(([className = "", text = ""]) => {
+        const cell = document.createElement("span");
+        cell.className = className;
+        cell.textContent = text;
+        return cell;
+      });
+      row.append(...cells);
       return row;
     }),
   );
