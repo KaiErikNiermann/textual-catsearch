@@ -670,13 +670,18 @@ export class SearchBar<Row> {
     this.editor.append(tail);
   }
 
+  /** `diagnostics` less what is still being typed at `caret`; nobody types in a bar without focus. */
+  #settled(diagnostics: readonly Diagnostic[], text: string, caret: number): Diagnostic[] {
+    return settled(diagnostics, this.#focused() ? caret : text.length + 1, text.length, text);
+  }
+
   /** Redraw the text as pieces and put the caret back at `caret`. `typing` says the caret is
    * where someone is typing, so the clause there stays open. */
   #draw(text: string, caret: number, typing = false): void {
     const query = parse(text, this.#schema);
-    // Nobody is typing: a caret past the end, so nothing counts as still being typed.
-    const at = typing ? caret : text.length + 1;
-    const marks = this.#draws.diagnostics ? settled(query.diagnostics, at, text.length, text) : [];
+    // Marked by the same rule as the line under the bar, so the two never disagree: a key just
+    // taken from the list (`genre:`) waits for its value in both.
+    const marks = this.#draws.diagnostics ? this.#settled(query.diagnostics, text, caret) : [];
     const pieces = paint(text, this.#schema, { diagnostics: query.diagnostics, editing: typing ? caret : null, marks: marks.map((d) => [d.start, d.end] as const) });
     this.editor.replaceChildren(...pieces.map((piece) => this.#node(piece)));
     this.#paintGhost();
@@ -769,7 +774,7 @@ export class SearchBar<Row> {
   /** What the bar marks: the parse's diagnostics, less what is still being typed. */
   get diagnostics(): Diagnostic[] {
     const text = this.text;
-    return settled(parse(text, this.#schema).diagnostics, this.#focused() ? this.#caret() : text.length + 1, text.length, text);
+    return this.#settled(parse(text, this.#schema).diagnostics, text, this.#caret());
   }
 
   /** The completions on offer (or being walked by Tab), and which is highlighted. */

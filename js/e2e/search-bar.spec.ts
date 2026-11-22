@@ -280,6 +280,19 @@ test.describe("the theme toggle", () => {
 
 // Desktop projects only (see playwright.config.ts): phones have no Tab key.
 test.describe("with a keyboard", { tag: "@keyboard" }, () => {
+  test("a key taken from the list waits for its value: neither marked nor named", async ({ page }) => {
+    await typeQuery(page, "genr");
+    await page.keyboard.press("Enter");
+    await expect(bar(page)).toHaveText("genre:");
+    await expect(labels(page).first()).toHaveText("drama");
+    await expect(bar(page).locator(".cs-mark")).toHaveCount(0);
+    await expect(page.locator(".cs-notice")).toBeHidden();
+    // Left empty, it is a slip: marked and named, together.
+    await page.locator(".title").click();
+    await expect(bar(page).locator(".cs-mark")).toHaveText(["genre:"]);
+    await expect(page.locator(".cs-notice")).toContainText("nothing to match on");
+  });
+
   test("Tab takes the highlighted completion, Tab again walks, Shift+Tab walks back", async ({ page }) => {
     await typeQuery(page, "kind:");
     await expect(labels(page)).toHaveText(["movie", "tv", "game"]);
