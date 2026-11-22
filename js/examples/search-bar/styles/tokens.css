@@ -25,6 +25,7 @@
   --size-menu: 20rem;
   --size-gutter: 1rem;
   --size-legend: 6.5rem;
+  --size-tree-max: 20rem;
   --tracking-caps: 0.06em;
 
   /* The page column: its measure, or the viewport less a gutter each side. */

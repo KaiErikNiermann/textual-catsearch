@@ -190,6 +190,20 @@ test.describe("everywhere", () => {
     await expect(page.locator(".result .cs-match")).toHaveCount(0);
   });
 
+  test("the syntax tree panel starts closed, and open, follows the query", async ({ page }) => {
+    const outline = page.getByLabel("Syntax tree outline");
+    await expect(outline).toBeHidden();
+    await typeQuery(page, "-kind:game");
+    await page.getByText("Syntax tree").click();
+    await expect(outline).toHaveText('and\n└─ term kind "game" negated');
+    await page.keyboard.press("End");
+    await bar(page).click();
+    await page.keyboard.type(" year:>2020");
+    await expect(outline).toHaveText('and\n├─ term kind "game" negated\n└─ term year ">2020" [2021, ∞)');
+    await page.getByText("As JSON").click();
+    await expect(page.getByLabel("Syntax tree as JSON")).toContainText('"field": "year"');
+  });
+
   test("filters the results as you type", async ({ page }) => {
     await typeQuery(page, "kind:game");
     await expect(page.locator("#count")).toHaveText(`5 of ${TOTAL}`);

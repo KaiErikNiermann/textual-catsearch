@@ -90,19 +90,20 @@
     background: var(--hover);
   }
 
-  /* The features panel: one group per line, a quiet label, then its switches. */
-  .features {
+  /* A collapsed panel under a quiet summary: the features, the syntax tree. */
+  .panel {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
   }
 
-  .features-summary {
+  .panel-summary {
     color: var(--ink-secondary);
     font-size: var(--text-small);
     cursor: pointer;
   }
 
+  /* The features: one group per line, a quiet label, then its switches. */
   .features-form {
     display: flex;
     flex-direction: column;
@@ -139,6 +140,20 @@
     font-size: var(--text-small);
     white-space: nowrap;
     cursor: pointer;
+  }
+
+  /* Monospace, so the outline's branches line up; set close, so they nearly join. A long line
+     scrolls rather than wraps, and a long tree (the JSON) scrolls past a screenful. */
+  .tree {
+    overflow: auto;
+    max-block-size: var(--size-tree-max);
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-hairline) solid var(--line);
+    border-radius: var(--radius-field);
+    background: var(--surface-sunken);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: var(--leading-tight);
   }
 
   /* Name, kind, year, genres: columns the rows share through subgrid, so each row's parts line up

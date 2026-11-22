@@ -39,8 +39,8 @@
         <button type="button" class="example" data-example='cast:"chalamet" dune'>cast:"chalamet" dune</button>
       </div>
 
-      <details class="features">
-        <summary class="features-summary">Features</summary>
+      <details class="panel">
+        <summary class="panel-summary">Features</summary>
         <form id="features" class="features-form">
           <div class="feature-group" role="radiogroup" aria-labelledby="features-completions">
             <span id="features-completions" class="feature-legend">Completions</span>
@@ -76,6 +76,16 @@
             </div>
           </div>
         </form>
+      </details>
+
+      <!-- The parsed query, for anyone debugging one: the outline to read, the JSON to keep. -->
+      <details id="inspect" class="panel">
+        <summary class="panel-summary">Syntax tree</summary>
+        <pre id="tree" class="tree" aria-label="Syntax tree outline"></pre>
+        <details class="panel">
+          <summary class="panel-summary">As JSON</summary>
+          <pre id="tree-json" class="tree" aria-label="Syntax tree as JSON"></pre>
+        </details>
       </details>
 
       <ol id="results" class="results"></ol>

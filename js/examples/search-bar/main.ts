@@ -1,6 +1,6 @@
 /** The example page: a media catalogue searched through the bar. */
 
-import { Schema, enumField, flagField, numberField, textField } from "../../src/index.ts";
+import { Schema, enumField, flagField, numberField, outline, textField, toJson } from "../../src/index.ts";
 import type { Query } from "../../src/index.ts";
 import { SearchBar, highlighted } from "../../src/ui/index.ts";
 import type { CompletionsMode, SearchBarOptions } from "../../src/ui/index.ts";
@@ -73,6 +73,19 @@ function element(id: string): HTMLElement {
 
 const results = element("results");
 const count = element("count");
+const inspect = element("inspect");
+const tree = element("tree");
+const treeJson = element("tree-json");
+
+/** The syntax tree panel, drawn only while it is open: closed, it costs nothing per keystroke. */
+const drawTree = (query: Query<Title>): void => {
+  if (!(inspect instanceof HTMLDetailsElement) || !inspect.open) return;
+  tree.textContent = outline(query.expr);
+  treeJson.textContent = JSON.stringify(toJson(query.expr), undefined, 2);
+};
+
+/** The query last shown, for the syntax tree panel to draw when it opens. */
+const latest: { query: Query<Title> | undefined } = { query: undefined };
 
 /** A cell of a result row: its text, and the parts the query found marked when that is on. */
 function cell(className: string, nodes: readonly (Node | string)[]): HTMLSpanElement {
@@ -83,6 +96,8 @@ function cell(className: string, nodes: readonly (Node | string)[]): HTMLSpanEle
 }
 
 function show(query: Query<Title>): void {
+  latest.query = query;
+  drawTree(query);
   const kept = query.filter(TITLES);
   count.textContent = `${kept.length} of ${TITLES.length}`;
   const marks = new FormData(element("features") as HTMLFormElement).has("matches");
@@ -104,6 +119,10 @@ function show(query: Query<Title>): void {
     }),
   );
 }
+
+inspect.addEventListener("toggle", () => {
+  if (latest.query !== undefined) drawTree(latest.query);
+});
 
 const toggle = element("theme");
 if (toggle instanceof HTMLButtonElement) themeToggle(toggle);
