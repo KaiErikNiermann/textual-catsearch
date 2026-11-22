@@ -32,7 +32,8 @@
     },
     "./ui/style.css": "./dist/ui/style.css",
     "./ui/tokens.css": "./dist/ui/tokens.css",
-    "./ui/bar.css": "./dist/ui/bar.css"
+    "./ui/bar.css": "./dist/ui/bar.css",
+    "./ui/match.css": "./dist/ui/match.css"
   },
   "files": [
     "dist"

@@ -1,7 +1,8 @@
 /*
- * The search bar's default look, all of it in the `catsearch` cascade layer: any unlayered rule of
+ * The search bar's default look, and the mark on a result's matched text, all of it in the `catsearch` cascade layer: any unlayered rule of
  * the page wins over it without a fight. Override values through `--cs-*` (tokens.css lists
  * them), or leave this file out and style the class names yourself.
  */
 @import "./tokens.css";
 @import "./bar.css";
+@import "./match.css";

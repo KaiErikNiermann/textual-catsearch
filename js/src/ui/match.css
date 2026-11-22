@@ -1,0 +1,9 @@
+/* A result's text where the query's words were found: `highlighted()` puts each find in a
+   `<mark class="cs-match">`. Results sit outside the bar, so the mark carries its own tokens. */
+@layer catsearch {
+  .cs-match {
+    border-radius: var(--_match-radius);
+    background: var(--_match);
+    color: var(--_match-ink);
+  }
+}

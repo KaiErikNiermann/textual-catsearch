@@ -113,3 +113,4 @@ Exported from `catsearch/ui`, which needs a DOM; the guide is [Web search bar](.
 | `paint`, `Piece`, `ValuePart`, `PaintOptions` | (none) | `paint(text, schema, { diagnostics?, editing?, marks? }): Piece[]`: what the bar draws, without a DOM |
 | `settled` | `widgets.search_bar.settled` | `settled(diagnostics, caret, typed)`: the diagnostics that are not just the text still being typed |
 | `typedValue` | (internal) | what has been typed of the value at the end of a token |
+| `highlighted` | (Rich's `Text.stylize`) | `highlighted(text, spans, className = "cs-match"): Node[]`: `text` with each span in a `<mark>`, for a result row |

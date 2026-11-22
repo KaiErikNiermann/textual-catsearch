@@ -59,4 +59,11 @@
     --_correction-change: var(--cs-correction-change, light-dark(#fbe7b5, #4a3a17));
     --_shadow: var(--cs-shadow, 0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080));
   }
+
+  /* The mark on a result's text (match.css): outside the bar, so its tokens are its own. */
+  .cs-match {
+    --_match: var(--cs-match, light-dark(#fde7a6, #4d4016));
+    --_match-ink: var(--cs-match-ink, light-dark(#1d1f23, #f3f4f6));
+    --_match-radius: var(--cs-match-radius, 0.125rem);
+  }
 }

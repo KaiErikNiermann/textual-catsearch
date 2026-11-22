@@ -98,6 +98,26 @@ The line under the bar names the diagnostic under the caret, else every distinct
 
 With `corrections` on, the line under the bar offers the query with its slips fixed, from `correct` in `catsearch`, and marks what would change: `gnere:dramma` offers `genre:drama`. It fixes a key or a value one or two keystrokes from one the schema takes (values from what completion offers for the field, so a value that matches nothing on offer is the signal), and each reported slip with an obvious fix: an unquoted reserved character, an empty item, a partly quoted value, `none+x`, an open quote or bracket, a stray `)`, a dangling `OR`. A `,` and `+` mixed in one list gets no offer, since which grouping was meant is a guess. Click or tap it to take it, or press Tab when nothing is typed at the caret (where the completions would only be every field name) or nothing is on offer; once something is typed, Tab completes it as before. In the strip, the offer takes the line before every field name, as on the Textual hint line. While you type, the clause under the caret, and an open quote, bracket, `OR` or list just before the caret, are left alone until they are done. The offer takes the notice's place on the line, and the notice becomes its tooltip. The dropdown hangs right under the field while that line is empty, and below the line while it says something, so it never covers a notice or an offer.
 
+## Marking results
+
+`Query.highlights(field, text)` says where in a result the query's words were found, so `out` can mark the **Out** of *Outer Wilds*. `text` is one of the field's values for a row, as you show it; the spans are what the query's text clauses on that field match, found the way the filter finds them (`cafe` marks `Café`, `ss` marks `ß`), and only from clauses that ask for something to be there: `-out` marks nothing. `highlighted(text, spans)` from `catsearch/ui` turns them into nodes, each find in a `<mark class="cs-match">`:
+
+```ts
+import { highlighted } from "catsearch/ui";
+
+onQuery: (query) => {
+  list.replaceChildren(
+    ...query.filter(books).map((b) => {
+      const row = document.createElement("li");
+      row.append(...highlighted(b.title, query.highlights("title", b.title)));
+      return row;
+    }),
+  );
+},
+```
+
+Only text fields are marked: an enum, number or flag clause matches a whole value, which you know how to show. The mark's look is `--cs-match`, `--cs-match-ink` and `--cs-match-radius` (in `style.css`, or `match.css` alone); the demo's results mark the title and genres, with a switch under Features.
+
 ## Category tabs
 
 A tab bar over the results (All, Read, Unread) is an edit to the query, so pressing a tab shows its syntax in the bar.
@@ -180,6 +200,7 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 | `--cs-free`, `--cs-free-ink` | `light-dark(#eef6f1, #1f2c25)`, `light-dark(#1d4d33, #b8e3c8)` |
 | `--cs-mark`, `--cs-notice` | `light-dark(#b45309, #f2c27a)`, `light-dark(#7a4b00, #f2c27a)` |
 | `--cs-correction`, `--cs-correction-change` | `light-dark(#2847b8, #a9b8ff)`: the offered query; `light-dark(#fbe7b5, #4a3a17)`: behind each change |
+| `--cs-match`, `--cs-match-ink`, `--cs-match-radius` | `light-dark(#fde7a6, #4d4016)`, `light-dark(#1d1f23, #f3f4f6)`, `0.125rem`: the mark `highlighted()` puts on a result's matched text, set on the mark or any ancestor |
 | `--cs-hover`, `--cs-selected` | `light-dark(#eef0f4, #2b2d32)`, `light-dark(#e2e7fb, #333a5c)` |
 | `--cs-shadow` | `0 0.5rem 1.5rem light-dark(#1d1f2329, #00000080)` |
 

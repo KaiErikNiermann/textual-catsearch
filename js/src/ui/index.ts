@@ -11,5 +11,6 @@
 
 export { DEFAULT_CLASSES, SearchBar } from "./search-bar.ts";
 export type { CompletionsMode, Highlight, SearchBarClasses, SearchBarOptions } from "./search-bar.ts";
+export { highlighted } from "./highlight.ts";
 export { paint, settled, typedValue } from "./paint.ts";
 export type { PaintOptions, Piece, ValuePart } from "./paint.ts";

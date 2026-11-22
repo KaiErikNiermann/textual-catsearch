@@ -180,6 +180,16 @@ test.describe("everywhere", () => {
     await expect(page.getByRole("listbox", { name: "Completions" })).toBeHidden();
   });
 
+  test("marks where each result matched the words searched for, until switched off", async ({ page }) => {
+    await typeQuery(page, "genre:myst out");
+    await expect(page.locator(".result-name")).toHaveText(["Outer Wilds"]);
+    await expect(page.locator(".result .cs-match")).toHaveText(["Out", "myst"]);
+    await page.getByText("Features").click();
+    await page.getByLabel("Matches").uncheck();
+    await expect(page.locator(".result-name")).toHaveText(["Outer Wilds"]);
+    await expect(page.locator(".result .cs-match")).toHaveCount(0);
+  });
+
   test("filters the results as you type", async ({ page }) => {
     await typeQuery(page, "kind:game");
     await expect(page.locator("#count")).toHaveText(`5 of ${TOTAL}`);

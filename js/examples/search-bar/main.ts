@@ -2,7 +2,7 @@
 
 import { Schema, enumField, flagField, numberField, textField } from "../../src/index.ts";
 import type { Query } from "../../src/index.ts";
-import { SearchBar } from "../../src/ui/index.ts";
+import { SearchBar, highlighted } from "../../src/ui/index.ts";
 import type { CompletionsMode, SearchBarOptions } from "../../src/ui/index.ts";
 import { themeToggle } from "./theme.ts";
 import "./styles/index.css";
@@ -74,27 +74,32 @@ function element(id: string): HTMLElement {
 const results = element("results");
 const count = element("count");
 
+/** A cell of a result row: its text, and the parts the query found marked when that is on. */
+function cell(className: string, nodes: readonly (Node | string)[]): HTMLSpanElement {
+  const span = document.createElement("span");
+  span.className = className;
+  span.append(...nodes);
+  return span;
+}
+
 function show(query: Query<Title>): void {
   const kept = query.filter(TITLES);
   count.textContent = `${kept.length} of ${TITLES.length}`;
+  const marks = new FormData(element("features") as HTMLFormElement).has("matches");
+  const marked = (field: string, text: string): (Node | string)[] => (marks ? highlighted(text, query.highlights(field, text)) : [text]);
   results.replaceChildren(
     ...kept.map((t) => {
       const row = document.createElement("li");
       row.className = "result";
-      // One cell per column, so every row's kind, year and genres start at the same edge.
-      const cells = [
-        ["result-name", t.name],
-        ["result-meta", t.kind],
-        ["result-meta result-year", String(t.year)],
-        // A no-break space keeps each dot with the genre before it when the column wraps.
-        ["result-meta", t.genres.join("\u{A0}· ")],
-      ].map(([className = "", text = ""]) => {
-        const cell = document.createElement("span");
-        cell.className = className;
-        cell.textContent = text;
-        return cell;
-      });
-      row.append(...cells);
+      // One cell per column, so every row's kind, year and genres start at the same edge. A
+      // no-break space keeps each dot with the genre before it when the column wraps.
+      const genres = t.genres.flatMap((g, i) => [...(i > 0 ? ["\u{A0}· "] : []), ...marked("genre", g)]);
+      row.append(
+        cell("result-name", marked("title", t.name)),
+        cell("result-meta", [t.kind]),
+        cell("result-meta result-year", [String(t.year)]),
+        cell("result-meta", genres),
+      );
       return row;
     }),
   );
