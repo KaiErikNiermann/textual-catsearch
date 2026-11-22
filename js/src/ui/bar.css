@@ -70,6 +70,19 @@
     color: var(--_ink);
   }
 
+  /* An excluded clause (`-genre:drama`): the same chip, its sign inside, tinted and dashed. */
+  .cs-term[data-excluded] {
+    border-style: dashed;
+    border-color: var(--_excluded-line);
+    background: var(--_excluded);
+  }
+
+  .cs-term-sign {
+    padding-inline-end: var(--_space-1);
+    color: var(--_excluded-ink);
+    font-weight: var(--_weight-strong);
+  }
+
   .cs-term-key {
     color: var(--_chip-ink);
     font-family: var(--_font-mono);

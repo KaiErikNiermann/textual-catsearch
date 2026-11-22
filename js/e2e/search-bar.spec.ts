@@ -27,6 +27,10 @@ function toggle(page: Page): Locator {
   return page.getByRole("button", { name: /Switch to (light|dark) theme/u });
 }
 
+function backgroundOf(el: Element): string {
+  return getComputedStyle(el).backgroundColor;
+}
+
 async function background(page: Page): Promise<string> {
   return page.locator("body").evaluate((el) => getComputedStyle(el).backgroundColor);
 }
@@ -61,6 +65,16 @@ test.describe("everywhere", () => {
     await typeQuery(page, "(kind:tv OR -genre:drama)");
     await expect(bar(page).locator(".cs-term-key, .cs-key")).toHaveText(["kind:", "genre:"]);
     await expect(bar(page).locator(".cs-connective")).toHaveText(["OR"]);
+  });
+
+  test("draws an excluded clause as one chip, its sign inside; a sign before a bracket stays apart", async ({ page }) => {
+    await typeQuery(page, "-is:watched !genre:drama -(kind:tv) ");
+    const excluded = bar(page).locator(".cs-term[data-excluded]");
+    await expect(excluded).toHaveText(["-is:watched", "!genre:drama"]);
+    await expect(excluded.locator(".cs-term-sign")).toHaveText(["-", "!"]);
+    await expect(bar(page).locator(".cs-term:not([data-excluded])")).toHaveText(["kind:tv"]);
+    await expect(bar(page).locator(".cs-sign")).toHaveText(["-"]);
+    expect(await excluded.first().evaluate(backgroundOf)).not.toBe(await bar(page).locator(".cs-term:not([data-excluded])").evaluate(backgroundOf));
   });
 
   test("the dropdown hangs right under the field, and under the line below it when that says something", async ({ page }) => {

@@ -58,6 +58,7 @@ export interface SearchBarClasses {
   readonly key: string;
   readonly term: string;
   readonly termKey: string;
+  readonly termSign: string;
   readonly value: string;
   readonly separator: string;
   readonly connective: string;
@@ -86,6 +87,7 @@ export const DEFAULT_CLASSES: SearchBarClasses = {
   key: "cs-key",
   term: "cs-term",
   termKey: "cs-term-key",
+  termSign: "cs-term-sign",
   value: "cs-value",
   separator: "cs-separator",
   connective: "cs-connective",
@@ -692,14 +694,27 @@ export class SearchBar<Row> {
   #node(piece: Piece): Node {
     const c = this.#classes;
     if (piece.kind === "term") {
-      const key = piece.text.slice(0, piece.key);
+      const sign = piece.text.slice(0, piece.sign);
+      const key = piece.text.slice(piece.sign, piece.key);
       if (!this.#draws.terms) {
-        // Drawn as it would be while typed: the key (if keys are drawn), then the value as text.
+        // Drawn as it would be while typed: the sign, the key (if keys are drawn), then the value.
         const fragment = document.createDocumentFragment();
-        fragment.append(this.#node({ kind: "key", text: key, start: piece.start, end: piece.start + piece.key, marked: false }), piece.text.slice(piece.key));
+        const at = piece.start + piece.sign;
+        fragment.append(
+          this.#node({ kind: "sign", text: sign, start: piece.start, end: at, marked: false }),
+          this.#node({ kind: "key", text: key, start: at, end: piece.start + piece.key, marked: false }),
+          piece.text.slice(piece.key),
+        );
         return fragment;
       }
       const span = element("span", c.term);
+      // An excluded clause: its sign sits inside the chip, which draws as excluded.
+      if (sign !== "") {
+        span.dataset["excluded"] = "";
+        const signSpan = element("span", c.termSign);
+        signSpan.textContent = sign;
+        span.append(signSpan);
+      }
       const keySpan = element("span", c.termKey);
       keySpan.textContent = key;
       const parts = piece.values.map((part) => {
@@ -720,6 +735,7 @@ export class SearchBar<Row> {
       sign: h.grouping ? c.sign : null,
     };
     const className = [classOf[piece.kind], piece.marked ? c.mark : null].filter((x) => x !== null).join(" ");
+    if (piece.text === "") return document.createTextNode("");
     if (className === "") return document.createTextNode(piece.text);
     const span = element("span", className);
     span.textContent = piece.text;

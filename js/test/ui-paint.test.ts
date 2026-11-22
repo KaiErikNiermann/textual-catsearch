@@ -64,20 +64,32 @@ describe("paint", () => {
     expect(drawn("genre:drama, ", 13)).toEqual(["key:genre:", "plain:drama,", "plain: "]);
   });
 
-  it("draws brackets, signs and connectives apart from the terms they hold", () => {
-    expect(drawn("(kind:tv OR -genre:drama) !is:watched")).toEqual([
+  it("draws brackets and connectives apart from the terms they hold, and a clause's sign in its chip", () => {
+    expect(drawn("(kind:tv OR -genre:drama) !is:watched -(kind:tv)")).toEqual([
       "group:(",
       "term:kind:tv",
       "plain: ",
       "connective:OR",
       "plain: ",
-      "sign:-",
-      "term:genre:drama",
+      "term:-genre:drama",
       "group:)",
       "plain: ",
-      "sign:!",
-      "term:is:watched",
+      "term:!is:watched",
+      "plain: ",
+      "sign:-",
+      "group:(",
+      "term:kind:tv",
+      "group:)",
     ]);
+  });
+
+  it("says how long a term's sign is, and where its key ends counting the sign", () => {
+    const [term] = paint("-genre:drama", CATALOG);
+    expect(term?.kind === "term" ? [term.start, term.sign, term.text.slice(term.sign, term.key)] : []).toEqual([0, 1, "genre:"]);
+  });
+
+  it("keeps a sign apart while its clause is still being typed", () => {
+    expect(drawn("-genre:dra", 10)).toEqual(["sign:-", "key:genre:", "plain:dra"]);
   });
 
   it("draws the bare field's own key as a key", () => {
@@ -152,7 +164,9 @@ describe("a list draws as one chip however it is written", () => {
     const clause = `genre:${first}${before}${sep}${after}${second}`;
     const text = `${open}${clause}${close} dune`;
     const terms = paint(text, CATALOG).filter((p) => p.kind === "term");
-    expect(terms.map((t) => t.text)).toEqual([clause]);
+    // A sign right before the clause is drawn in its chip; one before a bracket is not.
+    const sign = open === "-" ? "-" : "";
+    expect(terms.map((t) => t.text)).toEqual([`${sign}${clause}`]);
     const [term] = terms;
     expect(term?.kind === "term" ? term.values : []).toEqual([
       { kind: "value", text: first },

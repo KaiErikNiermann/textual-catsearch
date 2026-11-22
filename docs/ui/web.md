@@ -62,7 +62,7 @@ Only `schema` is required.
 | `keys` | on | a known key (`kind:`) as a code chip while its value is typed |
 | `terms` | on | a key and its finished value as one chip: `kind:movie`, and a whole list, `genre:drama, comedy` or `genre:drama+comedy`, with its values and separators apart inside it |
 | `connectives` | on | `OR` and `\|` |
-| `grouping` | on | group brackets and the `-` or `!` that negates |
+| `grouping` | on | group brackets, and the `-` or `!` that negates a group; a sign right before a clause is drawn inside that clause's chip, which is tinted and dashed as excluded |
 | `freeText` | off | the words searched as text, including a key the schema does not know (`nope:x`) |
 | `diagnostics` | on | a wavy underline under what the parser found fault with |
 
@@ -149,7 +149,7 @@ Every value comes from a `--cs-*` custom property, set on the bar or on any ance
 }
 ```
 
-To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`: any of `root`, `field`, `editor`, `dropdown`, `option`, `optionLabel`, `optionDetail`, `chin`, `strip`, `counter`, `notice`, `key`, `term`, `termKey`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost`, `correction`, `correctionText`, `correctionChange`. `DEFAULT_CLASSES` has the defaults. State is in attributes the bar keeps anyway: `aria-selected="true"` on the highlighted option, `data-kind` (`field` or `value`) on each option, `data-completions` on the host, `data-ghost` on the preview.
+To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`: any of `root`, `field`, `editor`, `dropdown`, `option`, `optionLabel`, `optionDetail`, `chin`, `strip`, `counter`, `notice`, `key`, `term`, `termKey`, `termSign`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost`, `correction`, `correctionText`, `correctionChange`. `DEFAULT_CLASSES` has the defaults. State is in attributes the bar keeps anyway: `aria-selected="true"` on the highlighted option, `data-kind` (`field` or `value`) on each option, `data-completions` on the host, `data-ghost` on the preview, `data-excluded` on the chip of an excluded clause (`-genre:drama`).
 
 | Property | Default |
 | --- | --- |
@@ -174,6 +174,7 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 | `--cs-ink`, `--cs-ink-secondary` | `light-dark(#1d1f23, #e6e7ea)`, `light-dark(#5b606b, #a3a7b0)` |
 | `--cs-line`, `--cs-focus` | `light-dark(#d9dce1, #3a3c42)`, `light-dark(#3b5bdb, #8ea2ff)` |
 | `--cs-chip`, `--cs-chip-ink`, `--cs-term-line` | `light-dark(#e7eaf6, #2f3346)`, `light-dark(#28388a, #c5cffd)`, `light-dark(#c9d0ee, #474d6b)` |
+| `--cs-excluded`, `--cs-excluded-line`, `--cs-excluded-ink` | `light-dark(#fbecee, #3a2429)`, `light-dark(#e3b4bb, #6e3d47)`, `light-dark(#a1262f, #ff9b9b)`: the chip of an excluded clause (`-genre:drama`), its dashed border and its sign |
 | `--cs-connective`, `--cs-group` | `light-dark(#8a4b00, #ffb86b)`, `light-dark(#5b606b, #a3a7b0)` |
 | `--cs-free`, `--cs-free-ink` | `light-dark(#eef6f1, #1f2c25)`, `light-dark(#1d4d33, #b8e3c8)` |
 | `--cs-mark`, `--cs-notice` | `light-dark(#b45309, #f2c27a)`, `light-dark(#7a4b00, #f2c27a)` |
@@ -183,4 +184,4 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 
 ## Drawing it yourself
 
-The drawing is worked out without the DOM, so a framework component can render the same thing its own way. `paint(text, schema, { editing, marks })` returns the text as a list of pieces (`term`, `key`, `free`, `connective`, `group`, `sign`, `plain`), in order and covering every character; `settled(diagnostics, caret, typed)` is the rule for which diagnostics to mark; `typedValue(token)` is what has been typed of the value at the end of a token, empty when a preview should not show.
+The drawing is worked out without the DOM, so a framework component can render the same thing its own way. `paint(text, schema, { editing, marks })` returns the text as a list of pieces (`term`, `key`, `free`, `connective`, `group`, `sign`, `plain`), in order and covering every character. A `term` piece says how long its sign is (`sign`, 1 for `-genre:drama`) and where its key ends (`key`, counted from the start of its text); `settled(diagnostics, caret, typed)` is the rule for which diagnostics to mark; `typedValue(token)` is what has been typed of the value at the end of a token, empty when a preview should not show.

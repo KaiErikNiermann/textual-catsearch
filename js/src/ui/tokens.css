@@ -45,6 +45,9 @@
     --_term-line: var(--cs-term-line, light-dark(#c9d0ee, #474d6b));
     --_connective: var(--cs-connective, light-dark(#8a4b00, #ffb86b));
     --_group: var(--cs-group, light-dark(#5b606b, #a3a7b0));
+    --_excluded: var(--cs-excluded, light-dark(#fbecee, #3a2429));
+    --_excluded-line: var(--cs-excluded-line, light-dark(#e3b4bb, #6e3d47));
+    --_excluded-ink: var(--cs-excluded-ink, light-dark(#a1262f, #ff9b9b));
     --_free: var(--cs-free, light-dark(#eef6f1, #1f2c25));
     --_free-ink: var(--cs-free-ink, light-dark(#1d4d33, #b8e3c8));
     --_mark: var(--cs-mark, light-dark(#b45309, #f2c27a));

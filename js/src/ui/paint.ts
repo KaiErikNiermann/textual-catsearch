@@ -21,7 +21,9 @@ export interface ValuePart {
  * One run of the text, `[start, end)` in UTF-16 code units, in order and covering all of it.
  *
  * - `term`: a key with its value attached (`kind:movie`, `genre:drama, comedy`), drawn as one
- *   chip as Discord draws `from: user`; `key` is the length of its key part, `values` the value
+ *   chip as Discord draws `from: user`; `sign` is the length of a `-` or `!` written right
+ *   before it (`-genre:drama` is one chip, drawn as excluded), `key` where its key part ends,
+ *   counted from the start of `text` and so including the sign, `values` the value
  *   cut at its commas.
  * - `key`: a field key whose value is still being typed, or that the parser found fault with.
  * - `free`: words searched as text, including a key the schema does not know (`nope:x`).
@@ -46,6 +48,7 @@ export type Piece =
       readonly start: number;
       readonly end: number;
       readonly marked: false;
+      readonly sign: number;
       readonly key: number;
       readonly values: readonly ValuePart[];
     };
@@ -230,8 +233,14 @@ class Painter<Row> {
     if (key < 0) {
       this.#push("free", valueEnd);
     } else if (this.#attaches(start, end, body + key, valueEnd)) {
-      const text = this.#text.slice(body, valueEnd);
-      this.#out.push({ kind: "term", text, start: body, end: valueEnd, marked: false, key, values: valueParts(text.slice(key), seps ?? ",") });
+      // The signs right before the clause belong to its chip: `-genre:drama` is one thing, the
+      // clause excluded. A sign before a bracket (`-(…)`) stays a sign of its own.
+      let from = body;
+      while (from > start && "-!".includes(this.#text.charAt(from - 1))) from--;
+      while (this.#out.at(-1)?.kind === "sign" && (this.#out.at(-1)?.start ?? -1) >= from) this.#out.pop();
+      const sign = body - from;
+      const text = this.#text.slice(from, valueEnd);
+      this.#out.push({ kind: "term", text, start: from, end: valueEnd, marked: false, sign, key: sign + key, values: valueParts(text.slice(sign + key), seps ?? ",") });
       this.#at = valueEnd;
     } else {
       this.#push("key", body + key);
