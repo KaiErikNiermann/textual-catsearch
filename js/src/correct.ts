@@ -9,7 +9,7 @@
 
 import { QUOTE, activeSpan, lex, separated } from "./lexer.ts";
 import { normalizeQuotes, parse, stepped } from "./parser.ts";
-import { Fault, NOTHING } from "./query.ts";
+import { Fault, NOTHING, OR_WORDS } from "./query.ts";
 import { quote, valuesOf } from "./render.ts";
 import { Vocabulary, unquoted } from "./schema.ts";
 import type { Field, Schema, VocabEntry } from "./schema.ts";
@@ -126,6 +126,17 @@ export function nearest(word: string, candidates: readonly VocabEntry[]): string
   return best?.value ?? null;
 }
 
+/**
+ * `OR"dune"` read as one word, `ORdune`: a quote typed against the `OR` before it. The space it
+ * was missing makes the `OR` an alternative again.
+ */
+function spacedOr(at: number, clause: string, faults: Set<Fault>): Change[] {
+  const joined = [...OR_WORDS].find((w) => clause.startsWith(w + QUOTE));
+  return joined === undefined || !faults.has(Fault.PARTLY_QUOTED)
+    ? []
+    : [{ start: at + joined.length, end: at + joined.length, insert: " ", reason: Fault.PARTLY_QUOTED }];
+}
+
 /** How long the run of group openers leading a token is (`(`, `-(`, `!(`), and how many. */
 function leads(raw: string): readonly [number, number] {
   let i = 0;
@@ -188,7 +199,7 @@ class Reader<Row> {
     const clause = raw.slice(lead, end);
     const sign = clause.startsWith("-") || clause.startsWith("!") ? 1 : 0;
     const colon = separated(clause, ":")[0]?.[1] ?? clause.length;
-    if (colon >= clause.length) return [];
+    if (colon >= clause.length) return spacedOr(at + lead, clause, faults); // a bare word: nothing to be near
     const head = clause.slice(sign, colon);
     const start = at + lead;
     const out: Change[] = [];

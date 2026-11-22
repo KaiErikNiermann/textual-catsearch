@@ -49,6 +49,9 @@ VOCAB = Vocabulary(
         ("genre:a,,b", "genre:a,b", ["empty-item"]),
         ("genre:horror, kind:tv", "genre:horror kind:tv", ["empty-item"]),
         ('genre:a"b"c', "genre:abc", ["partly-quoted"]),
+        ('kind:tv OR"dune"', 'kind:tv OR "dune"', ["partly-quoted"]),  # the space the OR lost
+        ('kind:tv |"dune"', 'kind:tv | "dune"', ["partly-quoted"]),
+        ('(dune OR"arrival")', '(dune OR "arrival")', ["partly-quoted"]),
         ("genre:none+horror", "genre:none,horror", ["none-and-value"]),
         ('cast:"Zen', 'cast:"Zen"', ["unclosed-quote"]),
         ("(kind:tv", "(kind:tv)", ["unclosed-group"]),
@@ -72,6 +75,7 @@ def test_the_offer_for_a_slip(source: str, text: str, reasons: list[str]) -> Non
         "genre:horror",
         "genre:hor",  # a prefix of horror: it matches, so it is no slip
         "genre:xyzzy",  # nothing near: no guess
+        'a"b"c',  # a word quoted in part is said, but which split was meant is a guess
         "kind:tv year:2020..2026",
         "genre:a,b+c",  # which grouping was meant is a guess
         "titel",  # a bare word is a title search, never a key

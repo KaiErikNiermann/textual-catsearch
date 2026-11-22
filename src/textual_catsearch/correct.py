@@ -9,7 +9,7 @@ meant:
 * a value that matches nothing on offer but is near something that does (``genre:horor`` →
   ``horror``), from the values completion offers for the field;
 * each reported slip with an obvious fix: a reserved character quoted, an empty item dropped,
-  a partly quoted value joined, ``none+x`` written ``none,x``, an open quote or group closed, a
+  a partly quoted value joined, ``OR"x"`` spaced to ``OR "x"``, ``none+x`` written ``none,x``, an open quote or group closed, a
   stray ``)`` or a dangling ``OR`` dropped.
 
 A ``,`` and ``+`` mixed in one list gets no correction: which grouping was meant is a guess.
@@ -30,7 +30,7 @@ from textual_catsearch.parser import (
     parse,
     stepped,
 )
-from textual_catsearch.query import NOTHING, Fault
+from textual_catsearch.query import NOTHING, OR_WORDS, Fault
 from textual_catsearch.render import quote, values_of
 from textual_catsearch.schema import (
     EnumField,
@@ -224,7 +224,7 @@ class _Reader[Row]:
         sign = 1 if clause[:1] in ("-", "!") else 0
         colon = separated(clause, ":")[0][1]
         if colon >= len(clause):
-            return []  # a bare word: nothing here to be near
+            return _spaced_or(at + lead, clause, faults)  # a bare word: nothing to be near
         head = clause[sign:colon]
         start = at + lead
         out: list[Change] = []
@@ -285,6 +285,15 @@ class _Reader[Row]:
                 left = lo + len(segment) - len(segment.lstrip())
                 out.append(Change(at + left, at + left + len(core), quote(best, extra), "value"))
         return out
+
+
+def _spaced_or(at: int, clause: str, faults: set[Fault]) -> list[Change]:
+    """``OR"dune"`` read as one word, ``ORdune``: a quote typed against the ``OR`` before it.
+    The space it was missing makes the ``OR`` an alternative again."""
+    joined = next((w for w in OR_WORDS if clause.startswith(w + QUOTE)), None)
+    if Fault.PARTLY_QUOTED not in faults or joined is None:
+        return []
+    return [Change(at + len(joined), at + len(joined), " ", Fault.PARTLY_QUOTED)]
 
 
 def _leads(raw: str) -> tuple[int, int]:
