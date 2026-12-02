@@ -18,3 +18,5 @@ js/examples/search-bar/dist/
 docs/_build/
 .playwright-mcp/
 docs/_static/vendor/
+/backlog/
+CLAUDE.md
