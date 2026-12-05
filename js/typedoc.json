@@ -1,0 +1,48 @@
+{
+  // The TypeScript API reference: Markdown for the Sphinx site (docs/reference/typescript.md
+  // includes it), written by `make -C docs api`. Every exported name gets a page entry by
+  // construction; the validation below fails the build on an export without a doc comment.
+  "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "entryPoints": ["src/index.ts", "src/ui/index.ts"],
+  "tsconfig": "tsconfig.json",
+  // typedoc-myst.ts turns the anchors into MyST targets, so the links resolve in Sphinx.
+  "plugin": ["typedoc-plugin-markdown", "./scripts/typedoc-myst.ts"],
+  "out": "../docs/reference/typescript",
+  "outputFileStrategy": "modules",
+  "readme": "none",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "hideGenerator": true,
+  "disableSources": true,
+  "useCodeBlocks": true,
+  "useCustomAnchors": true,
+  "customAnchorsFormat": "curlyBrace",
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "table",
+  "classPropertiesFormat": "table",
+  "typeAliasPropertiesFormat": "table",
+  "typeDeclarationFormat": "table",
+  "enumMembersFormat": "table",
+  // The sections of the pages, set by `@group` on each export.
+  "groupOrder": [
+    "Parsing and matching",
+    "Schema and fields",
+    "Rendering and text",
+    "Completion",
+    "Editing queries",
+    "Query trees",
+    "Lexing",
+    "Did you mean",
+    "Search bar",
+    "Drawing",
+    "*"
+  ],
+  "excludePrivate": true,
+  "excludeInternal": true,
+  "validation": { "notExported": true, "invalidLink": true, "notDocumented": true },
+  // Plain properties are shown in a table with their types; most (`lo`, `kind`) say all there is.
+  "requiredToBeDocumented": ["Enum", "Variable", "Function", "Class", "Interface", "Method", "Accessor", "TypeAlias"],
+  // The `spec` of the field builders: the field's own interface, `name` and the accessor required.
+  "intentionallyNotExported": ["Options"],
+  "treatWarningsAsErrors": true
+}

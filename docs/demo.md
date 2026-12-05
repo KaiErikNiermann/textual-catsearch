@@ -6,7 +6,7 @@ A search bar over a small media catalogue, built on the TypeScript package. Type
 - On a phone, tap a completion.
 - Try a range (`year:2015..2020`), a negation (`-is:watched`), alternatives (`genre:drama, comedy`) or a group (`(kind:tv OR kind:game) is:favourite`).
 - Open Features under the examples to switch to the strip, turn on the preview, or change what is drawn.
-- Open Syntax tree to see what the query parsed to, as an outline and as JSON (`outline` and `toJson` in the [API](reference/typescript.md#query-trees)).
+- Open Syntax tree to see what the query parsed to, as an outline and as JSON (`outline` and `toJson` in the [API](reference/typescript/catsearch.md#query-trees)).
 
 ```{raw} html
 <iframe class="cs-demo" src="search-bar/index.html" title="catsearch search bar demo"></iframe>

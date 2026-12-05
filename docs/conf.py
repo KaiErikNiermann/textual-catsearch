@@ -35,7 +35,8 @@ extensions = [
 ]
 
 myst_enable_extensions = ["colon_fence", "deflist", "fieldlist"]
-# Anchors for h1-h3, so in-page `](#section)` links resolve.
+# Anchors for h1-h3, so in-page `](#section)` links resolve. The TypeDoc pages carry their own
+# targets (js/scripts/typedoc-myst.ts).
 myst_heading_anchors = 3
 
 autodoc_member_order = "bysource"
@@ -58,7 +59,8 @@ intersphinx_disabled_reftypes = ["*"]
 nitpicky = False
 
 templates_path = ["_templates"]
-exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
+# TypeDoc writes an index of the two modules; reference/typescript.md lists them instead.
+exclude_patterns = ["_build", "Thumbs.db", ".DS_Store", "reference/typescript/README.md"]
 source_suffix = {".md": "markdown", ".rst": "restructuredtext"}
 
 html_theme = "furo"

@@ -18,5 +18,6 @@ js/examples/search-bar/dist/
 docs/_build/
 .playwright-mcp/
 docs/_static/vendor/
+docs/reference/typescript/
 /backlog/
 CLAUDE.md

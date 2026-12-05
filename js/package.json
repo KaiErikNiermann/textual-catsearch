@@ -44,7 +44,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/",
     "typecheck": "tsc --noEmit",
-    "lint": "eslint . && stylelint 'examples/**/styles/*.css' 'src/ui/*.css' && pnpm lint:docs",
+    "lint": "eslint . && stylelint 'examples/**/styles/*.css' 'src/ui/*.css' && pnpm lint:docs && pnpm lint:api",
     "test": "vitest run",
     "bench": "node bench/catsearch.bench.ts",
     "size": "node scripts/size.ts",
@@ -52,6 +52,7 @@
     "example:build": "vite build examples/search-bar",
     "e2e": "playwright test",
     "oracle": "node test/harness/oracle.ts",
+    "lint:api": "typedoc --emit none",
     "lint:docs": "node scripts/lint-docs.ts && stylelint --config ../docs/.stylelintrc.json '../docs/_static/css/*.css'"
   },
   "devDependencies": {
@@ -75,6 +76,8 @@
     "tailwind-csstree": "^0.4.2",
     "tailwindcss": "^4.3.5",
     "tinybench": "^6.2.3",
+    "typedoc": "0.28.20",
+    "typedoc-plugin-markdown": "4.14.1",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.72.1",
     "vite": "^8.3.7",

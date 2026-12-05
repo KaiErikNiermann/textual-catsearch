@@ -1,4 +1,5 @@
-# Build the docs (Sphinx + Furo) with the web demo inside them, and publish to GitHub Pages.
+# Build the docs (Sphinx + Furo, with the TypeScript API from TypeDoc) with the web demo inside
+# them, and publish to GitHub Pages.
 # The demo is the Vite build of js/examples/search-bar, written to search-bar/ in the site so the
 # demo page can embed it from the same origin.
 name: pages
@@ -12,6 +13,8 @@ on:
       - "js/src/**"
       - "js/examples/**"
       - "js/package.json"
+      - "js/typedoc.json"
+      - "js/scripts/typedoc-myst.ts"
       - "js/pnpm-lock.yaml"
       - "README.md"
       - "pyproject.toml"
