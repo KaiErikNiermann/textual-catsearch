@@ -16,10 +16,18 @@ import type { Field, Schema, VocabEntry } from "./schema.ts";
 import { fold } from "./text.ts";
 import { casefold, compareCodePoints, lstrip, strip, stripChars } from "./unicode.ts";
 
-/** Why a change is offered: a near-miss `field` or `value`, or the fault it fixes. */
+/**
+ * Why a change is offered: a near-miss `field` or `value`, or the fault it fixes.
+ *
+ * @group Did you mean
+ */
 export type Reason = "field" | "value" | Fault;
 
-/** Replace `[start, end)` of the text as typed with `insert`. */
+/**
+ * Replace `[start, end)` of the text as typed with `insert`.
+ *
+ * @group Did you mean
+ */
 export interface Change {
   readonly start: number;
   readonly end: number;
@@ -27,7 +35,11 @@ export interface Change {
   readonly reason: Reason;
 }
 
-/** The corrected query, the changes that make it in order, and where each landed in `text`. */
+/**
+ * The corrected query, the changes that make it in order, and where each landed in `text`.
+ *
+ * @group Did you mean
+ */
 export interface Correction {
   readonly text: string;
   readonly changes: readonly Change[];
@@ -42,6 +54,8 @@ const KEY = /^\w[\w-]*$/u;
  * someone is typing, for a bar: a change in the clause under it waits until the clause is done,
  * and so does the close of something still open only spaces before a caret at the end
  * (`kind:tv OR `, `genre:a, `, `(kind:tv`). A finished clause's own fix shows at once.
+ *
+ * @group Did you mean
  */
 export function correct<Row>(
   source: string,

@@ -5,6 +5,8 @@
  *
  * The TypeScript port of the `textual-catsearch` Python package, held to the same answers by
  * the shared spec under `spec/`. Offsets are UTF-16 code units, as the DOM counts them.
+ *
+ * @module catsearch
  */
 
 export { apply, rankValues, suggest } from "./complete.ts";

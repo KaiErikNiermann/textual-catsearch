@@ -12,12 +12,19 @@ import type { Expr, NumRange, Term } from "./tree.ts";
 /**
  * A bound is a number, or a string where JSON has no number to write: `took:>1e999` is open
  * above infinity, and NaN is no number at all.
+ *
+ * @group Query trees
  */
 export type JsonBound = number | "inf" | "-inf" | "nan" | null;
 
 // Type aliases, not interfaces: an alias is assignable to a general JSON type (`{ [key: string]:
 // Json }`), and an interface, having no index signature, is not.
 /* eslint-disable @typescript-eslint/consistent-type-definitions */
+/**
+ * A `NumRange` as JSON.
+ *
+ * @group Query trees
+ */
 export type JsonRange = {
   lo: JsonBound;
   hi: JsonBound;
@@ -25,6 +32,11 @@ export type JsonRange = {
   hiStrict: boolean;
 };
 
+/**
+ * A `Term` as JSON: every field is written, defaults included.
+ *
+ * @group Query trees
+ */
 export type JsonTerm = {
   kind: "term";
   field: string;
@@ -36,11 +48,21 @@ export type JsonTerm = {
   every: boolean;
 };
 
+/**
+ * An `And` or an `Or` as JSON.
+ *
+ * @group Query trees
+ */
 export type JsonGroup = {
   kind: "and" | "or";
   parts: JsonExpr[];
 };
 
+/**
+ * A `Not` as JSON.
+ *
+ * @group Query trees
+ */
 export type JsonNot = {
   kind: "not";
   inner: JsonExpr;
@@ -48,6 +70,11 @@ export type JsonNot = {
 
 /* eslint-enable @typescript-eslint/consistent-type-definitions */
 
+/**
+ * A query tree as JSON, the same in both packages (Python's `JsonExpr`).
+ *
+ * @group Query trees
+ */
 export type JsonExpr = JsonTerm | JsonGroup | JsonNot;
 
 // --- to JSON --------------------------------------------------------------------------------
@@ -66,6 +93,8 @@ function bound(n: number | null): JsonBound {
  *
  * `JSON.stringify` writes it; `fromJson` reads it back to an equal tree, here or in the Python
  * package. An infinite or NaN bound is written as `"inf"`, `"-inf"` or `"nan"`.
+ *
+ * @group Query trees
  */
 export function toJson(expr: Expr): JsonExpr {
   switch (expr.kind) {
@@ -180,6 +209,8 @@ function read(data: unknown, where: string): Expr {
  * A term needs its `kind` and `field`; whatever else it leaves out takes its default (no values,
  * no ranges, every flag off), so a tree written by hand stays short. Throws a `TypeError` naming
  * the first place the data is not a tree.
+ *
+ * @group Query trees
  */
 export function fromJson(data: unknown): Expr {
   return read(data, "expr");
@@ -252,6 +283,8 @@ function drawn(expr: Expr, lead: string, out: string[]): void {
  *
  * The same tree gives the same text in both packages. It is for people: to keep a tree or read
  * one back, use `toJson`.
+ *
+ * @group Query trees
  */
 export function outline(expr: Expr): string {
   const out = [line(expr)];

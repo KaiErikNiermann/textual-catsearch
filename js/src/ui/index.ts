@@ -7,6 +7,8 @@
  *
  * new SearchBar(document.querySelector("#search")!, { schema, vocabulary, onQuery: (q) => show(q.filter(rows)) });
  * ```
+ *
+ * @module catsearch/ui
  */
 
 export { DEFAULT_CLASSES, SearchBar } from "./search-bar.ts";

@@ -8,6 +8,11 @@
 
 import { isSpace, lstrip, lstripChars, rstrip, rstripChars } from "./unicode.ts";
 
+/**
+ * The one quote character the language reads.
+ *
+ * @group Lexing
+ */
 export const QUOTE = '"';
 
 /** What an unquoted value may be spelled with; everything else belongs to the grammar. */
@@ -17,7 +22,11 @@ export function isWordChar(ch: string): boolean {
   return WORD_CHARS.test(ch);
 }
 
-/** One run of a token's text, and whether it was written inside quotes. */
+/**
+ * One run of a token's text, and whether it was written inside quotes.
+ *
+ * @group Lexing
+ */
 export type Run = readonly [text: string, quoted: boolean];
 
 /**
@@ -25,6 +34,8 @@ export type Run = readonly [text: string, quoted: boolean];
  *
  * Every place that looks for a separator looks only at the free runs, so a comma, colon or
  * bracket inside quotes is just a character.
+ *
+ * @group Lexing
  */
 export class Guarded {
   static readonly EMPTY = new Guarded([]);
@@ -35,6 +46,7 @@ export class Guarded {
     this.runs = runs;
   }
 
+  /** All of the text, quoted runs and free alike, without the quotes. */
   get text(): string {
     return this.runs.map(([text]) => text).join("");
   }
@@ -160,7 +172,11 @@ export class Guarded {
   }
 }
 
-/** One lexed token plus its source span `[start, end)`. */
+/**
+ * One lexed token plus its source span `[start, end)`.
+ *
+ * @group Lexing
+ */
 export interface Token {
   readonly body: Guarded;
   readonly start: number;
@@ -172,7 +188,11 @@ export function tokenText(token: Token): string {
   return token.body.text;
 }
 
-/** Split a query into tokens. Never throws. */
+/**
+ * Split a query into tokens. Never throws.
+ *
+ * @group Lexing
+ */
 export function lex(source: string): Token[] {
   const tokens: Token[] = [];
   const n = source.length;
@@ -268,7 +288,11 @@ function scan(source: string, from: number): readonly [Guarded, number] {
   return [new Guarded(runs), i];
 }
 
-/** The `[start, end)` spans of `text` between its unquoted separators; each character of `sep` is one. */
+/**
+ * The `[start, end)` spans of `text` between its unquoted separators; each character of `sep` is one.
+ *
+ * @group Lexing
+ */
 export function separated(text: string, sep: string): (readonly [number, number])[] {
   const spans: (readonly [number, number])[] = [];
   let start = 0;
@@ -290,6 +314,8 @@ export function separated(text: string, sep: string): (readonly [number, number]
  *
  * Whitespace after a list's trailing comma (`genre:drama, |`) is still inside the clause: what
  * is typed there joins the list, so the span runs from the clause to the cursor.
+ *
+ * @group Lexing
  */
 export function activeSpan(source: string, cursor: number): readonly [number, number] {
   const c = Math.max(0, Math.min(cursor, source.length));

@@ -29,7 +29,11 @@ function here(t: Term, field: string): boolean {
   return t.field === field && !t.negated && t.via.length === 0;
 }
 
-/** The value the query pins `field` to, or `undefined`. Only the conjunctive core counts. */
+/**
+ * The value the query pins `field` to, or `undefined`. Only the conjunctive core counts.
+ *
+ * @group Editing queries
+ */
 export function pinned<Row>(query: Query<Row>, field: string, among?: Iterable<string>): string | undefined {
   const isCategory = category(among);
   for (const part of topLevel(query.expr)) {
@@ -43,6 +47,11 @@ export function pinned<Row>(query: Query<Row>, field: string, among?: Iterable<s
   return undefined;
 }
 
+/**
+ * Options of `withTerm` and `without`: Python's `among=`.
+ *
+ * @group Editing queries
+ */
 export interface AmongOptions {
   /** Restrict to these values (the tabs); other values in the same clause ride along. */
   readonly among?: Iterable<string>;
@@ -50,7 +59,10 @@ export interface AmongOptions {
 
 /** The query rewritten so `pin` pins its field, every other clause left intact. Source text.
  * Values of the replaced clause that are not categories ride along with `pin`, and so does its
- * `none`, which is never a category (as `without` keeps it). */
+ * `none`, which is never a category (as `without` keeps it).
+ *
+ * @group Editing queries
+ */
 export function withTerm<Row>(query: Query<Row>, pin: Term, options: AmongOptions = {}): string {
   const isCategory = category(options.among);
   const others: string[] = [];
@@ -73,7 +85,11 @@ export function withTerm<Row>(query: Query<Row>, pin: Term, options: AmongOption
   return render(and([{ ...pin, values, absent, every }, ...kept]), query.schema);
 }
 
-/** The query with no pin on `field` (the "all" tab), every other clause left intact. */
+/**
+ * The query with no pin on `field` (the "all" tab), every other clause left intact.
+ *
+ * @group Editing queries
+ */
 export function without<Row>(query: Query<Row>, field: string, options: AmongOptions = {}): string {
   const isCategory = category(options.among);
   const kept: Expr[] = [];

@@ -13,6 +13,8 @@ import { compareCodePoints, countChar, lstrip, lstripChars, partition, rpartitio
  * `field:` (or a relation into `relation.`), a `value` suggestion fills in what follows the
  * colon. Only a value completion is worth previewing: it narrows the results rather than
  * emptying them.
+ *
+ * @group Completion
  */
 export interface Suggestion {
   readonly insert: string;
@@ -23,12 +25,20 @@ export interface Suggestion {
   readonly kind: "field" | "value";
 }
 
-/** `source` with `suggestion` spliced over the token it was derived from. */
+/**
+ * `source` with `suggestion` spliced over the token it was derived from.
+ *
+ * @group Completion
+ */
 export function apply(source: string, suggestion: Suggestion): string {
   return source.slice(0, suggestion.start) + suggestion.insert + source.slice(suggestion.end);
 }
 
-/** The completable `[value, detail]` pairs for one field, best match first. */
+/**
+ * The completable `[value, detail]` pairs for one field, best match first.
+ *
+ * @group Completion
+ */
 export function rankValues<Row>(
   schema: Schema<Row>,
   field: string,
@@ -61,13 +71,23 @@ interface Slot {
   readonly caret: number;
 }
 
+/**
+ * The keyword arguments of Python's `suggest`.
+ *
+ * @group Completion
+ */
 export interface SuggestOptions {
+  /** How many suggestions at most. */
   readonly limit?: number;
   /** Which field and relation names are offered (default: all). Values are unaffected. */
   readonly fields?: Iterable<string> | null;
 }
 
-/** Completions for the token under the cursor: field names, then values for that field. */
+/**
+ * Completions for the token under the cursor: field names, then values for that field.
+ *
+ * @group Completion
+ */
 export function suggest<Row>(
   source: string,
   cursor: number,

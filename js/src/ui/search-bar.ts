@@ -23,10 +23,18 @@ import { term } from "../tree.ts";
 import { paint, settled, typedValue } from "./paint.ts";
 import type { Piece } from "./paint.ts";
 
-/** Where the completions are shown: a list under the bar, a one-line strip, or nowhere. */
+/**
+ * Where the completions are shown: a list under the bar, a one-line strip, or nowhere.
+ *
+ * @group Search bar
+ */
 export type CompletionsMode = "dropdown" | "strip" | "none";
 
-/** What the bar draws in the text. Each is a switch; all but `freeText` are on by default. */
+/**
+ * What the bar draws in the text. Each is a switch; all but `freeText` are on by default.
+ *
+ * @group Search bar
+ */
 export interface Highlight {
   /** A known field key (`kind:`) as a code chip while its value is being typed. */
   readonly keys?: boolean;
@@ -42,7 +50,11 @@ export interface Highlight {
   readonly diagnostics?: boolean;
 }
 
-/** The class names the bar puts on what it builds. Pass your own to style it without the stylesheet. */
+/**
+ * The class names the bar puts on what it builds. Pass your own to style it without the stylesheet.
+ *
+ * @group Search bar
+ */
 export interface SearchBarClasses {
   readonly root: string;
   readonly field: string;
@@ -72,6 +84,11 @@ export interface SearchBarClasses {
   readonly correctionChange: string;
 }
 
+/**
+ * The class names the bar uses unless given others: `cs-*`, which `catsearch/ui/style.css` styles.
+ *
+ * @group Search bar
+ */
 export const DEFAULT_CLASSES: SearchBarClasses = {
   root: "cs-bar",
   field: "cs-field",
@@ -101,12 +118,19 @@ export const DEFAULT_CLASSES: SearchBarClasses = {
   correctionChange: "cs-correction-change",
 };
 
+/**
+ * What `new SearchBar(host, options)` takes; only `schema` is required.
+ *
+ * @group Search bar
+ */
 export interface SearchBarOptions<Row> {
+  /** The fields the query may name. */
   readonly schema: Schema<Row>;
   /** The values on offer, usually `schema.vocabulary(rows)`; settable later as `bar.vocabulary`. */
   readonly vocabulary?: Vocabulary;
   /** The text to start with. */
   readonly value?: string;
+  /** The input's placeholder text. */
   readonly placeholder?: string;
   /** The bar's accessible name. Default "Search". */
   readonly label?: string;
@@ -172,6 +196,13 @@ function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: strin
   return el;
 }
 
+/**
+ * A Discord-style search bar, built into `host`: field keys drawn as chips while you type,
+ * completions in a dropdown or a strip, an optional preview of the leading completion, and the
+ * parser's notices. `onQuery` hears every change of the query.
+ *
+ * @group Search bar
+ */
 export class SearchBar<Row> {
   readonly #schema: Schema<Row>;
   readonly #classes: SearchBarClasses;
@@ -799,6 +830,7 @@ export class SearchBar<Row> {
     return this.#options;
   }
 
+  /** The values on offer. */
   get vocabulary(): Vocabulary {
     return this.#vocabulary;
   }
@@ -836,6 +868,7 @@ export class SearchBar<Row> {
     this.set(rewritten === "" ? "" : `${rewritten} `);
   }
 
+  /** Put the keyboard focus in the bar. */
   focus(): void {
     this.editor.focus();
   }

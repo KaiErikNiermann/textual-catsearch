@@ -6,7 +6,11 @@ import { fold } from "./text.ts";
 import { rangeContains } from "./tree.ts";
 import type { Expr, NumRange, Term } from "./tree.ts";
 
-/** Does an expression hold for this row? Structural recursion over the tree. */
+/**
+ * Does an expression hold for this row? Structural recursion over the tree.
+ *
+ * @group Parsing and matching
+ */
 export function holds<Row>(expr: Expr, row: Row, schema: Schema<Row>): boolean {
   switch (expr.kind) {
     case "term": {

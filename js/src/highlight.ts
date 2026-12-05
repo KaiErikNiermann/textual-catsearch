@@ -16,6 +16,8 @@ import type { Expr } from "./tree.ts";
  *
  * Spans are `[start, end)` UTF-16 offsets into `text`, sorted, overlaps merged. Text fields only:
  * an enum, number or flag clause matches a whole value, which the app knows how to mark.
+ *
+ * @group Parsing and matching
  */
 export function highlights<Row>(expr: Expr, schema: Schema<Row>, field: string, text: string): (readonly [number, number])[] {
   const spec = schema.field(field);

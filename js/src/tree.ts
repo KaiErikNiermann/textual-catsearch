@@ -6,6 +6,8 @@
  * Inclusive, unless a bound is marked strict. Integer fields never need that (`>2020` is
  * `>=2021`), but a field with a unit parser reads real quantities, where `took:>5m` must keep
  * 300.5 seconds.
+ *
+ * @group Query trees
  */
 export interface NumRange {
   readonly lo: number | null;
@@ -14,7 +16,11 @@ export interface NumRange {
   readonly hiStrict: boolean;
 }
 
-/** One clause. `values` are OR-ed, or with `every` AND-ed; `negated` inverts it all. */
+/**
+ * One clause. `values` are OR-ed, or with `every` AND-ed; `negated` inverts it all.
+ *
+ * @group Query trees
+ */
 export interface Term {
   readonly kind: "term";
   readonly field: string;
@@ -32,27 +38,48 @@ export interface Term {
   readonly every: boolean;
 }
 
-/** Every part holds. The shape of a whole query; an empty one matches everything. */
+/**
+ * Every part holds. The shape of a whole query; an empty one matches everything.
+ *
+ * @group Query trees
+ */
 export interface And {
   readonly kind: "and";
   readonly parts: readonly Expr[];
 }
 
-/** Any part holds. Binds tighter than juxtaposition, so `a OR b c` is `(a OR b) and c`. */
+/**
+ * Any part holds. Binds tighter than juxtaposition, so `a OR b c` is `(a OR b) and c`.
+ *
+ * @group Query trees
+ */
 export interface Or {
   readonly kind: "or";
   readonly parts: readonly Expr[];
 }
 
 /** The inner expression does not hold. Only ever wraps a group: a negated clause is a
- * `Term` with `negated` set, which `neg` is the one place to decide. */
+ * `Term` with `negated` set, which `neg` is the one place to decide.
+ *
+ * @group Query trees
+ */
 export interface Not {
   readonly kind: "not";
   readonly inner: Expr;
 }
 
+/**
+ * A query tree: a clause, or a group of them, or a negation.
+ *
+ * @group Query trees
+ */
 export type Expr = Term | And | Or | Not;
 
+/**
+ * A `NumRange`; an end left out is open.
+ *
+ * @group Query trees
+ */
 export function numRange(range: Partial<NumRange> = {}): NumRange {
   return {
     lo: range.lo ?? null,
@@ -62,7 +89,11 @@ export function numRange(range: Partial<NumRange> = {}): NumRange {
   };
 }
 
-/** Is `n` in the window? Never for NaN. */
+/**
+ * Is `n` in the window? Never for NaN.
+ *
+ * @group Query trees
+ */
 export function rangeContains(range: NumRange, n: number): boolean {
   if (Number.isNaN(n)) return false;
   const { lo, hi } = range;
@@ -71,6 +102,11 @@ export function rangeContains(range: NumRange, n: number): boolean {
   return above && below;
 }
 
+/**
+ * A clause on `field`; what is left out takes its default (no values, not negated).
+ *
+ * @group Query trees
+ */
 export function term(field: string, rest: Partial<Omit<Term, "kind" | "field">> = {}): Term {
   return {
     kind: "term",
@@ -84,19 +120,38 @@ export function term(field: string, rest: Partial<Omit<Term, "kind" | "field">> 
   };
 }
 
+/**
+ * Every part holds. With no parts, the query that matches everything.
+ *
+ * @group Query trees
+ */
 export function and(parts: readonly Expr[] = []): And {
   return { kind: "and", parts };
 }
 
+/**
+ * At least one part holds.
+ *
+ * @group Query trees
+ */
 export function or(parts: readonly Expr[] = []): Or {
   return { kind: "or", parts };
 }
 
+/**
+ * `inner` does not hold: a negated group, `-(a OR b)`.
+ *
+ * @group Query trees
+ */
 export function not(inner: Expr): Not {
   return { kind: "not", inner };
 }
 
-/** `expr`, negated, in normal form. */
+/**
+ * `expr`, negated, in normal form.
+ *
+ * @group Query trees
+ */
 export function neg(expr: Expr): Expr {
   switch (expr.kind) {
     case "term": {
@@ -126,7 +181,11 @@ function sameParts(a: readonly Expr[], b: readonly Expr[]): boolean {
   });
 }
 
-/** Structural equality: what Python's dataclass `==` is for the tree. */
+/**
+ * Structural equality: what Python's dataclass `==` is for the tree.
+ *
+ * @group Query trees
+ */
 export function exprEquals(a: Expr, b: Expr): boolean {
   switch (a.kind) {
     case "term": {

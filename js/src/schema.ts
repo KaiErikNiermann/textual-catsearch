@@ -22,23 +22,43 @@
 import { fold } from "./text.ts";
 import { compareCodePoints, strip } from "./unicode.ts";
 
-/** What a string accessor may hand back: one value, several, or nothing. */
+/**
+ * What a string accessor may hand back: one value, several, or nothing.
+ *
+ * @group Schema and fields
+ */
 export type Strings = string | Iterable<string> | null | undefined;
 
-/** What a numeric accessor may hand back: one value, several, or nothing. */
+/**
+ * What a numeric accessor may hand back: one value, several, or nothing.
+ *
+ * @group Schema and fields
+ */
 export type Numbers = number | Iterable<number> | null | undefined;
 
-/** A number field's reader for values with units: a number, a half-open span, or `null`. */
+/**
+ * A number field's reader for values with units: a number, a half-open span, or `null`.
+ *
+ * @group Schema and fields
+ */
 export type Unit = (text: string) => number | readonly [number, number] | null | undefined;
 
-/** An accessor's answer as non-empty strings. A lone string is one value, not characters. */
+/**
+ * An accessor's answer as non-empty strings. A lone string is one value, not characters.
+ *
+ * @group Schema and fields
+ */
 export function stringsOf(value: Strings): string[] {
   if (value === null || value === undefined) return [];
   if (typeof value === "string") return value ? [value] : [];
   return [...value].filter((v) => v.length > 0);
 }
 
-/** An accessor's answer as numbers. */
+/**
+ * An accessor's answer as numbers.
+ *
+ * @group Schema and fields
+ */
 export function numbersOf(value: Numbers): number[] {
   if (value === null || value === undefined) return [];
   if (typeof value === "number") return [value];
@@ -46,20 +66,37 @@ export function numbersOf(value: Numbers): number[] {
 }
 
 // --- completion vocabulary ---------------------------------------------------------------
-/** One completable value, with how many rows use it (drives ranking). */
+/**
+ * One completable value, with how many rows use it (drives ranking).
+ *
+ * @group Schema and fields
+ */
 export interface VocabEntry {
   readonly value: string;
   readonly uses: number;
 }
 
+/**
+ * A `VocabEntry`; `uses` defaults to 0.
+ *
+ * @group Schema and fields
+ */
 export function vocabEntry(value: string, uses = 0): VocabEntry {
   return { value, uses };
 }
 
-/** `[value, detail]` pairs a field completes to. */
+/**
+ * `[value, detail]` pairs a field completes to.
+ *
+ * @group Schema and fields
+ */
 export type Completions = readonly (readonly [VocabEntry, string])[];
 
-/** Completable values per field, keyed by canonical field name. */
+/**
+ * Completable values per field, keyed by canonical field name.
+ *
+ * @group Schema and fields
+ */
 export class Vocabulary {
   readonly entries: ReadonlyMap<string, readonly VocabEntry[]>;
   /** For a `dynamic` schema: the data's keys, offered as field names after the declared ones. */
@@ -73,6 +110,7 @@ export class Vocabulary {
     this.keys = keys;
   }
 
+  /** The values known for `field` (a canonical name), or none. */
   of(field: string): readonly VocabEntry[] {
     return this.entries.get(field) ?? [];
   }
@@ -128,41 +166,67 @@ interface Named {
   readonly detail: string;
 }
 
-/** Case- and accent-insensitive substring match against the strings `get` returns. */
+/**
+ * Case- and accent-insensitive substring match against the strings `get` returns.
+ *
+ * @group Schema and fields
+ */
 export interface TextField<Row> extends Named {
   readonly kind: "text";
+  /** The row's values for this field: one, an iterable of them, or nothing. */
   readonly get: (row: Row) => Strings;
   readonly choices: readonly string[];
   readonly complete: boolean;
 }
 
-/** Case- and accent-insensitive equality. `normalize` maps the query's values (synonyms). */
+/**
+ * Case- and accent-insensitive equality. `normalize` maps the query's values (synonyms).
+ *
+ * @group Schema and fields
+ */
 export interface EnumField<Row> extends Named {
   readonly kind: "enum";
+  /** The row's values for this field: one, an iterable of them, or nothing. */
   readonly get: (row: Row) => Strings;
   readonly choices: readonly string[];
   readonly complete: boolean;
+  /** Maps a value as typed to the one it stands for (a synonym), or `null` for none. */
   readonly normalize: ((value: string) => string) | null;
 }
 
-/** Range containment: `2026`, `2020..2026`, `..2026`, `>=2026`, `<2030`; `parse` reads units. */
+/**
+ * Range containment: `2026`, `2020..2026`, `..2026`, `>=2026`, `<2030`; `parse` reads units.
+ *
+ * @group Schema and fields
+ */
 export interface NumberField<Row> extends Named {
   readonly kind: "number";
+  /** The row's values for this field: one, an iterable of them, or nothing. */
   readonly get: (row: Row) => Numbers;
   readonly parse: Unit | null;
   /** Punctuation `parse` reads beyond the range operators (`:` for a time of day). */
   readonly unquoted: string;
 }
 
-/** Named predicates: `is:read` holds when `flags.read(row)` does. */
+/**
+ * Named predicates: `is:read` holds when `flags.read(row)` does.
+ *
+ * @group Schema and fields
+ */
 export interface FlagField<Row> extends Named {
   readonly kind: "flag";
+  /** Each flag's name (`read` in `is:read`) and whether a row has it. */
   readonly flags: ReadonlyMap<string, (row: Row) => boolean>;
 }
 
-/** The escape hatch: `test(row, value)` decides, one query value at a time. */
+/**
+ * The escape hatch: `test(row, value)` decides, one query value at a time.
+ *
+ * @group Schema and fields
+ */
 export interface CustomField<Row> extends Named {
   readonly kind: "custom";
+  /** Does `row` match one query value? */
   readonly test: (row: Row, value: string) => boolean;
   readonly choices: readonly string[];
   /** Answers `field:none`; without it `field:none` matches nothing. */
@@ -174,28 +238,58 @@ export interface CustomField<Row> extends Named {
   readonly every: boolean;
 }
 
+/**
+ * Any of the five field kinds, told apart by `kind`.
+ *
+ * @group Schema and fields
+ */
 export type Field<Row> = TextField<Row> | EnumField<Row> | NumberField<Row> | FlagField<Row> | CustomField<Row>;
 
-/** An edge a query may follow before asking: `parent.year:<2020`. */
+/**
+ * An edge a query may follow before asking: `parent.year:<2020`.
+ *
+ * @group Schema and fields
+ */
 export interface Relation<Row> extends Named {
   readonly kind: "relation";
+  /** The rows this one reaches through the relation. */
   readonly follow: (row: Row) => Iterable<Row>;
 }
 
 type Options<T, Required extends keyof T> = Pick<T, Required> & Partial<Omit<T, Required | "kind">>;
 
+/**
+ * Builds a `TextField`; what is left out takes its default.
+ *
+ * @group Schema and fields
+ */
 export function textField<Row>(spec: Options<TextField<Row>, "name" | "get">): TextField<Row> {
   return { kind: "text", aliases: [], detail: "", choices: [], complete: true, ...spec };
 }
 
+/**
+ * Builds an `EnumField`; what is left out takes its default.
+ *
+ * @group Schema and fields
+ */
 export function enumField<Row>(spec: Options<EnumField<Row>, "name" | "get">): EnumField<Row> {
   return { kind: "enum", aliases: [], detail: "", choices: [], complete: true, normalize: null, ...spec };
 }
 
+/**
+ * Builds a `NumberField`; what is left out takes its default.
+ *
+ * @group Schema and fields
+ */
 export function numberField<Row>(spec: Options<NumberField<Row>, "name" | "get">): NumberField<Row> {
   return { kind: "number", aliases: [], detail: "", parse: null, unquoted: "", ...spec };
 }
 
+/**
+ * Builds a `FlagField`; `flags` may be a `Map` or a plain object.
+ *
+ * @group Schema and fields
+ */
 export function flagField<Row>(
   spec: Omit<Options<FlagField<Row>, "name">, "flags"> & {
     readonly flags: ReadonlyMap<string, (row: Row) => boolean> | Readonly<Record<string, (row: Row) => boolean>>;
@@ -205,6 +299,11 @@ export function flagField<Row>(
   return { kind: "flag", aliases: [], detail: "", ...spec, flags };
 }
 
+/**
+ * Builds a `CustomField`; what is left out takes its default.
+ *
+ * @group Schema and fields
+ */
 export function customField<Row>(spec: Options<CustomField<Row>, "name" | "test">): CustomField<Row> {
   return {
     kind: "custom",
@@ -219,6 +318,11 @@ export function customField<Row>(spec: Options<CustomField<Row>, "name" | "test"
   };
 }
 
+/**
+ * Builds a `Relation`; what is left out takes its default.
+ *
+ * @group Schema and fields
+ */
 export function relation<Row>(spec: Options<Relation<Row>, "name" | "follow">): Relation<Row> {
   return { kind: "relation", aliases: [], detail: "", ...spec };
 }
@@ -226,7 +330,11 @@ export function relation<Row>(spec: Options<Relation<Row>, "name" | "follow">): 
 // The operators a number field reads, and so the characters its values may carry unquoted.
 const NUMERIC_OPERATORS = "<>=.";
 
-/** Punctuation this field's values may carry without quotes, beyond `[A-Za-z0-9_-]`. */
+/**
+ * Punctuation this field's values may carry without quotes, beyond `[A-Za-z0-9_-]`.
+ *
+ * @group Schema and fields
+ */
 export function unquoted<Row>(field: Field<Row>): string {
   switch (field.kind) {
     case "number": {
@@ -241,7 +349,11 @@ export function unquoted<Row>(field: Field<Row>): string {
   }
 }
 
-/** What completion calls a field's values. */
+/**
+ * What completion calls a field's values.
+ *
+ * @group Schema and fields
+ */
 export function detailOf<Row>(field: Field<Row> | Relation<Row>): string {
   return field.detail || field.name;
 }
@@ -251,9 +363,18 @@ export function detailOf<Row>(field: Field<Row> | Relation<Row>): string {
 const NAME = /^[a-z0-9_][a-z0-9_-]*$/u;
 // A dynamic key is typed as written in the data: it keeps its case and may have dots.
 const KEY = /^\w[\w.-]*$/u; // ASCII: `\w` is ASCII-only without the `i` flag
-/** How many keys' answers from `dynamic` are kept. */
+/**
+ * How many keys' answers from `dynamic` are kept.
+ *
+ * @group Schema and fields
+ */
 export const DYNAMIC_KEYS = 4096;
 
+/**
+ * The options of the `Schema` constructor: Python's keyword arguments of `Schema`.
+ *
+ * @group Schema and fields
+ */
 export interface SchemaOptions<Row> {
   /** The field bare words search: a `TextField` or a `CustomField`. */
   readonly bare: string;
@@ -267,6 +388,8 @@ export interface SchemaOptions<Row> {
  *
  * Construction throws on any name claimed twice: two fields sharing a name would silently
  * shadow one another, and an alias shadowing a field would make the field unreachable.
+ *
+ * @group Schema and fields
  */
 export class Schema<Row> {
   readonly #aliases = new Map<string, string>();
@@ -339,6 +462,7 @@ export class Schema<Row> {
     return this.fields.get(name) ?? this.fields.get(this.canonical(name));
   }
 
+  /** Does this schema answer keys no field declares, through `dynamic`? */
   get isDynamic(): boolean {
     return this.#dynamic !== null;
   }

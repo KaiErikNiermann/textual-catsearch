@@ -5,6 +5,8 @@
  * `className`, the rest as plain text: `row.replaceChildren(...highlighted(t.name, spans))`.
  * Spans are expected sorted and apart, as `highlights` returns them; a span past the end of the
  * text is cut to it.
+ *
+ * @group Drawing
  */
 export function highlighted(text: string, spans: readonly (readonly [number, number])[], className = "cs-match"): Node[] {
   const nodes: Node[] = [];

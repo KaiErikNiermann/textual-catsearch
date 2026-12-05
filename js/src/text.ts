@@ -15,6 +15,8 @@ const cache = new Map<string, string>();
  * apart from a Latin `A`.
  *
  * Cached, because a snapshot's names repeat and the same haystack is folded every keystroke.
+ *
+ * @group Rendering and text
  */
 export function fold(text: string): string {
   const hit = cache.get(text);
@@ -53,6 +55,8 @@ function words(text: string): string[] {
  *
  * `needle` is expected folded already. Prefix rather than substring, so typing narrows
  * monotonically; word starts count, so `cast:rit` finds *Alan Ritchson*.
+ *
+ * @group Rendering and text
  */
 export function wordPrefixed(value: string, needle: string): boolean {
   const low = fold(value);

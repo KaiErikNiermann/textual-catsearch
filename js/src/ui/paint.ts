@@ -11,7 +11,11 @@ import { unquoted } from "../schema.ts";
 import type { Schema } from "../schema.ts";
 import { lstrip, rstrip, strip, stripChars } from "../unicode.ts";
 
-/** One part of a term's value: a value, or the comma (and any space) between two. */
+/**
+ * One part of a term's value: a value, or the comma (and any space) between two.
+ *
+ * @group Drawing
+ */
 export interface ValuePart {
   readonly kind: "value" | "separator";
   readonly text: string;
@@ -33,6 +37,8 @@ export interface ValuePart {
  *
  * `marked` is true where a diagnostic worth showing covers the piece (see {@link settled});
  * pieces are cut at the edges of those spans, so a mark never covers more than it should.
+ *
+ * @group Drawing
  */
 export type Piece =
   | {
@@ -53,6 +59,11 @@ export type Piece =
       readonly values: readonly ValuePart[];
     };
 
+/**
+ * Options of `paint`.
+ *
+ * @group Drawing
+ */
 export interface PaintOptions {
   /** The parse's diagnostics (`parse(text, schema).diagnostics`), to save a second parse. */
   readonly diagnostics?: readonly Diagnostic[];
@@ -78,6 +89,8 @@ const OPEN_WHILE_TYPING: ReadonlySet<Fault> = new Set([Fault.UNCLOSED_QUOTE, Fau
  * With `text`, a list's empty last item is still being typed too while only spaces lie between it
  * and a caret at the end: `genre:a, ` is waiting for its next value. An empty item further in
  * (`genre:a,,b`) is a slip, and is marked.
+ *
+ * @group Drawing
  */
 export function settled(diagnostics: readonly Diagnostic[], caret: number, typed: number, text?: string): Diagnostic[] {
   const waiting = (d: Diagnostic): boolean =>
@@ -93,6 +106,8 @@ export function settled(diagnostics: readonly Diagnostic[], caret: number, typed
  * What has been typed of the value at the end of `token`, without quotes or padding: the text
  * after its last unquoted `:`, then after its last unquoted `,` or `+`. Empty for `format:`,
  * `genre:drama,` and `genre:drama, `, so the bar previews nothing there.
+ *
+ * @group Drawing
  */
 export function typedValue(token: string): string {
   const afterKey = token.slice(separated(token, ":").at(-1)?.[0] ?? 0);
@@ -255,7 +270,11 @@ class Painter<Row> {
   }
 }
 
-/** The text cut into {@link Piece}s to draw. */
+/**
+ * The text cut into {@link Piece}s to draw.
+ *
+ * @group Drawing
+ */
 export function paint<Row>(text: string, schema: Schema<Row>, options: PaintOptions = {}): Piece[] {
   const painter = new Painter(text, schema, options.diagnostics ?? parse(text, schema).diagnostics, options.editing ?? null);
   for (const token of lex(text)) painter.token(token.start, token.end);

@@ -9,15 +9,32 @@ import type { Expr, Term } from "./tree.ts";
 /** How many things a status line says at once before it says "and more". */
 const MAX_NOTICES = 2;
 
-/** How deep groups may nest; past it the brackets are read as text. */
+/**
+ * How deep groups may nest; past it the brackets are read as text.
+ *
+ * @group Parsing and matching
+ */
 export const MAX_GROUPS = 32;
 
+/**
+ * The words that mean OR between two clauses, written unquoted.
+ *
+ * @group Parsing and matching
+ */
 export const OR_WORDS: ReadonlySet<string> = new Set(["OR", "|"]);
 
-/** `tag:none` asks which rows carry no tags at all. `tag:"none"` is the tag. */
+/**
+ * `tag:none` asks which rows carry no tags at all. `tag:"none"` is the tag.
+ *
+ * @group Parsing and matching
+ */
 export const NOTHING = "none";
 
-/** What a parse noticed but did not refuse. The language never rejects; it reports. */
+/**
+ * What a parse noticed but did not refuse. The language never rejects; it reports.
+ *
+ * @group Parsing and matching
+ */
 export const Fault = {
   UNKNOWN_FIELD: "unknown-field",
   EMPTY_VALUE: "empty-value",
@@ -37,7 +54,11 @@ export const Fault = {
 
 export type Fault = (typeof Fault)[keyof typeof Fault];
 
-/** Something the parser noticed, and where: `[start, end)` in UTF-16 code units. */
+/**
+ * Something the parser noticed, and where: `[start, end)` in UTF-16 code units.
+ *
+ * @group Parsing and matching
+ */
 export interface Diagnostic {
   readonly fault: Fault;
   /** The offending fragment, as typed. */
@@ -48,11 +69,20 @@ export interface Diagnostic {
   readonly reason: string;
 }
 
+/**
+ * A `Diagnostic` from its parts, `reason` empty unless given.
+ *
+ * @group Parsing and matching
+ */
 export function diagnostic(fault: Fault, text: string, start: number, end: number, reason = ""): Diagnostic {
   return { fault, text, start, end, reason };
 }
 
-/** One wording per fault. */
+/**
+ * One wording per fault.
+ *
+ * @group Parsing and matching
+ */
 export const WORDING: Readonly<Record<Fault, (d: Diagnostic) => string>> = {
   [Fault.UNKNOWN_FIELD]: (d) => `${d.text}: not a field — searched as text`,
   [Fault.EMPTY_VALUE]: (d) => `${d.text}: nothing to match on`,
@@ -70,12 +100,20 @@ export const WORDING: Readonly<Record<Fault, (d: Diagnostic) => string>> = {
   [Fault.TOO_NESTED]: () => `more than ${MAX_GROUPS} nested groups — the rest read as text`,
 };
 
-/** A diagnostic in words, for a status line. */
+/**
+ * A diagnostic in words, for a status line.
+ *
+ * @group Parsing and matching
+ */
 export function describe(d: Diagnostic): string {
   return WORDING[d.fault](d);
 }
 
-/** The status-line summary: distinct wordings, the first two, and a count of the rest. */
+/**
+ * The status-line summary: distinct wordings, the first two, and a count of the rest.
+ *
+ * @group Parsing and matching
+ */
 export function noticeOf(diagnostics: Iterable<Diagnostic>): string {
   const found = [...new Set([...diagnostics].map((d) => describe(d)))];
   if (found.length === 0) return "";
@@ -83,7 +121,11 @@ export function noticeOf(diagnostics: Iterable<Diagnostic>): string {
   return found.length <= MAX_NOTICES ? shown : `${shown} · +${found.length - MAX_NOTICES}`;
 }
 
-/** A parsed query, and the schema it was parsed against: enough to run it. */
+/**
+ * A parsed query, and the schema it was parsed against: enough to run it.
+ *
+ * @group Parsing and matching
+ */
 export class Query<Row> {
   readonly schema: Schema<Row>;
   readonly expr: Expr;
@@ -133,6 +175,7 @@ export class Query<Row> {
     return noticeOf(this.diagnostics);
   }
 
+  /** Does the query ask nothing, so that every row matches? */
   get isEmpty(): boolean {
     return exprEquals(this.expr, and());
   }

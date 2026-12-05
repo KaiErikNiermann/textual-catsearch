@@ -22,6 +22,8 @@ function signed(value: string): boolean {
  * else is quoted, so the grammar can claim more punctuation later without changing what any
  * saved query means. Exported because anything composing a query out of data needs this one
  * answer, not its own guess.
+ *
+ * @group Rendering and text
  */
 export function quote(value: string, extra = ""): string {
   const plain =
@@ -56,6 +58,8 @@ const ATOM = 3;
  *
  * The inverse of `parse`: `parse(render(e))` is `e` for every expression `parse` can produce,
  * which is what lets a query be transformed as a tree rather than string-edited.
+ *
+ * @group Rendering and text
  */
 export function render<Row>(expr: Expr, schema: Schema<Row>): string {
   return renderAt(expr, LOOSEST, schema);

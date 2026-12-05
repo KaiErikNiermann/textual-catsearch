@@ -40,7 +40,10 @@ function isSpan(n: Span): boolean {
 }
 
 /** `2026` / `2020..2026` / `>=2026` / `<2030` as a window, or `null` if it does not read.
- * A unit may read a value as the half-open span it stands for (`14:30` is the whole minute). */
+ * A unit may read a value as the half-open span it stands for (`14:30` is the whole minute).
+ *
+ * @group Parsing and matching
+ */
 export function parseRange(value: string, unit: Unit | null = null): NumRange | null {
   const v = strip(value);
   const read = reader(unit);
@@ -136,13 +139,22 @@ export function normalizeQuotes(source: string): string {
 }
 
 // --- parse ---------------------------------------------------------------------------------------
+/**
+ * Options of `parse`: Python's `empty_as_text=`.
+ *
+ * @group Parsing and matching
+ */
 export interface ParseOptions {
   /** An empty value degrades to literal text instead of being dropped: for strings that name
    * something (a new entry typed into an add box) rather than filter. */
   readonly emptyAsText?: boolean;
 }
 
-/** Parse a query string. Never throws on any input: malformed input degrades. */
+/**
+ * Parse a query string. Never throws on any input: malformed input degrades.
+ *
+ * @group Parsing and matching
+ */
 export function parse<Row>(source: string, schema: Schema<Row>, options: ParseOptions = {}): Query<Row> {
   const normalized = normalizeQuotes(source);
   const [items, stray] = itemsOf(lex(normalized));
@@ -255,7 +267,11 @@ function itemsOf(tokens: readonly Token[]): readonly [Item[], Diagnostic[]] {
   return [out, stray];
 }
 
-/** How many groups are still open at the end of `source`, counted as `parse` counts them. */
+/**
+ * How many groups are still open at the end of `source`, counted as `parse` counts them.
+ *
+ * @group Parsing and matching
+ */
 export function openGroups(source: string): number {
   const [items] = itemsOf(lex(normalizeQuotes(source)));
   let open = 0;
