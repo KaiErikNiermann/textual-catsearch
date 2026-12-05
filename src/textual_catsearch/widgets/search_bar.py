@@ -153,6 +153,9 @@ class SearchBar[Row](Widget):
         background: $panel;
     }
     SearchBar > CompletingInput:focus {
+        /* Input's own `:focus` rule sets a tall border, and its pseudo-class outranks the rule
+           above: restated here, or the one-row input has no row left for the text. */
+        border: none;
         background: $panel-lighten-1;
     }
     SearchBar > .catsearch--hint {

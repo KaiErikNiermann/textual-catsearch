@@ -103,6 +103,17 @@ def _hint(app: Browse) -> str:
 
 
 # --- the bar means what it shows ------------------------------------------------------------
+async def test_the_focused_input_keeps_a_row_for_the_text() -> None:
+    # Textual's own `Input:focus` rule gives the input a tall border, which outranks the bar's
+    # unfocused `border: none` and leaves a one-row input no room for what is typed.
+    app = Browse()
+    async with app.run_test(size=(120, 24)) as pilot:
+        await _type(pilot, "genre:horror")
+        field = app.query_one(CompletingInput)
+        assert field.has_focus
+        assert field.content_region.height == 1
+
+
 async def test_typing_filters_live() -> None:
     app = Browse()
     async with app.run_test(size=(120, 24)) as pilot:
