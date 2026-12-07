@@ -31,6 +31,7 @@ from textual_catsearch.schema import (
     VocabEntry,
     Vocabulary,
 )
+from textual_catsearch.sql import Where, sql_fold, to_sql
 from textual_catsearch.text import fold
 from textual_catsearch.transform import pinned, with_term, without
 from textual_catsearch.tree import And, Expr, Not, NumRange, Or, Term, neg
@@ -64,6 +65,7 @@ __all__ = [
     "Token",
     "VocabEntry",
     "Vocabulary",
+    "Where",
     "active_span",
     "apply",
     "correct",
@@ -79,8 +81,10 @@ __all__ = [
     "quote",
     "rank_values",
     "render",
+    "sql_fold",
     "suggest",
     "to_json",
+    "to_sql",
     "with_term",
     "without",
 ]

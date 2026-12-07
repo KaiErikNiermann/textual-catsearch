@@ -82,6 +82,7 @@ def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
                     },
                 )
         yield "parse", {"op": "parse", "schema": name, "source": source}
+        yield "sql", {"op": "sql", "schema": name, "source": source}
         if ":" in source:  # the flag only changes what an empty `field:` value means
             yield "parse", {"op": "parse", "schema": name, "source": source, "emptyAsText": True}
         yield "match", {"op": "match", "schema": name, "source": source}
@@ -199,6 +200,47 @@ def _render_cases() -> Iterator[tuple[str, Case]]:
             yield "outline", {"op": "outline", "expr": expr}
 
 
+# Column maps the spec's own maps are not: each is refused, and both ports say why alike.
+_REFUSED_MAPS: Final[tuple[Mapping[str, Any], ...]] = (
+    {"nope": "x"},
+    {"title": "t"},
+    {"platform": "p"},
+    {"is": "flags"},
+    {"is": {"fresh": "f"}},
+    {"kind": {"tv": "x"}},
+    {"kind": "  "},
+)
+
+
+def _sql_cases() -> Iterator[tuple[str, Case]]:
+    """Numbered placeholders, and maps that are refused (the query is answered per schema)."""
+    for name in _SCHEMAS:
+        for i, source in enumerate(CURATED[:40]):
+            yield (
+                "sql",
+                {
+                    "op": "sql",
+                    "schema": name,
+                    "source": source,
+                    "placeholder": "$",
+                    "first": 1 + i % 3,
+                },
+            )
+    for given in _REFUSED_MAPS:
+        yield "sql", {"op": "sql", "schema": "catalog", "source": "kind:tv", "columns": given}
+    for first in (0, -1):
+        yield (
+            "sql",
+            {
+                "op": "sql",
+                "schema": "units",
+                "source": "name:x",
+                "placeholder": "$",
+                "first": first,
+            },
+        )
+
+
 def fixtures() -> dict[str, list[Mapping[str, Any]]]:
     """Every fixture file's records, keyed by file stem."""
     out: dict[str, list[Mapping[str, Any]]] = {}
@@ -208,6 +250,7 @@ def fixtures() -> dict[str, list[Mapping[str, Any]]]:
         _value_cases(),
         _text_cases(),
         _render_cases(),
+        _sql_cases(),
     )
     for stream in streams:
         for stem, case in stream:

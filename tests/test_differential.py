@@ -28,6 +28,7 @@ from conformance.oracle import Oracle, node
 from conformance.schemas import SchemaName, schema, vocabulary
 from test_correct import path_typo, typo
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
+from test_sql import _case as _sql_case  # pyright: ignore[reportPrivateUsage]
 from textual_catsearch import Term, parse, quote, to_json
 
 _EXAMPLES = int(os.environ.get("CATSEARCH_DIFF_EXAMPLES", "200"))
@@ -118,6 +119,15 @@ def _grounded(draw: st.DrawFn) -> tuple[SchemaName, str]:
 def test_parse_agrees(oracle: Oracle, named: tuple[SchemaName, str], empty_as_text: bool) -> None:
     name, source = named
     _same(oracle, {"op": "parse", "schema": name, "source": source, "emptyAsText": empty_as_text})
+    _same(
+        oracle,
+        {
+            "op": "sql",
+            "schema": name,
+            "source": source,
+            "placeholder": "$" if empty_as_text else "?",
+        },
+    )
     _same(oracle, {"op": "match", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source, "rows": True})
@@ -132,6 +142,7 @@ def test_matching_rows_that_carry_the_values_agrees(
     _same(oracle, {"op": "match", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source, "rows": True})
+    _same(oracle, {"op": "sql", "schema": name, "source": source})
 
 
 @st.composite
@@ -261,3 +272,14 @@ def test_ranking_agrees(oracle: Oracle, name: SchemaName, needle: str, limit: in
         _same(
             oracle, {"op": "rank", "schema": name, "field": field, "needle": needle, "limit": limit}
         )
+
+
+@_SETTINGS
+@given(_sql_case())
+def test_sql_for_clauses_over_the_mapped_fields_agrees(
+    oracle: Oracle, case: tuple[SchemaName, str, list[object]]
+) -> None:
+    """Clauses over the fields the spec maps to columns, where the SQL is not just `TRUE`."""
+    name, source, _ = case
+    _same(oracle, {"op": "sql", "schema": name, "source": source})
+    _same(oracle, {"op": "sql", "schema": name, "source": source, "placeholder": "$", "first": 3})

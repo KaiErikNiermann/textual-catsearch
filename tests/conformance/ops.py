@@ -9,10 +9,11 @@ them (the TypeScript harness converts to and from UTF-16). Numbers JSON cannot c
 from __future__ import annotations
 
 import hashlib
+import math
 from collections.abc import Callable, Mapping, Sequence
 from typing import Any, cast
 
-from conformance.schemas import SchemaName, made_rows, rows, schema, vocabulary
+from conformance.schemas import SchemaName, columns, made_rows, rows, schema, vocabulary
 from textual_catsearch import (
     Diagnostic,
     Suggestion,
@@ -31,6 +32,7 @@ from textual_catsearch import (
     render,
     suggest,
     to_json,
+    to_sql,
     with_term,
     without,
 )
@@ -161,6 +163,31 @@ def _correct(case: Case) -> Json:
     }
 
 
+def _param(value: str | float) -> Json:
+    """A bound value, tagged so text that reads as a number stays text; numbers as doubles."""
+    if isinstance(value, str):
+        return {"text": value}
+    if math.isinf(value):
+        return {"number": "inf" if value > 0 else "-inf"}
+    return {"number": float(value)}
+
+
+def _sql(case: Case) -> Json:
+    """``columns`` is the spec's map for the schema unless the case brings its own."""
+    name = _name(case)
+    try:
+        where = to_sql(
+            parse(case["source"], schema(name)).expr,
+            schema(name),
+            case.get("columns", columns(name)),
+            placeholder=case.get("placeholder", "?"),
+            first=case.get("first", 1),
+        )
+    except ValueError as refused:
+        return {"error": str(refused)}
+    return {"sql": where.sql, "params": [_param(p) for p in where.params], "exact": where.exact}
+
+
 def _suggest(case: Case) -> Json:
     name = _name(case)
     fields = case.get("fields")
@@ -238,6 +265,7 @@ OPS: Mapping[str, Callable[[Case], Json]] = {
     "quote": _quote,
     "suggest": _suggest,
     "correct": _correct,
+    "sql": _sql,
     "highlights": _highlights,
     "rank": _rank,
     "vocabulary": _vocabulary,

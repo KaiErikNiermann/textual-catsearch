@@ -50,6 +50,20 @@ The language, the field kinds (`textField`, `enumField`, `numberField`, `flagFie
 - Integer bounds are doubles. `year:>9007199254740993` gives the same bound as in Python, but a row value that differs from it only past 2^53 can compare differently.
 - Normalisation (NFKD and NFC in `fold`) is the browser's, so a character assigned after Python's Unicode version may fold differently. Case folding, combining marks, whitespace, letters and digits come from tables generated from Python's `unicodedata` and do not depend on the browser.
 
+## Queries in SQL: `catsearch/sql`
+
+For rows in a database, `toSql` turns what it can of a query into a WHERE clause with bound values, one that never loses a row the query keeps and says (`exact`) when it keeps only those; register `sqlFold` as the database's `catsearch_fold` function. It is its own entry point, so a page that only filters does not load it:
+
+```ts
+import { sqlFold, toSql } from "catsearch/sql";
+
+db.function("catsearch_fold", { deterministic: true }, sqlFold); // node:sqlite
+const where = toSql(query.expr, schema, { kind: "kind", year: "year" });
+const found = db.prepare(`SELECT * FROM works WHERE ${where.sql}`).all(...where.params);
+```
+
+The column map, what each clause becomes and what was checked are in [Queries in SQL](https://github.com/KaiErikNiermann/textual-catsearch/blob/master/docs/guide/sql.md).
+
 ## A search bar: `catsearch/ui`
 
 The package also ships a ready-made search bar for the browser, in its own entry point so the language stays usable without a DOM:

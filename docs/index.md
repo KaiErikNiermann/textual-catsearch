@@ -53,6 +53,7 @@ demo
 :caption: The language
 
 guide/usage
+guide/sql
 ```
 
 ```{toctree}

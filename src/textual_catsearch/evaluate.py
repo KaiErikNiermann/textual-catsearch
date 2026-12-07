@@ -58,12 +58,12 @@ def _asked_here[Row](term: Term, spec: Field[Row], row: Row) -> bool:
     """
     if term.every:
         return (not term.absent or _has_nothing(spec, row)) and all(
-            _holds_value(single, spec, row) for single in _singles(term, spec)
+            _holds_value(single, spec, row) for single in singles(term, spec)
         )
     return (term.absent and _has_nothing(spec, row)) or _holds_value(term, spec, row)
 
 
-def _singles[Row](term: Term, spec: Field[Row]) -> tuple[Term, ...]:
+def singles[Row](term: Term, spec: Field[Row]) -> tuple[Term, ...]:
     """An all-of clause as one clause per condition, each asked as it would be alone.
 
     A number field's conditions are its ranges. A value that did not read as a number has no
@@ -72,9 +72,9 @@ def _singles[Row](term: Term, spec: Field[Row]) -> tuple[Term, ...]:
     """
     if not isinstance(spec, NumberField):
         return tuple(replace(term, values=(v,), every=False) for v in term.values)
-    singles = tuple(replace(term, values=(), ranges=(r,), every=False) for r in term.ranges)
+    ones = tuple(replace(term, values=(), ranges=(r,), every=False) for r in term.ranges)
     unreadable = len(term.ranges) < len(term.values)
-    return (*singles, replace(term, values=(), ranges=(), every=False)) if unreadable else singles
+    return (*ones, replace(term, values=(), ranges=(), every=False)) if unreadable else ones
 
 
 def _walked[Row](via: Sequence[str], row: Row, schema: Schema[Row]) -> tuple[Row, ...]:

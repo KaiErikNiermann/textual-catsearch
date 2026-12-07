@@ -19,6 +19,7 @@ import {
   vocabEntry,
 } from "../../src/index.ts";
 import type { Field } from "../../src/index.ts";
+import type { Columns } from "../../src/sql.ts";
 import { digitValue, rpartition, strip } from "../../src/unicode.ts";
 
 export const SPEC = fileURLToPath(new URL("../../../spec/", import.meta.url));
@@ -323,4 +324,49 @@ export function vocabularyOf(name: SchemaName): Vocabulary {
   }
   VOCABS.set(name, made);
   return made;
+}
+
+// --- the rows as a table, for `toSql` ---------------------------------------------------------
+const CATALOG_FLAGS: Readonly<Record<string, string | null>> = {
+  ...Object.fromEntries(BUCKETS.map((b) => [b, `bucket = '${b}'`])),
+  blocked: null, // a list of blockers: not one column
+  dated: null,
+  tba: null,
+  fresh: "freshness = 'fresh'",
+  aging: "freshness = 'aging'",
+  stale: "freshness = 'stale'",
+  "early-access": "early_access",
+};
+
+/** Each spec schema's fields that live in one column, mapped to it (see `sqlRowOf`). */
+export function columnsOf(name: SchemaName): Columns {
+  switch (name) {
+    case "catalog": {
+      return { kind: "kind", season: "season", state: "state", is: CATALOG_FLAGS };
+    }
+    case "units": {
+      return { name: "name", took: "took", year: "year" };
+    }
+    case "dynamic": {
+      return { text: "text", level: "level", method: "method" };
+    }
+  }
+}
+
+/** A row as the columns `columnsOf` names hold it: what each field's accessor returns. */
+export function sqlRowOf(name: SchemaName, row: unknown): Readonly<Record<string, string | number | null>> {
+  switch (name) {
+    case "catalog": {
+      const w = row as Work;
+      return { kind: w.kind, season: w.season, state: w.state, bucket: w.bucket, freshness: w.freshness, early_access: w.early_access ? 1 : 0 };
+    }
+    case "units": {
+      const j = row as Job;
+      return { name: j.name, took: j.took, year: j.year };
+    }
+    case "dynamic": {
+      const line = row as Line;
+      return { text: line.text, level: line.level, method: line.fields.get("method") ?? null };
+    }
+  }
 }

@@ -28,7 +28,9 @@ import {
   wordPrefixed,
 } from "../../src/index.ts";
 import type { Diagnostic, Query, Schema, Suggestion, Term } from "../../src/index.ts";
-import { SCHEMA_NAMES, madeRows, rowsOf, schemaOf, vocabularyOf } from "./schemas.ts";
+import { toSql } from "../../src/sql.ts";
+import type { Columns, Param } from "../../src/sql.ts";
+import { SCHEMA_NAMES, columnsOf, madeRows, rowsOf, schemaOf, vocabularyOf } from "./schemas.ts";
 import type { SchemaName } from "./schemas.ts";
 
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -207,6 +209,28 @@ function vocabularyOp(c: Case): Json {
   };
 }
 
+/** A bound value, tagged so text that reads as a number stays text; numbers as doubles. */
+function param(value: Param): Json {
+  if (typeof value === "string") return { text: value };
+  if (!Number.isFinite(value)) return { number: value > 0 ? "inf" : "-inf" };
+  return { number: value };
+}
+
+/** `columns` is the spec's map for the schema unless the case brings its own. */
+function sqlOp(c: Case): Json {
+  const given = c["columns"];
+  const map = given === undefined ? columnsOf(nameOf(c)) : (given as Columns);
+  try {
+    const where = toSql(parse(str(c["source"]), schema(c)).expr, schema(c), map, {
+      placeholder: c["placeholder"] === "$" ? "$" : "?",
+      first: typeof c["first"] === "number" ? c["first"] : 1,
+    });
+    return { sql: where.sql, params: where.params.map((p) => param(p)), exact: where.exact };
+  } catch (error) {
+    return { error: error instanceof Error ? error.message : String(error) };
+  }
+}
+
 const OPS: Readonly<Record<string, (c: Case) => Json>> = {
   fold: (c) => fold(str(c["text"])),
   fold_block: foldBlock,
@@ -237,6 +261,7 @@ const OPS: Readonly<Record<string, (c: Case) => Json>> = {
   quote: (c) => quote(str(c["value"]), typeof c["extra"] === "string" ? c["extra"] : ""),
   suggest: suggestOp,
   correct: correctOp,
+  sql: sqlOp,
   highlights: (c) => {
     const text = str(c["text"]);
     return parsed(c)

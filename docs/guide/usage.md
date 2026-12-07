@@ -5,4 +5,5 @@ The query syntax, the kinds of field a schema is made of, dynamic fields, and us
 ```{include} ../../README.md
 :start-after: includes from here to the end marker) -->
 :end-before: <!-- docs:guide:end -->
+:relative-docs: docs/
 ```

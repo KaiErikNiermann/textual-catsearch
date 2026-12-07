@@ -47,7 +47,7 @@ function askedHere<Row>(term: Term, spec: Field<Row>, row: Row): boolean {
  * field's conditions are its ranges; a value that read as no number has no range and can never
  * hold, so it becomes a clause that matches nothing rather than being dropped.
  */
-function singles<Row>(t: Term, spec: Field<Row>): Term[] {
+export function singles<Row>(t: Term, spec: Field<Row>): Term[] {
   if (spec.kind !== "number") return t.values.map((v) => ({ ...t, values: [v], every: false }));
   const ones: Term[] = t.ranges.map((r) => ({ ...t, values: [], ranges: [r], every: false }));
   return t.ranges.length < t.values.length ? [...ones, { ...t, values: [], ranges: [], every: false }] : ones;

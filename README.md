@@ -134,6 +134,8 @@ suggest("by:le", 5, SCHEMA, vocab)  # completions for the token under the caret
 
 `render` is the inverse of `parse` (`parse(render(e)) == e`, checked by property tests), so queries can be edited as trees and written back out.
 
+For rows in a database, `to_sql(query.expr, SCHEMA, columns)` turns what it can of a query into a WHERE clause with bound values, one that never loses a row the query keeps and says when it keeps only those; see [Queries in SQL](docs/guide/sql.md).
+
 <!-- docs:guide:end -->
 
 ## Widgets

@@ -16,10 +16,10 @@ from collections import Counter
 from dataclasses import dataclass
 from functools import cache
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, cast
 
+from catalog import BUCKETS, Work
 from catalog import SCHEMA as CATALOG
-from catalog import Work
 from test_units import SCHEMA as UNITS
 from test_units import Job
 from textual_catsearch import (
@@ -32,9 +32,10 @@ from textual_catsearch import (
     VocabEntry,
     Vocabulary,
 )
+from textual_catsearch.sql import Columns
 from textual_catsearch.text import fold
 
-__all__ = ["SPEC", "SchemaName", "made_rows", "rows", "schema", "vocabulary"]
+__all__ = ["SPEC", "SchemaName", "columns", "made_rows", "rows", "schema", "sql_row", "vocabulary"]
 
 SPEC = Path(__file__).resolve().parents[2] / "spec"
 
@@ -171,3 +172,48 @@ def vocabulary(name: SchemaName) -> Vocabulary:
     for row in rows(name):
         keys.update(list(row.fields))
     return Vocabulary(found.entries, keys=tuple(VocabEntry(k, n) for k, n in keys.items()))
+
+
+# --- the rows as a table, for `to_sql` -------------------------------------------------------
+_CATALOG_FLAGS: dict[str, str | None] = {
+    **{b: f"bucket = '{b}'" for b in BUCKETS},
+    "blocked": None,  # a list of blockers: not one column
+    "dated": None,
+    "tba": None,
+    "fresh": "freshness = 'fresh'",
+    "aging": "freshness = 'aging'",
+    "stale": "freshness = 'stale'",
+    "early-access": "early_access",
+}
+
+
+def columns(name: SchemaName) -> Columns:
+    """Each spec schema's fields that live in one column, mapped to it (see ``sql_row``)."""
+    match name:
+        case "catalog":
+            return {"kind": "kind", "season": "season", "state": "state", "is": _CATALOG_FLAGS}
+        case "units":
+            return {"name": "name", "took": "took", "year": "year"}
+        case "dynamic":
+            return {"text": "text", "level": "level", "method": "method"}
+
+
+def sql_row(name: SchemaName, row: Any) -> dict[str, Any]:
+    """A row as the columns ``columns`` names hold it: what each field's accessor returns."""
+    match name:
+        case "catalog":
+            w = cast("Work", row)
+            return {
+                "kind": w.kind,
+                "season": w.season,
+                "state": w.state,
+                "bucket": w.bucket,
+                "freshness": w.freshness,
+                "early_access": w.early_access,
+            }
+        case "units":
+            j = cast("Job", row)
+            return {"name": j.name, "took": j.took, "year": j.year}
+        case "dynamic":
+            line = cast("Line", row)
+            return {"text": line.text, "level": line.level, "method": line.fields.get("method")}

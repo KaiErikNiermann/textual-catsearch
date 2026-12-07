@@ -65,6 +65,16 @@ A query with its slips fixed: near-miss keys and values, and each reported slip 
    :members: spans
 ```
 
+## SQL
+
+A query as a WHERE clause for rows in a database: see [Queries in SQL](../guide/sql.md).
+
+```{eval-rst}
+.. autofunction:: to_sql
+.. autoclass:: Where
+.. autofunction:: sql_fold
+```
+
 ## Editing queries
 
 The transforms behind category tabs: each returns new query text.
