@@ -132,7 +132,7 @@ export const CATALOG = new Schema<Work>(
     textField({ name: "cast", get: (w) => w.cast, aliases: ["actors", "actor"] }),
     textField({ name: "director", get: (w) => w.director }),
     textField({ name: "person", get: (w) => [...w.director, ...w.cast] }),
-    enumField({ name: "state", get: (w) => w.state, choices: STATES }),
+    enumField({ name: "state", get: (w) => w.state, choices: STATES, closed: true }),
     flagField({ name: "is", flags: FLAGS, detail: "flag" }),
     customField({
       name: "platform",
@@ -225,6 +225,8 @@ function count(text: string, ch: string): number {
   return [...text].filter((c) => c === ch).length;
 }
 
+export const METHODS = ["get", "post", "put", "delete"] as const;
+
 export const DYNAMIC = new Schema<Line>(
   [
     textField({ name: "text", get: (r) => r.text }),
@@ -243,6 +245,13 @@ export const DYNAMIC = new Schema<Line>(
       },
       every: true,
       unquoted: "=/",
+    }),
+    enumField({
+      name: "method",
+      get: (r) => r.fields.get("method"),
+      choices: METHODS,
+      normalize: (v) => (fold(v) === "del" ? "delete" : v),
+      closed: true,
     }),
   ],
   {

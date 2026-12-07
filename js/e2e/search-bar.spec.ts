@@ -61,6 +61,15 @@ test.describe("everywhere", () => {
     await expect(page.locator(".cs-notice")).toHaveText("nope: not a field — searched as text");
   });
 
+  test("names a closed field's choices for a value outside them, and marks the value", async ({ page }) => {
+    await typeQuery(page, "kind:anime dune");
+    await expect(page.locator(".cs-notice")).toHaveText("anime: not one of movie, tv, game");
+    await expect(bar(page).locator(".cs-mark")).toHaveText(["anime"]);
+    await bar(page).press("ControlOrMeta+a");
+    await page.keyboard.type("kind:film dune");
+    await expect(page.locator(".cs-notice")).toBeHidden();
+  });
+
   test("draws keys reached through a path, negated keys and the OR operator", async ({ page }) => {
     await typeQuery(page, "(kind:tv OR -genre:drama)");
     await expect(bar(page).locator(".cs-term-key, .cs-key")).toHaveText(["kind:", "genre:"]);

@@ -24,6 +24,7 @@ from test_units import SCHEMA as UNITS
 from test_units import Job
 from textual_catsearch import (
     CustomField,
+    EnumField,
     NumberField,
     Relation,
     Schema,
@@ -65,6 +66,14 @@ def _pair(row: Line, value: str) -> bool:
     return bool(sep) and row.fields.get(key) == want
 
 
+METHODS = ("get", "post", "put", "delete")
+
+
+def _method(value: str) -> str:
+    """``del`` is short for ``delete``: a closed field's choices are checked after this."""
+    return "delete" if fold(value) == "del" else value
+
+
 def _balanced(value: str) -> str | None:
     return None if value.count("(") == value.count(")") else "unbalanced brackets"
 
@@ -75,6 +84,13 @@ DYNAMIC: Schema[Line] = Schema(
         NumberField("level", lambda r: r.level),
         CustomField("re", lambda r, v: fold(v) in fold(r.text), check=_balanced, unquoted="()|*+?"),
         CustomField("kv", _pair, every=True, unquoted="=/"),
+        EnumField(
+            "method",
+            lambda r: r.fields.get("method"),
+            choices=METHODS,
+            normalize=_method,
+            closed=True,
+        ),
     ],
     bare="text",
     relations=[Relation("parent", lambda r: () if r.parent is None else (r.parent,))],

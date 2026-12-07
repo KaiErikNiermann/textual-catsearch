@@ -20,10 +20,11 @@
 {"case": {"field": "year", "op": "completions", "schema": "units"}, "expect": []}
 {"case": {"field": "status", "op": "completions", "schema": "units"}, "expect": []}
 {"case": {"field": "nope", "op": "completions", "schema": "units"}, "expect": []}
-{"case": {"op": "vocabulary", "schema": "dynamic"}, "expect": {"entries": [["text", [["GET /api/users failed", 1], ["GET /health ok", 1], ["idle", 1], ["\u00dcn\u00efcode l\u00efne (bracketed)", 1]]]], "keys": [["status", 3], ["userId", 1], ["http.status", 1], ["path", 2], ["level", 1], ["Gr\u00f6\u00dfe", 1]]}}
+{"case": {"op": "vocabulary", "schema": "dynamic"}, "expect": {"entries": [["text", [["GET /api/users failed", 1], ["GET /health ok", 1], ["idle", 1], ["\u00dcn\u00efcode l\u00efne (bracketed)", 1]]], ["method", [["GET", 1], ["post", 1]]]], "keys": [["status", 3], ["userId", 1], ["http.status", 1], ["path", 2], ["method", 2], ["level", 1], ["Gr\u00f6\u00dfe", 1]]}}
 {"case": {"field": "text", "op": "completions", "schema": "dynamic"}, "expect": [["GET /api/users failed", 1, "text"], ["GET /health ok", 1, "text"], ["idle", 1, "text"], ["\u00dcn\u00efcode l\u00efne (bracketed)", 1, "text"]]}
 {"case": {"field": "level", "op": "completions", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "re", "op": "completions", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "kv", "op": "completions", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "op": "completions", "schema": "dynamic"}, "expect": [["GET", 1, "method"], ["post", 1, "method"], ["put", 0, "method"], ["delete", 0, "method"]]}
 {"case": {"field": "status", "op": "completions", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "nope", "op": "completions", "schema": "dynamic"}, "expect": []}

@@ -96,7 +96,7 @@ SCHEMA: Schema[Work] = Schema(
         TextField("cast", lambda w: w.cast, aliases=("actors", "actor")),
         TextField("director", lambda w: w.director),
         TextField("person", lambda w: (*w.director, *w.cast)),
-        EnumField("state", lambda w: w.state, choices=STATES),
+        EnumField("state", lambda w: w.state, choices=STATES, closed=True),
         FlagField("is", FLAGS, detail="flag"),
         CustomField(
             "platform",

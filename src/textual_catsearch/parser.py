@@ -19,11 +19,21 @@ import re
 import string
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, replace
+from functools import partial
 from typing import Final
 
 from textual_catsearch.lexer import QUOTE, WORD, Guarded, Token, lex
 from textual_catsearch.query import MAX_GROUPS, NOTHING, OR_WORDS, Diagnostic, Fault, Query
-from textual_catsearch.schema import CustomField, Field, NumberField, Schema, Unit, unquoted
+from textual_catsearch.schema import (
+    CustomField,
+    EnumField,
+    Field,
+    NumberField,
+    Schema,
+    Unit,
+    refused_choice,
+    unquoted,
+)
 from textual_catsearch.tree import And, Expr, NumRange, Or, Term, neg
 
 __all__ = ["open_groups", "parse", "reserved", "stepped"]
@@ -582,13 +592,25 @@ def _unusable[Row](
     numbers = [piece for piece in pieces if not _says_nothing(piece)]
     if isinstance(spec, NumberField) and len(term.ranges) < len(numbers):
         return (Diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end),)
-    if isinstance(spec, CustomField) and (check := spec.check) is not None:
-        return tuple(
-            Diagnostic(Fault.INVALID_VALUE, value, token.start, token.end, why)
-            for value in term.values
-            if (why := check(value)) is not None
-        )
-    return ()
+    if (check := _value_check(spec)) is None:
+        return ()
+    return tuple(
+        Diagnostic(Fault.INVALID_VALUE, value, token.start, token.end, why)
+        for value in dict.fromkeys(term.values)  # a value typed twice is one slip, named once
+        if (why := check(value)) is not None
+    )
+
+
+def _value_check[Row](spec: Field[Row]) -> Callable[[str], str | None] | None:
+    """What looks at each of the field's values as it is parsed: a custom field's ``check``, or
+    a closed enum's choices."""
+    match spec:
+        case CustomField(check=check):
+            return check
+        case EnumField(closed=True):
+            return partial(refused_choice, spec)
+        case _:
+            return None
 
 
 GRAMMAR_PUNCTUATION: Final[frozenset[str]] = frozenset(string.punctuation)

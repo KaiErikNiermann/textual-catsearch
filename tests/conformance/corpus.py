@@ -165,6 +165,21 @@ CURATED: Final[tuple[str, ...]] = (
     "kv:status=500,path=/health",
     "Größe:groß",
     "text:ünïcode",
+    # a closed enum (`method`, `state`): normalised before it is checked, each value once
+    "method:get",
+    "method:GET",
+    "method:del",
+    'method:"DEL"',
+    "method:patch",
+    "method:gte",
+    "method:get,patch,trace",
+    "method:get+post",
+    "-method:put,patch",
+    "method:none",
+    "method:none,patch",
+    "state:wached",
+    "state:watched,unknown",
+    "parent.method:post",
 )
 
 

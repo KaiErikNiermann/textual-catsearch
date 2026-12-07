@@ -54,6 +54,7 @@ __all__ = [
     "Vocabulary",
     "detail_of",
     "numbers_of",
+    "refused_choice",
     "strings_of",
     "unquoted",
 ]
@@ -185,6 +186,12 @@ class EnumField[Row]:
     ``normalize`` is applied to the *query's* values before comparing, which is where synonyms
     live: a ``kind`` field whose rows say ``movie`` can accept ``film`` with a normaliser that
     maps one to the other.
+
+    ``choices`` are completion hints, so a value outside them is an ordinary value that matches
+    whatever rows carry it. ``closed`` makes them the whole set instead: a value that is not one
+    of them (compared folded, after ``normalize``) is an ``invalid-value`` diagnostic naming the
+    choices, so ``priority:urgent`` says why it is empty. The clause still stands, as it does for a
+    :class:`CustomField` ``check``: it is matched as before.
     """
 
     name: str
@@ -194,6 +201,13 @@ class EnumField[Row]:
     choices: tuple[str, ...] = ()
     complete: bool = True
     normalize: Callable[[str], str] | None = None
+    closed: bool = False
+
+    def __post_init__(self) -> None:
+        if self.closed and not self.choices:
+            raise ValueError(
+                f"enum field {self.name!r} is closed but has no choices: every value would be refused"
+            )
 
 
 @dataclass(frozen=True, slots=True)
@@ -305,6 +319,21 @@ def unquoted[Row](field: Field[Row]) -> str:
             return extra
         case _:
             return ""
+
+
+# How many of a closed field's choices its refusal names before it says there are more.
+_NAMED_CHOICES: Final[int] = 5
+
+
+def refused_choice[Row](field: EnumField[Row], value: str) -> str | None:
+    """Why a closed field cannot take ``value`` (it is none of the choices), or ``None``."""
+    if not field.closed:
+        return None
+    wanted = fold(value if field.normalize is None else field.normalize(value))
+    if any(fold(choice) == wanted for choice in field.choices):
+        return None
+    named = ", ".join(field.choices[:_NAMED_CHOICES])
+    return f"not one of {named}" + (", …" if len(field.choices) > _NAMED_CHOICES else "")
 
 
 def detail_of[Row](field: Field[Row] | Relation[Row]) -> str:

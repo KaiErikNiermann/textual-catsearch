@@ -17,7 +17,7 @@ import { Guarded, QUOTE, isWordChar, lex } from "./lexer.ts";
 import type { Token } from "./lexer.ts";
 import { Fault, MAX_GROUPS, NOTHING, OR_WORDS, Query, diagnostic } from "./query.ts";
 import type { Diagnostic } from "./query.ts";
-import { unquoted } from "./schema.ts";
+import { refusedChoice, unquoted } from "./schema.ts";
 import type { Field, Schema, Unit } from "./schema.ts";
 import { and, neg, numRange, or, term } from "./tree.ts";
 import type { Expr, NumRange, Term } from "./tree.ts";
@@ -532,13 +532,23 @@ function noticedAbout<Row>(
   if (spec.kind === "number" && made.ranges.length < numbers.length) {
     found.push(diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end));
   }
-  if (spec.kind === "custom" && spec.check !== null) {
-    for (const v of made.values) {
-      const why = spec.check(v);
+  const check = valueCheck(spec);
+  if (check !== null) {
+    // A value typed twice is one slip, named once.
+    const distinct = new Set(made.values);
+    for (const v of distinct) {
+      const why = check(v);
       if (why !== null && why !== undefined) found.push(diagnostic(Fault.INVALID_VALUE, v, token.start, token.end, why));
     }
   }
   return found;
+}
+
+/** What looks at each of the field's values as it is parsed: a custom `check`, or a closed enum's choices. */
+function valueCheck<Row>(spec: Field<Row>): ((value: string) => string | null | undefined) | null {
+  if (spec.kind === "custom") return spec.check;
+  if (spec.kind === "enum" && spec.closed) return (value) => refusedChoice(spec, value);
+  return null;
 }
 
 const GRAMMAR_PUNCTUATION = new Set("!\"#$%&'()*+,-./:;<=>?@[\\]^_`{|}~");

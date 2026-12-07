@@ -393,6 +393,15 @@ async def test_the_hint_line_reports_what_the_parser_noticed() -> None:
         assert "not a number" in _hint(app)
 
 
+async def test_the_hint_line_names_a_closed_fields_choices() -> None:
+    app = Browse()
+    async with app.run_test(size=(140, 24)) as pilot:
+        await _type(pilot, "state:urgent ")
+        app.query_one("#rows").focus()
+        await pilot.pause()
+        assert "urgent: not one of want, watching, watched, dropped" in _hint(app)
+
+
 async def test_swapping_the_vocabulary_changes_what_is_offered() -> None:
     app = Browse()
     async with app.run_test(size=(140, 24)) as pilot:

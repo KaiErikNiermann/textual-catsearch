@@ -56,7 +56,13 @@ const TITLES: readonly Title[] = [
 const SCHEMA = new Schema<Title>(
   [
     textField({ name: "title", get: (t) => t.name, complete: false }),
-    enumField({ name: "kind", get: (t) => t.kind, choices: ["movie", "tv", "game"], normalize: (v) => (v === "film" ? "movie" : v) }),
+    enumField({
+      name: "kind",
+      get: (t) => t.kind,
+      choices: ["movie", "tv", "game"],
+      normalize: (v) => (v === "film" ? "movie" : v),
+      closed: true,
+    }),
     numberField({ name: "year", get: (t) => t.year }),
     textField({ name: "genre", get: (t) => t.genres, aliases: ["tag"] }),
     textField({ name: "cast", get: (t) => t.cast, aliases: ["actor"] }),

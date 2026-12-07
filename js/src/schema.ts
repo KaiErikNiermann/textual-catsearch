@@ -192,6 +192,11 @@ export interface EnumField<Row> extends Named {
   readonly complete: boolean;
   /** Maps a value as typed to the one it stands for (a synonym), or `null` for none. */
   readonly normalize: ((value: string) => string) | null;
+  /**
+   * `choices` are the whole set, not hints: a value outside them (folded, after `normalize`) is
+   * an `invalid-value` diagnostic naming the choices. The clause still stands and is matched as before.
+   */
+  readonly closed: boolean;
 }
 
 /**
@@ -273,7 +278,31 @@ export function textField<Row>(spec: Options<TextField<Row>, "name" | "get">): T
  * @group Schema and fields
  */
 export function enumField<Row>(spec: Options<EnumField<Row>, "name" | "get">): EnumField<Row> {
-  return { kind: "enum", aliases: [], detail: "", choices: [], complete: true, normalize: null, ...spec };
+  return checkedEnum({ kind: "enum", aliases: [], detail: "", choices: [], complete: true, normalize: null, closed: false, ...spec });
+}
+
+/** A closed field with no choices would refuse every value: said where it is declared. */
+function checkedEnum<Row>(field: EnumField<Row>): EnumField<Row> {
+  if (field.closed && field.choices.length === 0) {
+    throw new Error(`enum field '${field.name}' is closed but has no choices: every value would be refused`);
+  }
+  return field;
+}
+
+// How many of a closed field's choices its refusal names before it says there are more.
+const NAMED_CHOICES = 5;
+
+/**
+ * Why a closed field cannot take `value` (it is none of the choices), or `null`.
+ *
+ * @group Schema and fields
+ */
+export function refusedChoice<Row>(field: EnumField<Row>, value: string): string | null {
+  if (!field.closed) return null;
+  const wanted = fold(field.normalize === null ? value : field.normalize(value));
+  if (field.choices.some((choice) => fold(choice) === wanted)) return null;
+  const named = field.choices.slice(0, NAMED_CHOICES).join(", ");
+  return `not one of ${named}${field.choices.length > NAMED_CHOICES ? ", …" : ""}`;
 }
 
 /**
@@ -417,7 +446,7 @@ export class Schema<Row> {
       throw new Error(`field name claimed twice: '${spec.name}'`);
     }
     if (spec.kind === "relation") this.#relations.set(spec.name, spec);
-    else this.#fields.set(spec.name, spec);
+    else this.#fields.set(spec.name, spec.kind === "enum" ? checkedEnum(spec) : spec);
   }
 
   #alias(alias: string, name: string): void {

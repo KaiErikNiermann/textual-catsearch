@@ -214,6 +214,15 @@
 {"case": {"field": "kv", "needle": "ho", "op": "rank", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "kv", "needle": "5", "op": "rank", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "kv", "needle": "a", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "", "op": "rank", "schema": "dynamic"}, "expect": [["GET", 1, "method"], ["post", 1, "method"], ["delete", 0, "method"], ["put", 0, "method"]]}
+{"case": {"field": "method", "needle": "d", "op": "rank", "schema": "dynamic"}, "expect": [["delete", 0, "method"]]}
+{"case": {"field": "method", "needle": "Dun", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "sci", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "zz", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "\u00e9", "op": "rank", "schema": "dynamic"}, "expect": [["GET", 1, "method"], ["delete", 0, "method"]]}
+{"case": {"field": "method", "needle": "ho", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "5", "op": "rank", "schema": "dynamic"}, "expect": []}
+{"case": {"field": "method", "needle": "a", "op": "rank", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "status", "needle": "", "op": "rank", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "status", "needle": "d", "op": "rank", "schema": "dynamic"}, "expect": []}
 {"case": {"field": "status", "needle": "Dun", "op": "rank", "schema": "dynamic"}, "expect": []}

@@ -122,6 +122,20 @@
 {"case": {"op": "open_groups", "source": "kv:status=500,path=/health"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "text:\u00fcn\u00efcode"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:get"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:GET"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:del"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:\"DEL\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:patch"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:gte"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:get,patch,trace"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:get+post"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-method:put,patch"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:none"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:none,patch"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "state:wached"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "state:watched,unknown"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "parent.method:post"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "field"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "source"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, "}, "expect": 0}
@@ -648,6 +662,9 @@
 {"case": {"op": "open_groups", "source": "not the key"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "<>"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "<>="}, "expect": 0}
+{"case": {"op": "open_groups", "source": "low"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "medium"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "high"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "title"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Title"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "a.b"}, "expect": 0}
@@ -665,11 +682,25 @@
 {"case": {"op": "open_groups", "source": "blocked"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Disk full"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "disk ok"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:urgent"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "urgent: not one of low, medium, high"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "urgent"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:high"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:HIGH"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:med"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:none"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-priority:low"}, "expect": 0}
+{"case": {"op": "open_groups", "source": ",+"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "ACTORS"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Banks"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:available x"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:blocked is:available"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "fantasy"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "later"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "t"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "p:x"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "p"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "claimed twice"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "shadows"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "alias claimed twice"}, "expect": 0}
@@ -687,13 +718,21 @@
 {"case": {"op": "open_groups", "source": "is:upcoming OR is:available"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-is:upcoming"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "sequel-of.is:upcoming"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "p:zzz"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "not one of c0, c1, c2, c3, c4, \u2026"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "closed but has no choices"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "abcdefghijklmnopqrstuvwxyz"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "med"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "title:x"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:long"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tba"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "disk"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Disk"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-Disk"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "t"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:low,urgent,later"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:low+urgent"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "priority:none,urgent"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "typed"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "the rows all have a director"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "label"}, "expect": 0}
@@ -738,6 +777,7 @@
 {"case": {"op": "open_groups", "source": "is:watched genre:horror "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:available genre:horror "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "not a number"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "urgent: not one of want, watching, watched, dropped"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "dir sin"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "nope:1 kind:movie"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:movie year:soon"}, "expect": 0}
@@ -779,7 +819,7 @@
 {"case": {"op": "open_groups", "source": "space"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "gen"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "year:soon "}, "expect": 0}
-{"case": {"op": "open_groups", "source": "p"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "state:urgent "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "right"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "left"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "#rows"}, "expect": 0}

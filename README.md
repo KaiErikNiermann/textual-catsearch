@@ -90,7 +90,7 @@ A key written twice ORs (`format:ebook format:hardcover` is `format:ebook,hardco
 | Kind | Matches | Completes from |
 | --- | --- | --- |
 | `TextField(name, get)` | case- and accent-insensitive substring | values on the rows, plus `choices` |
-| `EnumField(name, get, normalize=…)` | case- and accent-insensitive equality; `normalize` maps synonyms | values on the rows, plus `choices` |
+| `EnumField(name, get, normalize=…, closed=…)` | case- and accent-insensitive equality; `normalize` maps synonyms; with `closed=True` the `choices` are the whole set, and a value outside them (after `normalize`) is an `invalid-value` diagnostic naming them, so `priority:urgent` says why it keeps nothing | values on the rows, plus `choices` |
 | `NumberField(name, get)` | range containment | a hand-built `Vocabulary`, if any |
 | `FlagField(name, {flag: predicate})` | named predicates (`is:read`) | the flag names |
 | `CustomField(name, test, empty=…, unquoted=…, check=…, every=…)` | `test(row, value)` decides; `check(value)` may say why a value cannot be used, reported as an `invalid-value` diagnostic on the value; with `every=True` the values are conditions that must all hold rather than alternatives | `choices` or a hand-built `Vocabulary` |

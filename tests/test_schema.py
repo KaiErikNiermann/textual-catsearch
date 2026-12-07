@@ -5,6 +5,8 @@ from __future__ import annotations
 from dataclasses import dataclass
 
 import pytest
+from hypothesis import given, settings
+from hypothesis import strategies as st
 
 from catalog import BUCKETS, SCHEMA, Work
 from textual_catsearch import (
@@ -23,6 +25,7 @@ from textual_catsearch import (
     with_term,
     without,
 )
+from textual_catsearch.query import Fault
 from textual_catsearch.schema import numbers_of, strings_of
 
 
@@ -208,3 +211,105 @@ def test_bare_words_can_go_to_a_custom_field_with_its_own_matching() -> None:
     assert parse("disk", schema).filter(rows) == rows
     assert parse("Disk", schema).filter(rows) == ["Disk full"]
     assert parse("-Disk", schema).filter(rows) == ["disk ok"]
+
+
+# --- a closed enum ----------------------------------------------------------------------------
+_PRIORITIES = ("low", "medium", "high")
+
+
+@dataclass(frozen=True, slots=True)
+class Task:
+    title: str
+    priority: str = "low"
+
+
+def _tasks() -> Schema[Task]:
+    return Schema[Task](
+        [
+            TextField("title", lambda t: t.title),
+            EnumField(
+                "priority",
+                lambda t: t.priority,
+                choices=_PRIORITIES,
+                normalize=lambda v: "medium" if v.casefold() == "med" else v,
+                closed=True,
+            ),
+        ],
+        bare="title",
+    )
+
+
+def _refused(source: str, schema: Schema[Task] | None = None) -> list[tuple[str, str]]:
+    query = parse(source, schema or _tasks())
+    return [(d.text, d.reason) for d in query.diagnostics if d.fault is Fault.INVALID_VALUE]
+
+
+def test_a_closed_field_names_its_choices_for_a_value_outside_them() -> None:
+    query = parse("priority:urgent", _tasks())
+    assert query.notice == "urgent: not one of low, medium, high"
+    (d,) = query.diagnostics
+    assert "priority:urgent"[d.start : d.end] == "urgent"
+    assert query.filter([Task("a", "low"), Task("b", "high")]) == []
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "priority:high",
+        "priority:HIGH",
+        "priority:med",
+        "priority:none",
+        "priority:",
+        "-priority:low",
+    ],
+)
+def test_a_choice_normalised_or_folded_or_no_value_is_not_refused(source: str) -> None:
+    assert _refused(source) == []
+
+
+def test_each_value_of_a_list_outside_the_choices_is_named_once() -> None:
+    assert [text for text, _ in _refused("priority:low,urgent,later")] == ["urgent", "later"]
+    assert [text for text, _ in _refused("priority:low+urgent")] == ["urgent"]
+    assert [text for text, _ in _refused("priority:none,urgent")] == ["urgent"]
+
+
+def test_an_open_enum_takes_any_value() -> None:
+    open_field = Schema[Task](
+        [
+            TextField("title", lambda t: t.title),
+            EnumField("p", lambda t: t.priority, choices=("a",)),
+        ],
+        bare="title",
+    )
+    assert parse("p:zzz", open_field).diagnostics == ()
+
+
+def test_a_long_list_of_choices_is_cut_short() -> None:
+    many = tuple(f"c{i}" for i in range(7))
+    schema = Schema[Task](
+        [
+            TextField("t", lambda t: t.title),
+            EnumField("p", lambda t: t.priority, choices=many, closed=True),
+        ],
+        bare="t",
+    )
+    assert _refused("p:x", schema) == [("x", "not one of c0, c1, c2, c3, c4, …")]
+
+
+def test_a_closed_field_with_no_choices_is_refused() -> None:
+    with pytest.raises(ValueError, match="closed but has no choices"):
+        EnumField[Task]("p", lambda t: t.priority, closed=True)
+
+
+_OUTSIDE = st.text(st.sampled_from("abcdefghijklmnopqrstuvwxyz"), min_size=1, max_size=6).filter(
+    lambda v: v not in (*_PRIORITIES, "med", "none")
+)
+
+
+@settings(max_examples=300, deadline=None)
+@given(
+    st.lists(st.sampled_from(_PRIORITIES) | _OUTSIDE, min_size=1, max_size=5), st.sampled_from(",+")
+)
+def test_exactly_the_values_outside_the_choices_are_refused(values: list[str], joiner: str) -> None:
+    refused = [text for text, _ in _refused("priority:" + joiner.join(values))]
+    assert refused == [v for v in dict.fromkeys(values) if v not in _PRIORITIES]

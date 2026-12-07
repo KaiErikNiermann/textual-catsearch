@@ -122,6 +122,20 @@
 {"case": {"op": "lex", "source": "kv:status=500,path=/health"}, "expect": [{"end": 26, "runs": [["kv:status=500,path=/health", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Gr\u00f6\u00dfe:gro\u00df"}, "expect": [{"end": 10, "runs": [["Gr\u00f6\u00dfe:gro\u00df", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "text:\u00fcn\u00efcode"}, "expect": [{"end": 12, "runs": [["text:\u00fcn\u00efcode", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:get"}, "expect": [{"end": 10, "runs": [["method:get", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:GET"}, "expect": [{"end": 10, "runs": [["method:GET", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:del"}, "expect": [{"end": 10, "runs": [["method:del", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:\"DEL\""}, "expect": [{"end": 12, "runs": [["method:", false], ["DEL", true]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:patch"}, "expect": [{"end": 12, "runs": [["method:patch", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:gte"}, "expect": [{"end": 10, "runs": [["method:gte", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:get,patch,trace"}, "expect": [{"end": 22, "runs": [["method:get,patch,trace", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:get+post"}, "expect": [{"end": 15, "runs": [["method:get+post", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-method:put,patch"}, "expect": [{"end": 17, "runs": [["-method:put,patch", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:none"}, "expect": [{"end": 11, "runs": [["method:none", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "method:none,patch"}, "expect": [{"end": 17, "runs": [["method:none,patch", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "state:wached"}, "expect": [{"end": 12, "runs": [["state:wached", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "state:watched,unknown"}, "expect": [{"end": 21, "runs": [["state:watched,unknown", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "parent.method:post"}, "expect": [{"end": 18, "runs": [["parent.method:post", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "field"}, "expect": [{"end": 5, "runs": [["field", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:drama, "}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}]}
@@ -648,6 +662,9 @@
 {"case": {"op": "lex", "source": "not the key"}, "expect": [{"end": 3, "runs": [["not", false]], "start": 0}, {"end": 7, "runs": [["the", false]], "start": 4}, {"end": 11, "runs": [["key", false]], "start": 8}]}
 {"case": {"op": "lex", "source": "<>"}, "expect": [{"end": 2, "runs": [["<>", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "<>="}, "expect": [{"end": 3, "runs": [["<>=", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "low"}, "expect": [{"end": 3, "runs": [["low", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "medium"}, "expect": [{"end": 6, "runs": [["medium", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "high"}, "expect": [{"end": 4, "runs": [["high", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "title"}, "expect": [{"end": 5, "runs": [["title", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Title"}, "expect": [{"end": 5, "runs": [["Title", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "a.b"}, "expect": [{"end": 3, "runs": [["a.b", false]], "start": 0}]}
@@ -665,11 +682,25 @@
 {"case": {"op": "lex", "source": "blocked"}, "expect": [{"end": 7, "runs": [["blocked", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Disk full"}, "expect": [{"end": 4, "runs": [["Disk", false]], "start": 0}, {"end": 9, "runs": [["full", false]], "start": 5}]}
 {"case": {"op": "lex", "source": "disk ok"}, "expect": [{"end": 4, "runs": [["disk", false]], "start": 0}, {"end": 7, "runs": [["ok", false]], "start": 5}]}
+{"case": {"op": "lex", "source": "priority:urgent"}, "expect": [{"end": 15, "runs": [["priority:urgent", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "urgent: not one of low, medium, high"}, "expect": [{"end": 7, "runs": [["urgent:", false]], "start": 0}, {"end": 11, "runs": [["not", false]], "start": 8}, {"end": 15, "runs": [["one", false]], "start": 12}, {"end": 18, "runs": [["of", false]], "start": 16}, {"end": 23, "runs": [["low,", false]], "start": 19}, {"end": 31, "runs": [["medium,", false]], "start": 24}, {"end": 36, "runs": [["high", false]], "start": 32}]}
+{"case": {"op": "lex", "source": "urgent"}, "expect": [{"end": 6, "runs": [["urgent", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:high"}, "expect": [{"end": 13, "runs": [["priority:high", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:HIGH"}, "expect": [{"end": 13, "runs": [["priority:HIGH", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:med"}, "expect": [{"end": 12, "runs": [["priority:med", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:none"}, "expect": [{"end": 13, "runs": [["priority:none", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:"}, "expect": [{"end": 9, "runs": [["priority:", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-priority:low"}, "expect": [{"end": 13, "runs": [["-priority:low", false]], "start": 0}]}
+{"case": {"op": "lex", "source": ",+"}, "expect": [{"end": 2, "runs": [[",+", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "ACTORS"}, "expect": [{"end": 6, "runs": [["ACTORS", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Banks"}, "expect": [{"end": 5, "runs": [["Banks", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "is:available x"}, "expect": [{"end": 12, "runs": [["is:available", false]], "start": 0}, {"end": 14, "runs": [["x", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "is:blocked is:available"}, "expect": [{"end": 10, "runs": [["is:blocked", false]], "start": 0}, {"end": 23, "runs": [["is:available", false]], "start": 11}]}
 {"case": {"op": "lex", "source": "fantasy"}, "expect": [{"end": 7, "runs": [["fantasy", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "later"}, "expect": [{"end": 5, "runs": [["later", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "t"}, "expect": [{"end": 1, "runs": [["t", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "p:x"}, "expect": [{"end": 3, "runs": [["p:x", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "p"}, "expect": [{"end": 1, "runs": [["p", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "claimed twice"}, "expect": [{"end": 7, "runs": [["claimed", false]], "start": 0}, {"end": 13, "runs": [["twice", false]], "start": 8}]}
 {"case": {"op": "lex", "source": "shadows"}, "expect": [{"end": 7, "runs": [["shadows", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "alias claimed twice"}, "expect": [{"end": 5, "runs": [["alias", false]], "start": 0}, {"end": 13, "runs": [["claimed", false]], "start": 6}, {"end": 19, "runs": [["twice", false]], "start": 14}]}
@@ -687,13 +718,21 @@
 {"case": {"op": "lex", "source": "is:upcoming OR is:available"}, "expect": [{"end": 11, "runs": [["is:upcoming", false]], "start": 0}, {"end": 14, "runs": [["OR", false]], "start": 12}, {"end": 27, "runs": [["is:available", false]], "start": 15}]}
 {"case": {"op": "lex", "source": "-is:upcoming"}, "expect": [{"end": 12, "runs": [["-is:upcoming", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "sequel-of.is:upcoming"}, "expect": [{"end": 21, "runs": [["sequel-of.is:upcoming", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority"}, "expect": [{"end": 8, "runs": [["priority", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "p:zzz"}, "expect": [{"end": 5, "runs": [["p:zzz", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "not one of c0, c1, c2, c3, c4, \u2026"}, "expect": [{"end": 3, "runs": [["not", false]], "start": 0}, {"end": 7, "runs": [["one", false]], "start": 4}, {"end": 10, "runs": [["of", false]], "start": 8}, {"end": 14, "runs": [["c0,", false]], "start": 11}, {"end": 18, "runs": [["c1,", false]], "start": 15}, {"end": 22, "runs": [["c2,", false]], "start": 19}, {"end": 26, "runs": [["c3,", false]], "start": 23}, {"end": 30, "runs": [["c4,", false]], "start": 27}, {"end": 32, "runs": [["\u2026", false]], "start": 31}]}
+{"case": {"op": "lex", "source": "closed but has no choices"}, "expect": [{"end": 6, "runs": [["closed", false]], "start": 0}, {"end": 10, "runs": [["but", false]], "start": 7}, {"end": 14, "runs": [["has", false]], "start": 11}, {"end": 17, "runs": [["no", false]], "start": 15}, {"end": 25, "runs": [["choices", false]], "start": 18}]}
+{"case": {"op": "lex", "source": "abcdefghijklmnopqrstuvwxyz"}, "expect": [{"end": 26, "runs": [["abcdefghijklmnopqrstuvwxyz", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "med"}, "expect": [{"end": 3, "runs": [["med", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "title:x"}, "expect": [{"end": 7, "runs": [["title:x", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "is:long"}, "expect": [{"end": 7, "runs": [["is:long", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tba"}, "expect": [{"end": 3, "runs": [["tba", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "disk"}, "expect": [{"end": 4, "runs": [["disk", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "Disk"}, "expect": [{"end": 4, "runs": [["Disk", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "-Disk"}, "expect": [{"end": 5, "runs": [["-Disk", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "t"}, "expect": [{"end": 1, "runs": [["t", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:low,urgent,later"}, "expect": [{"end": 25, "runs": [["priority:low,urgent,later", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:low+urgent"}, "expect": [{"end": 19, "runs": [["priority:low+urgent", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "priority:none,urgent"}, "expect": [{"end": 20, "runs": [["priority:none,urgent", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "typed"}, "expect": [{"end": 5, "runs": [["typed", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "the rows all have a director"}, "expect": [{"end": 3, "runs": [["the", false]], "start": 0}, {"end": 8, "runs": [["rows", false]], "start": 4}, {"end": 12, "runs": [["all", false]], "start": 9}, {"end": 17, "runs": [["have", false]], "start": 13}, {"end": 19, "runs": [["a", false]], "start": 18}, {"end": 28, "runs": [["director", false]], "start": 20}]}
 {"case": {"op": "lex", "source": "label"}, "expect": [{"end": 5, "runs": [["label", false]], "start": 0}]}
@@ -738,6 +777,7 @@
 {"case": {"op": "lex", "source": "is:watched genre:horror "}, "expect": [{"end": 10, "runs": [["is:watched", false]], "start": 0}, {"end": 23, "runs": [["genre:horror", false]], "start": 11}]}
 {"case": {"op": "lex", "source": "is:available genre:horror "}, "expect": [{"end": 12, "runs": [["is:available", false]], "start": 0}, {"end": 25, "runs": [["genre:horror", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "not a number"}, "expect": [{"end": 3, "runs": [["not", false]], "start": 0}, {"end": 5, "runs": [["a", false]], "start": 4}, {"end": 12, "runs": [["number", false]], "start": 6}]}
+{"case": {"op": "lex", "source": "urgent: not one of want, watching, watched, dropped"}, "expect": [{"end": 7, "runs": [["urgent:", false]], "start": 0}, {"end": 11, "runs": [["not", false]], "start": 8}, {"end": 15, "runs": [["one", false]], "start": 12}, {"end": 18, "runs": [["of", false]], "start": 16}, {"end": 24, "runs": [["want,", false]], "start": 19}, {"end": 34, "runs": [["watching,", false]], "start": 25}, {"end": 43, "runs": [["watched,", false]], "start": 35}, {"end": 51, "runs": [["dropped", false]], "start": 44}]}
 {"case": {"op": "lex", "source": "dir sin"}, "expect": [{"end": 3, "runs": [["dir", false]], "start": 0}, {"end": 7, "runs": [["sin", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "nope:1 kind:movie"}, "expect": [{"end": 6, "runs": [["nope:1", false]], "start": 0}, {"end": 17, "runs": [["kind:movie", false]], "start": 7}]}
 {"case": {"op": "lex", "source": "kind:movie year:soon"}, "expect": [{"end": 10, "runs": [["kind:movie", false]], "start": 0}, {"end": 20, "runs": [["year:soon", false]], "start": 11}]}
@@ -779,7 +819,7 @@
 {"case": {"op": "lex", "source": "space"}, "expect": [{"end": 5, "runs": [["space", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "gen"}, "expect": [{"end": 3, "runs": [["gen", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "year:soon "}, "expect": [{"end": 9, "runs": [["year:soon", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "p"}, "expect": [{"end": 1, "runs": [["p", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "state:urgent "}, "expect": [{"end": 12, "runs": [["state:urgent", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "right"}, "expect": [{"end": 5, "runs": [["right", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "left"}, "expect": [{"end": 4, "runs": [["left", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "#rows"}, "expect": [{"end": 5, "runs": [["#rows", false]], "start": 0}]}

@@ -67,6 +67,7 @@ _PIECES = (
     "kind:", "year:", "took:", "status:", "http.status:", "sequel-of.", "parent.", "nope:",
     "is:", "on:", "re:", "kv:", "(", ")", "-(", " OR ", " | ", " ", "-", "!", '"', "'", ":",
     ",", "+", ">", ">=", "<", "..", "none", "tv", "5m", "2021", "@us", "=", "\t",
+    "method:", "state:", "get", "del", "watched",
 )  # fmt: skip
 _SOUP = st.lists(st.sampled_from(_PIECES), max_size=14).map("".join)
 _SCHEMA = st.sampled_from(("catalog", "units", "dynamic"))
