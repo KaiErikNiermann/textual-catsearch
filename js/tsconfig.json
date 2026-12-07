@@ -19,7 +19,7 @@
     "isolatedModules": true,
     "skipLibCheck": true,
     "noEmit": true,
-    "types": ["node"]
+    "types": ["node", "svelte"]
   },
   "include": ["src", "test", "bench", "e2e", "examples", "scripts", "*.config.ts"]
 }

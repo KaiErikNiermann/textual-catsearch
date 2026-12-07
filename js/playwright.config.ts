@@ -1,7 +1,8 @@
 import { defineConfig, devices } from "@playwright/test";
 
 /**
- * The example search bar, built and served as it ships, in every engine and on two phones.
+ * The example pages (the search bar, and the Svelte and React wrappers), built and served as
+ * they ship, in every engine and on two phones.
  * Desktop projects drive it with a keyboard, the phones with taps.
  */
 export default defineConfig({
@@ -15,13 +16,21 @@ export default defineConfig({
     baseURL: "http://localhost:4173",
     trace: "retain-on-failure",
   },
-  webServer: {
-    command: "pnpm vite build examples/search-bar && pnpm vite preview examples/search-bar",
-    url: "http://localhost:4173",
-    // Never reuse: a server left running serves an old build, and the run tests stale code.
-    reuseExistingServer: false,
-    timeout: 60_000,
-  },
+  // Never reuse a server: one left running serves an old build, and the run tests stale code.
+  webServer: [
+    {
+      command: "pnpm vite build examples/search-bar && pnpm vite preview examples/search-bar",
+      url: "http://localhost:4173",
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+    {
+      command: "pnpm vite build examples/frameworks && pnpm vite preview examples/frameworks",
+      url: "http://localhost:4174/svelte.html",
+      reuseExistingServer: false,
+      timeout: 60_000,
+    },
+  ],
   projects: [
     { name: "chromium", use: { ...devices["Desktop Chrome"] }, grepInvert: /@touch/u },
     { name: "firefox", use: { ...devices["Desktop Firefox"] }, grepInvert: /@touch/u },

@@ -4,7 +4,9 @@
  * Light and dark come from `light-dark()`, so the page's `color-scheme` picks between them.
  */
 @layer catsearch {
-  .cs-bar {
+  /* The bar, and a query drawn outside one (`QueryPieces` in catsearch/react and catsearch/svelte). */
+  .cs-bar,
+  .cs-pieces {
     --_font-mono: var(--cs-font-mono, ui-monospace, "SFMono-Regular", "IBM Plex Mono", "Fira Code", monospace);
     --_text: var(--cs-text, 0.9375rem);
     --_text-touch: var(--cs-text-touch, 1rem);

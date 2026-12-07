@@ -1,0 +1,10 @@
+/* The example's stylesheet: the search bar example's page, plus the value field. */
+@layer theme, base, catsearch, components, utilities, overrides;
+
+@import "tailwindcss";
+@import "../../../src/ui/style.css";
+@import "../../search-bar/styles/tokens.css";
+@import "../../search-bar/styles/base.css";
+@import "../../search-bar/styles/page.css";
+@import "../../search-bar/styles/search-bar.css";
+@import "./frameworks.css";

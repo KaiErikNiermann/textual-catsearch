@@ -49,6 +49,15 @@
     pointer-events: none;
   }
 
+  /* A query drawn outside the bar, as the bar draws it: spaces kept, wrapping between words. */
+  .cs-pieces {
+    color: var(--_ink);
+    font-family: var(--cs-font);
+    font-size: var(--_text);
+    line-height: var(--_leading);
+    white-space: pre-wrap;
+  }
+
   /* A field the schema knows, its value still being typed: a code chip. */
   .cs-key {
     padding-inline: var(--_space-1);
@@ -272,6 +281,7 @@
      line box, a pixel or two low, and the chips keep their thinner padding. */
   @supports (text-box: trim-both cap alphabetic) {
     .cs-editor,
+    .cs-pieces,
     .cs-strip .cs-option-label,
     .cs-option-detail,
     .cs-counter {

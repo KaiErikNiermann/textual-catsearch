@@ -3,7 +3,7 @@
   // includes it), written by `make -C docs api`. Every exported name gets a page entry by
   // construction; the validation below fails the build on an export without a doc comment.
   "$schema": "https://typedoc-plugin-markdown.org/schema.json",
-  "entryPoints": ["src/index.ts", "src/sql.ts", "src/ui/index.ts"],
+  "entryPoints": ["src/index.ts", "src/sql.ts", "src/ui/index.ts", "src/react/index.ts", "src/svelte/index.ts"],
   "tsconfig": "tsconfig.json",
   // typedoc-myst.ts turns the anchors into MyST targets, so the links resolve in Sphinx.
   "plugin": ["typedoc-plugin-markdown", "./scripts/typedoc-myst.ts"],
@@ -23,6 +23,9 @@
   "typeAliasPropertiesFormat": "table",
   "typeDeclarationFormat": "table",
   "enumMembersFormat": "table",
+  // "Inherited from" links to a property's row, whose anchor is raw HTML that MyST cannot target;
+  // the "Extends" list above the table already names the parent.
+  "tableColumnSettings": { "hideInherited": true },
   // The sections of the pages, set by `@group` on each export.
   "groupOrder": [
     "Parsing and matching",
@@ -36,6 +39,7 @@
     "SQL",
     "Search bar",
     "Drawing",
+    "Components",
     "*"
   ],
   "excludePrivate": true,

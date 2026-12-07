@@ -22,7 +22,7 @@ export const cssRules = {
 
 export default defineConfig([
   // unicode-data.ts is generated from Python (tests/conformance/unicode_tables.py).
-  globalIgnores(["src/unicode-data.ts", "dist/", "node_modules/", ".scratch/", "test-results/", "playwright-report/", "examples/**/dist/"]),
+  globalIgnores(["src/unicode-data.ts", "dist/", "node_modules/", ".scratch/", "test-results/", "playwright-report/", "examples/**/dist/", ".svelte-kit/"]),
   {
     files: ["**/*.ts"],
     extends: [

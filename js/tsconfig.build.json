@@ -17,6 +17,8 @@
     "src"
   ],
   "exclude": [
-    "src/ui"
+    "src/ui",
+    "src/react",
+    "src/svelte"
   ]
 }

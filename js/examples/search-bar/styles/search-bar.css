@@ -1,6 +1,7 @@
 /* The search bar's look is catsearch/ui's own; the page only binds the bar's tokens to its own. */
 @layer components {
-  .cs-bar {
+  .cs-bar,
+  .cs-pieces {
     --cs-font: var(--font-sans);
     --cs-font-mono: var(--font-mono);
     --cs-surface: var(--surface-sunken);

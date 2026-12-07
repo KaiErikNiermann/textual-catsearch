@@ -1,5 +1,5 @@
 {
-  "//": "The browser module, catsearch/ui: the core's build plus the DOM, which only this part may use.",
+  "//": "The browser modules, catsearch/ui and catsearch/react: the core's build plus the DOM, which only these may use. catsearch/svelte is built by svelte-package.",
   "extends": "./tsconfig.build.json",
   "compilerOptions": {
     "lib": [
@@ -9,7 +9,8 @@
     ]
   },
   "include": [
-    "src/ui"
+    "src/ui",
+    "src/react"
   ],
   "exclude": []
 }

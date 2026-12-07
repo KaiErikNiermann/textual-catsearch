@@ -15,6 +15,8 @@ js/.scratch/
 js/test-results/
 js/playwright-report/
 js/examples/search-bar/dist/
+# svelte-package stages catsearch/svelte here while it builds.
+js/.svelte-kit/
 docs/_build/
 .playwright-mcp/
 docs/_static/vendor/

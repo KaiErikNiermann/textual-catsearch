@@ -64,6 +64,7 @@ guide/sql
 ui/index
 ui/textual
 ui/web
+ui/frameworks
 ```
 
 ```{toctree}

@@ -2,7 +2,7 @@
 
 `catsearch/ui` is a search bar for the browser, built on the [query language](../guide/usage.md) in `catsearch`. It draws what you type as it types (a known key as a code chip, a finished `key:value` as one chip, `OR` and brackets apart from the terms), offers completions in a dropdown or in a one-line strip under the bar, can preview the leading completion the way the [Textual bar](textual.md) does, and names what the parser noticed. Every feature has a switch and a default, and every look is a CSS custom property. Try the switches in the [demo](../demo.md), under Features.
 
-It has no dependencies beyond `catsearch` itself and no framework; it needs a browser (a DOM), so it is a separate entry point and the language in `catsearch` stays usable anywhere.
+It has no dependencies beyond `catsearch` itself and no framework; it needs a browser (a DOM), so it is a separate entry point and the language in `catsearch` stays usable anywhere. For Svelte and React it comes as a component: see [Svelte and React](frameworks.md).
 
 ## A search bar over a list
 

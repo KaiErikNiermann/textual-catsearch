@@ -37,7 +37,16 @@
     "./ui/style.css": "./dist/ui/style.css",
     "./ui/tokens.css": "./dist/ui/tokens.css",
     "./ui/bar.css": "./dist/ui/bar.css",
-    "./ui/match.css": "./dist/ui/match.css"
+    "./ui/match.css": "./dist/ui/match.css",
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "default": "./dist/react/index.js"
+    },
+    "./svelte": {
+      "types": "./dist/svelte/index.d.ts",
+      "svelte": "./dist/svelte/index.js",
+      "default": "./dist/svelte/index.js"
+    }
   },
   "files": [
     "dist"
@@ -46,8 +55,8 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/ && svelte-package -i src/svelte -o dist/svelte",
+    "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "lint": "eslint . && stylelint 'examples/**/styles/*.css' 'src/ui/*.css' && pnpm lint:docs && pnpm lint:api",
     "test": "vitest run",
     "bench": "node bench/catsearch.bench.ts",
@@ -59,12 +68,28 @@
     "lint:api": "typedoc --emit none",
     "lint:docs": "node scripts/lint-docs.ts && stylelint --config ../docs/.stylelintrc.json '../docs/_static/css/*.css'"
   },
+  "peerDependencies": {
+    "react": ">=18",
+    "svelte": "^5"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "svelte": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@eslint/css": "^2.0.1",
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.0",
+    "@sveltejs/package": "^3.0.3",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^26.6.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "esbuild": "^0.28.2",
     "eslint": "^10.14.0",
     "eslint-plugin-security": "^4.2.1",
@@ -72,11 +97,17 @@
     "eslint-plugin-unicorn": "^79.0.0",
     "fast-check": "^4.10.2",
     "globals": "^17.14.0",
+    "happy-dom": "^21.0.4",
     "jiti": "^2.7.0",
     "ninja-keys": "^1.2.2",
+    "parse5": "^8.1.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "stylelint": "^18.0.0",
     "stylelint-config-standard": "^41.0.0",
     "stylelint-declaration-strict-value": "^1.12.1",
+    "svelte": "^5.60.2",
+    "svelte-check": "^4.7.9",
     "tailwind-csstree": "^0.4.2",
     "tailwindcss": "^4.3.5",
     "tinybench": "^6.2.3",

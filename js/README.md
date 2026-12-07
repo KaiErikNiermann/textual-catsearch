@@ -50,6 +50,20 @@ The language, the field kinds (`textField`, `enumField`, `numberField`, `flagFie
 - Integer bounds are doubles. `year:>9007199254740993` gives the same bound as in Python, but a row value that differs from it only past 2^53 can compare differently.
 - Normalisation (NFKD and NFC in `fold`) is the browser's, so a character assigned after Python's Unicode version may fold differently. Case folding, combining marks, whitespace, letters and digits come from tables generated from Python's `unicodedata` and do not depend on the browser.
 
+## Svelte and React: `catsearch/svelte`, `catsearch/react`
+
+The search bar as a component, with its text two-way (`bind:value` in Svelte, `value` and `onChange` in React), and `QueryPieces`, which draws a query as the bar draws it, for a saved search or a history entry. Svelte 5 and React 18 or later are optional peer dependencies.
+
+```ts
+import { QueryPieces, SearchBar } from "catsearch/react";
+import "catsearch/ui/style.css";
+
+<SearchBar schema={schema} vocabulary={vocabulary} value={text} onChange={setText} onQuery={(q) => setShown(q.filter(books))} />
+<QueryPieces text={saved} schema={schema} />
+```
+
+The props, how changing them reaches the bar, and the Svelte form are in [Svelte and React](https://github.com/KaiErikNiermann/textual-catsearch/blob/master/docs/ui/frameworks.md).
+
 ## Queries in SQL: `catsearch/sql`
 
 For rows in a database, `toSql` turns what it can of a query into a WHERE clause with bound values, one that never loses a row the query keeps and says (`exact`) when it keeps only those; register `sqlFold` as the database's `catsearch_fold` function. It is its own entry point, so a page that only filters does not load it:
