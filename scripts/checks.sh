@@ -43,6 +43,10 @@ echo "▶ js: tests (spec fixtures, properties, API)"
 pnpm -C js test
 echo "▶ js: size"
 pnpm -C js size
+# The package as it ships: each build config checks its own types (the core has no DOM, no Node),
+# which typecheck, run with both, cannot see.
+echo "▶ js: build"
+pnpm -C js build
 # Sphinx with warnings as errors (autodoc, cross-references, the README include), then the demo
 # built into the site. Needs the docs group: poetry install --with docs.
 echo "▶ docs"

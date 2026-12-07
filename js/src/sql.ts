@@ -67,6 +67,12 @@ export interface SqlOptions {
 }
 
 /**
+ * The global TextDecoder, in every engine and in Node, but not declared by the types the core is
+ * built with (es2023, no DOM, no Node); declared here, for this module only.
+ */
+declare const TextDecoder: new () => { decode: (bytes: Uint8Array) => string };
+
+/**
  * `fold`, as a database function: NULL stays NULL, anything else is folded as text. Register it
  * once per connection under the name `toSql` is given as `fold`:
  * `db.function("catsearch_fold", { deterministic: true }, sqlFold)` with `node:sqlite`.
@@ -75,6 +81,7 @@ export interface SqlOptions {
  */
 export function sqlFold(value: string | number | bigint | Uint8Array | null): string | null {
   if (value === null) return null;
+  // As Python's `decode("utf-8", "replace")`.
   if (value instanceof Uint8Array) return foldText(new TextDecoder().decode(value));
   return foldText(typeof value === "string" ? value : String(value));
 }
