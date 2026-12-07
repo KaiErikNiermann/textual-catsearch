@@ -136,6 +136,15 @@
 {"case": {"op": "lex", "source": "state:wached"}, "expect": [{"end": 12, "runs": [["state:wached", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "state:watched,unknown"}, "expect": [{"end": 21, "runs": [["state:watched,unknown", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "parent.method:post"}, "expect": [{"end": 18, "runs": [["parent.method:post", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequal-of.year:2020"}, "expect": [{"end": 19, "runs": [["sequal-of.year:2020", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequel-of.yera:2020"}, "expect": [{"end": 19, "runs": [["sequel-of.yera:2020", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequal-of.yera:2020"}, "expect": [{"end": 19, "runs": [["sequal-of.yera:2020", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "prequl-of.gnere:horor"}, "expect": [{"end": 21, "runs": [["prequl-of.gnere:horor", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequal-to.prequel-of.knd:tv"}, "expect": [{"end": 27, "runs": [["sequal-to.prequel-of.knd:tv", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-sequal-of.kind:tv"}, "expect": [{"end": 18, "runs": [["-sequal-of.kind:tv", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequel-of.sequel-of:x"}, "expect": [{"end": 21, "runs": [["sequel-of.sequel-of:x", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "sequal-of.xyzzy:1"}, "expect": [{"end": 17, "runs": [["sequal-of.xyzzy:1", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "parnt.level:1"}, "expect": [{"end": 13, "runs": [["parnt.level:1", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "field"}, "expect": [{"end": 5, "runs": [["field", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:drama, "}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}]}

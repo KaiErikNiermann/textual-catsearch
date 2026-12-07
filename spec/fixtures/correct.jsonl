@@ -407,6 +407,33 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "parent.method:post"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}], "text": "sequel-of.year:2020"}}
+{"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": {"changes": [{"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
+{"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}, {"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
+{"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": {"changes": [{"end": 9, "insert": "prequel-of", "reason": "field", "start": 0}, {"end": 15, "insert": "genre", "reason": "field", "start": 10}], "text": "prequel-of.genre:horor"}}
+{"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": {"changes": [{"end": 9, "insert": "sequel-to", "reason": "field", "start": 0}, {"end": 24, "insert": "kind", "reason": "field", "start": 21}], "text": "sequel-to.prequel-of.kind:tv"}}
+{"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"caret": 27, "op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "sequel-of", "reason": "field", "start": 1}], "text": "-sequel-of.kind:tv"}}
+{"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "catalog", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 17, "op": "correct", "schema": "catalog", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
@@ -3443,6 +3470,33 @@
 {"case": {"op": "correct", "schema": "units", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "units", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "units", "source": "parent.method:post"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "units", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "units", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "units", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "units", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "units", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "units", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "units", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "units", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "units", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"caret": 27, "op": "correct", "schema": "units", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "units", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"caret": 18, "op": "correct", "schema": "units", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "units", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "units", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "units", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 17, "op": "correct", "schema": "units", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
@@ -6455,6 +6509,33 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "dynamic", "source": "parent.method:post"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "dynamic", "source": "sequal-of.year:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "dynamic", "source": "sequel-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"caret": 19, "op": "correct", "schema": "dynamic", "source": "sequal-of.yera:2020"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "dynamic", "source": "prequl-of.gnere:horor"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "dynamic", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"caret": 27, "op": "correct", "schema": "dynamic", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"caret": 18, "op": "correct", "schema": "dynamic", "source": "-sequal-of.kind:tv"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "dynamic", "source": "sequel-of.sequel-of:x"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 8, "op": "correct", "schema": "dynamic", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"caret": 17, "op": "correct", "schema": "dynamic", "source": "sequal-of.xyzzy:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}

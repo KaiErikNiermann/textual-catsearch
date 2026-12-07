@@ -241,18 +241,46 @@ class _Reader[Row]:
     def _key(
         self, at: int, head: str, faults: set[Fault]
     ) -> tuple[list[Change], Field[Row] | None]:
-        """The key at ``at``, swapped for the nearest field when it names none; and its field."""
+        """The key at ``at``, and its field: when it names none, each segment of its path that
+        names nothing is swapped for the nearest name that fits there (a relation before a
+        ``.``, a field at the end), as long as the whole path then resolves."""
         _, spec = stepped(head, self.schema)
-        if spec is not None or Fault.UNKNOWN_FIELD not in faults or not _KEY.fullmatch(head):
+        if spec is not None or Fault.UNKNOWN_FIELD not in faults:
             return [], spec
-        if (best := nearest(head, self._keys())) is None:
+        segments = head.split(".")
+        found = [self._near_segment(s, i == len(segments) - 1) for i, s in enumerate(segments)]
+        names = [name for name in found if name is not None]
+        if len(names) < len(found) or (spec := stepped(".".join(names), self.schema)[1]) is None:
             return [], None
-        return [Change(at, at + len(head), best, "field")], self.schema.field(best)
+        out: list[Change] = []
+        for segment, name in zip(segments, names, strict=True):
+            if name != segment:
+                out.append(Change(at, at + len(segment), name, "field"))
+            at += len(segment) + 1
+        return out, spec
+
+    def _near_segment(self, segment: str, last: bool) -> str | None:
+        """``segment`` if it names a field (``last``) or a relation (before a ``.``); else the
+        nearest name that does; else ``None``."""
+        if not _KEY.fullmatch(segment):
+            return None
+        if last:
+            found = self.schema.field(segment) is not None
+            return segment if found else nearest(segment, self._keys())
+        found = self.schema.relation(segment) is not None
+        return segment if found else nearest(segment, self._relations())
 
     def _keys(self) -> list[VocabEntry]:
         return [
             VocabEntry(name)
             for spec in self.schema.fields.values()
+            for name in (spec.name, *spec.aliases)
+        ]
+
+    def _relations(self) -> list[VocabEntry]:
+        return [
+            VocabEntry(name)
+            for spec in self.schema.relations.values()
             for name in (spec.name, *spec.aliases)
         ]
 

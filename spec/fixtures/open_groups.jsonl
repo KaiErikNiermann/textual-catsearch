@@ -136,6 +136,15 @@
 {"case": {"op": "open_groups", "source": "state:wached"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "state:watched,unknown"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "parent.method:post"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequal-of.year:2020"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.yera:2020"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequal-of.yera:2020"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "prequl-of.gnere:horor"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequal-to.prequel-of.knd:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-sequal-of.kind:tv"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequel-of.sequel-of:x"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "sequal-of.xyzzy:1"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "parnt.level:1"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "field"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "source"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, "}, "expect": 0}

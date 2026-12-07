@@ -8,14 +8,15 @@ to fix rarer, and only ever name keys and values the schema takes.
 from __future__ import annotations
 
 from collections import Counter
+from collections.abc import Iterable
 
 import pytest
-from hypothesis import given, settings
+from hypothesis import assume, given, settings
 from hypothesis import strategies as st
 
-from catalog import SCHEMA
+from catalog import SCHEMA, Work
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
-from textual_catsearch import Fault, VocabEntry, Vocabulary, parse
+from textual_catsearch import Fault, Field, Relation, VocabEntry, Vocabulary, fold, parse
 from textual_catsearch.correct import correct, distance, nearest
 
 VOCAB = Vocabulary(
@@ -44,6 +45,13 @@ VOCAB = Vocabulary(
         ("-is:watchd", "-is:watched", ["value"]),
         ('cast:"Zendya"', "cast:Zendaya", ["value"]),
         ("gnere:horor", "genre:horror", ["field", "value"]),
+        # a segment of a relation path: relations before a `.`, a field at the end
+        ("sequal-of.year:2020", "sequel-of.year:2020", ["field"]),
+        ("sequel-of.yera:2020", "sequel-of.year:2020", ["field"]),
+        ("sequal-of.yera:2020", "sequel-of.year:2020", ["field", "field"]),
+        ("sequal-to.prequel-of.knd:tv", "sequel-to.prequel-of.kind:tv", ["field", "field"]),
+        ("-sequal-of.genre:horror", "-sequel-of.genre:horror", ["field"]),
+        ("prequl-of.gnere:horor", "prequel-of.genre:horror", ["field", "field", "value"]),
         # a slip the parser reported, fixed as it read it
         ("cast:O.Connor", 'cast:"O.Connor"', ["reserved"]),
         ("genre:a,,b", "genre:a,b", ["empty-item"]),
@@ -80,6 +88,9 @@ def test_the_offer_for_a_slip(source: str, text: str, reasons: list[str]) -> Non
         "genre:a,b+c",  # which grouping was meant is a guess
         "titel",  # a bare word is a title search, never a key
         "nope:dune",  # nothing near `nope`
+        "sequel-of.sequel-of:x",  # a relation cannot end a path, and no field is near
+        "sequal-of.xyzzy:1",  # one segment near, the other not: the path stays unresolved
+        "Mr.Robot: x",  # a dotted title, nothing near
     ],
 )
 def test_nothing_is_offered_where_nothing_is_wrong_or_nothing_is_near(source: str) -> None:
@@ -90,6 +101,9 @@ def test_the_spans_say_where_each_change_landed() -> None:
     found = correct("gnere:horor dune", SCHEMA, VOCAB)
     assert found is not None
     assert [found.text[a:b] for a, b in found.spans] == ["genre", "horror"]
+    found = correct("sequal-of.yera:2020", SCHEMA, VOCAB)
+    assert found is not None
+    assert [found.text[a:b] for a, b in found.spans] == ["sequel-of", "year"]
 
 
 @pytest.mark.parametrize(
@@ -124,10 +138,10 @@ def test_every_offer_keeps_the_laws(source: str) -> None:
     after = Counter(d.fault for d in parse(found.text, SCHEMA).diagnostics)
     for fault in {c.reason for c in found.changes if isinstance(c.reason, Fault)}:
         assert after[fault] < before[fault], (source, found.text, fault)
-    # A key it offers is a key the schema reads.
+    # A key it offers is a key the schema reads: a field, or a relation inside a path.
     for change in found.changes:
         if change.reason == "field":
-            assert SCHEMA.field(change.insert) is not None
+            assert (SCHEMA.field(change.insert) or SCHEMA.relation(change.insert)) is not None
 
 
 @settings(max_examples=1000, deadline=None)
@@ -153,6 +167,8 @@ def test_a_query_with_nothing_to_report_gets_no_slip_fixed(source: str) -> None:
         ("(kind:tv", 8, None),  # a group still open
         ("(kind:tv", None, "(kind:tv)"),
         ("gnere:horror", 3, None),  # a caret inside the clause: it is being edited
+        ("sequal-of.year:", 15, None),  # a path being typed waits like any clause
+        ("sequal-of.year:2020 ", 20, "sequel-of.year:2020 "),
     ],
 )
 def test_a_bar_typing_at_the_caret_is_left_alone(
@@ -160,3 +176,56 @@ def test_a_bar_typing_at_the_caret_is_left_alone(
 ) -> None:
     found = correct(source, SCHEMA, VOCAB, caret)
     assert (found.text if found else None) == text
+
+
+# --- a typo in one segment of a path ----------------------------------------------------------
+def _names(specs: Iterable[Field[Work] | Relation[Work]]) -> list[str]:
+    return sorted(name for spec in specs for name in (spec.name, *spec.aliases))
+
+
+_RELATIONS = _names(SCHEMA.relations.values())
+_FIELDS = _names(SCHEMA.fields.values())
+_LETTERS = "abcdefghijklmnopqrstuvwxyz-"
+
+
+@st.composite
+def typo(draw: st.DrawFn, word: str) -> str:
+    """``word`` one edit away: a character inserted, deleted, replaced, or two swapped."""
+    at = draw(st.integers(0, len(word) - 1))
+    match draw(st.sampled_from(("insert", "delete", "replace", "swap"))):
+        case "insert":
+            return word[:at] + draw(st.sampled_from(_LETTERS)) + word[at:]
+        case "delete":
+            return word[:at] + word[at + 1 :]
+        case "replace":
+            return word[:at] + draw(st.sampled_from(_LETTERS)) + word[at + 1 :]
+        case _:
+            at = min(at, len(word) - 2)
+            return word[:at] + word[at + 1] + word[at] + word[at + 2 :]
+
+
+@st.composite
+def path_typo(draw: st.DrawFn) -> tuple[str, str]:
+    """A path one hop or two deep, and the same path with one segment typed one edit off; the
+    edited segment names nothing and still reads as a key (not empty, no leading ``-``)."""
+    hops = draw(st.lists(st.sampled_from(_RELATIONS), min_size=1, max_size=2))
+    path = [*hops, draw(st.sampled_from(_FIELDS))]
+    i = draw(st.integers(0, len(path) - 1))
+    edited = draw(typo(path[i]))
+    last = i == len(path) - 1
+    named = SCHEMA.field(edited) if last else SCHEMA.relation(edited)
+    assume(edited != path[i] and named is None and edited[:1] not in ("", "-"))
+    return ".".join(path), ".".join([*path[:i], edited, *path[i + 1 :]])
+
+
+@settings(max_examples=2000, deadline=None)
+@given(path_typo())
+def test_a_path_with_one_segment_typed_off_is_put_right(paths: tuple[str, str]) -> None:
+    """Whatever the nearest names are, the offer is a path the schema reads."""
+    _, typed = paths
+    found = correct(f"{typed}:x", SCHEMA, VOCAB)
+    assert found is not None, typed
+    assert Fault.UNKNOWN_FIELD not in {d.fault for d in parse(found.text, SCHEMA).diagnostics}
+    assert [c.reason for c in found.changes] == ["field"]
+    (change,) = found.changes
+    assert distance(fold(typed[change.start : change.end]), fold(change.insert)) <= 1

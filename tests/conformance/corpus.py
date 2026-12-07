@@ -180,6 +180,16 @@ CURATED: Final[tuple[str, ...]] = (
     "state:wached",
     "state:watched,unknown",
     "parent.method:post",
+    # a typo inside a relation path, in each segment and in both
+    "sequal-of.year:2020",
+    "sequel-of.yera:2020",
+    "sequal-of.yera:2020",
+    "prequl-of.gnere:horor",
+    "sequal-to.prequel-of.knd:tv",
+    "-sequal-of.kind:tv",
+    "sequel-of.sequel-of:x",
+    "sequal-of.xyzzy:1",
+    "parnt.level:1",
 )
 
 

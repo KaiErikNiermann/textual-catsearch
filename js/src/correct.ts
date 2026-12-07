@@ -214,16 +214,8 @@ class Reader<Row> {
     const sign = clause.startsWith("-") || clause.startsWith("!") ? 1 : 0;
     const colon = separated(clause, ":")[0]?.[1] ?? clause.length;
     if (colon >= clause.length) return spacedOr(at + lead, clause, faults); // a bare word: nothing to be near
-    const head = clause.slice(sign, colon);
     const start = at + lead;
-    const out: Change[] = [];
-    let [, spec] = stepped(head, this.#schema);
-    if (spec === undefined && faults.has(Fault.UNKNOWN_FIELD) && KEY.test(head)) {
-      const best = nearest(head, this.#keys());
-      if (best === null) return [];
-      out.push({ start: start + sign, end: start + colon, insert: best, reason: "field" });
-      spec = this.#schema.field(best);
-    }
+    const [out, spec] = this.#key(start + sign, clause.slice(sign, colon), faults);
     if (spec === undefined || faults.has(Fault.MIXED_LIST)) return out;
     const valueAt = start + colon + 1;
     const value = clause.slice(colon + 1);
@@ -231,8 +223,42 @@ class Reader<Row> {
     return fixed === undefined ? [...out, ...this.#nearValues(spec, valueAt, value)] : [...out, ...this.#rewritten(clause, spec, valueAt, value, fixed)];
   }
 
+  /**
+   * The key at `at`, and its field: when it names none, each segment of its path that names
+   * nothing is swapped for the nearest name that fits there (a relation before a `.`, a field
+   * at the end), as long as the whole path then resolves.
+   */
+  #key(at: number, head: string, faults: Set<Fault>): [Change[], Field<Row> | undefined] {
+    const [, spec] = stepped(head, this.#schema);
+    if (spec !== undefined || !faults.has(Fault.UNKNOWN_FIELD)) return [[], spec];
+    const segments = head.split(".");
+    const names = segments.map((segment, i) => this.#nearSegment(segment, i === segments.length - 1));
+    if (names.includes(null)) return [[], undefined];
+    const [, fixed] = stepped(names.join("."), this.#schema);
+    if (fixed === undefined) return [[], undefined];
+    const out: Change[] = [];
+    let start = at;
+    for (const [i, segment] of segments.entries()) {
+      const name = names[i] ?? segment;
+      if (name !== segment) out.push({ start, end: start + segment.length, insert: name, reason: "field" });
+      start += segment.length + 1;
+    }
+    return [out, fixed];
+  }
+
+  /** `segment` if it names a field (`last`) or a relation (before a `.`); else the nearest name that does; else `null`. */
+  #nearSegment(segment: string, last: boolean): string | null {
+    if (!KEY.test(segment)) return null;
+    if (last) return this.#schema.field(segment) === undefined ? nearest(segment, this.#keys()) : segment;
+    return this.#schema.relation(segment) === undefined ? nearest(segment, this.#relations()) : segment;
+  }
+
   #keys(): VocabEntry[] {
     return [...this.#schema.fields.values()].flatMap((spec) => [spec.name, ...spec.aliases].map((name) => ({ value: name, uses: 0 })));
+  }
+
+  #relations(): VocabEntry[] {
+    return [...this.#schema.relations.values()].flatMap((spec) => [spec.name, ...spec.aliases].map((name) => ({ value: name, uses: 0 })));
   }
 
   /** The value written out as the parser read it: what quoting or a dropped item fixes. */

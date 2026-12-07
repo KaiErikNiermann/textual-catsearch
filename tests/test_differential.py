@@ -26,6 +26,7 @@ from conformance.corpus import AWKWARD, random_source
 from conformance.ops import run
 from conformance.oracle import Oracle, node
 from conformance.schemas import SchemaName, schema, vocabulary
+from test_correct import path_typo
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
 from textual_catsearch import Term, parse, quote, to_json
 
@@ -129,6 +130,17 @@ def test_matching_rows_that_carry_the_values_agrees(
     name, source = named
     _same(oracle, {"op": "match", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source})
+
+
+@_SETTINGS
+@given(path_typo(), st.sampled_from(("x", "2020", "horor", "tv", "")))
+def test_correcting_a_typo_in_a_path_agrees(
+    oracle: Oracle, paths: tuple[str, str], value: str
+) -> None:
+    source = f"{paths[1]}:{value}"
+    _same(oracle, {"op": "correct", "schema": "catalog", "source": source})
+    _same(oracle, {"op": "correct", "schema": "catalog", "source": source, "caret": len(source)})
+    _same(oracle, {"op": "parse", "schema": "catalog", "source": source})
 
 
 @_SETTINGS
