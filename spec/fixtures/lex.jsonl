@@ -147,6 +147,11 @@
 {"case": {"op": "lex", "source": "parnt.level:1"}, "expect": [{"end": 13, "runs": [["parnt.level:1", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "year:1 \"+x\""}, "expect": [{"end": 6, "runs": [["year:1", false]], "start": 0}, {"end": 11, "runs": [["+x", true]], "start": 7}]}
 {"case": {"op": "lex", "source": "genre:a \"+b\" c"}, "expect": [{"end": 7, "runs": [["genre:a", false]], "start": 0}, {"end": 12, "runs": [["+b", true]], "start": 8}, {"end": 14, "runs": [["c", false]], "start": 13}]}
+{"case": {"op": "lex", "source": "genre:crime tag:crama"}, "expect": [{"end": 11, "runs": [["genre:crime", false]], "start": 0}, {"end": 21, "runs": [["tag:crama", false]], "start": 12}]}
+{"case": {"op": "lex", "source": "theme:mythology kind:aovie"}, "expect": [{"end": 15, "runs": [["theme:mythology", false]], "start": 0}, {"end": 26, "runs": [["kind:aovie", false]], "start": 16}]}
+{"case": {"op": "lex", "source": "name:exact name:adge"}, "expect": [{"end": 10, "runs": [["name:exact", false]], "start": 0}, {"end": 20, "runs": [["name:adge", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "method:GET text:adle"}, "expect": [{"end": 10, "runs": [["method:GET", false]], "start": 0}, {"end": 20, "runs": [["text:adle", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "theme:mythology knd:aovie"}, "expect": [{"end": 15, "runs": [["theme:mythology", false]], "start": 0}, {"end": 25, "runs": [["knd:aovie", false]], "start": 16}]}
 {"case": {"op": "lex", "source": "field"}, "expect": [{"end": 5, "runs": [["field", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:drama, "}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}]}
@@ -815,6 +820,8 @@
 {"case": {"op": "lex", "source": "genre:horror "}, "expect": [{"end": 12, "runs": [["genre:horror", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "did you mean"}, "expect": [{"end": 3, "runs": [["did", false]], "start": 0}, {"end": 7, "runs": [["you", false]], "start": 4}, {"end": 12, "runs": [["mean", false]], "start": 8}]}
 {"case": {"op": "lex", "source": "gnere:horror kind:"}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}, {"end": 18, "runs": [["kind:", false]], "start": 13}]}
+{"case": {"op": "lex", "source": "did you mean kind:movie genre:dart?"}, "expect": [{"end": 3, "runs": [["did", false]], "start": 0}, {"end": 7, "runs": [["you", false]], "start": 4}, {"end": 12, "runs": [["mean", false]], "start": 8}, {"end": 23, "runs": [["kind:movie", false]], "start": 13}, {"end": 35, "runs": [["genre:dart?", false]], "start": 24}]}
+{"case": {"op": "lex", "source": "did you mean kind:movie genre:cart?"}, "expect": [{"end": 3, "runs": [["did", false]], "start": 0}, {"end": 7, "runs": [["you", false]], "start": 4}, {"end": 12, "runs": [["mean", false]], "start": 8}, {"end": 23, "runs": [["kind:movie", false]], "start": 13}, {"end": 35, "runs": [["genre:cart?", false]], "start": 24}]}
 {"case": {"op": "lex", "source": "Dir Sinners"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 11, "runs": [["Sinners", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "Dir Weapons"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 11, "runs": [["Weapons", false]], "start": 4}]}
 {"case": {"op": "lex", "source": "Dir Dune"}, "expect": [{"end": 3, "runs": [["Dir", false]], "start": 0}, {"end": 8, "runs": [["Dune", false]], "start": 4}]}
@@ -847,12 +854,16 @@
 {"case": {"op": "lex", "source": "gnere:horror "}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "gnere:horr"}, "expect": [{"end": 10, "runs": [["gnere:horr", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "gnere:horror ki"}, "expect": [{"end": 12, "runs": [["gnere:horror", false]], "start": 0}, {"end": 15, "runs": [["ki", false]], "start": 13}]}
+{"case": {"op": "lex", "source": "kind:movie genre:gart "}, "expect": [{"end": 10, "runs": [["kind:movie", false]], "start": 0}, {"end": 21, "runs": [["genre:gart", false]], "start": 11}]}
+{"case": {"op": "lex", "source": "kind:movie genre:cart "}, "expect": [{"end": 10, "runs": [["kind:movie", false]], "start": 0}, {"end": 21, "runs": [["genre:cart", false]], "start": 11}]}
 {"case": {"op": "lex", "source": "bar"}, "expect": [{"end": 3, "runs": [["bar", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "rows"}, "expect": [{"end": 4, "runs": [["rows", false]], "start": 0}]}
 {"case": {"op": "lex", "source": ".catsearch--hint"}, "expect": [{"end": 16, "runs": [[".catsearch--hint", false]], "start": 0}]}
 {"case": {"op": "lex", "source": " kind:movie"}, "expect": [{"end": 11, "runs": [["kind:movie", false]], "start": 1}]}
 {"case": {"op": "lex", "source": "fruit"}, "expect": [{"end": 5, "runs": [["fruit", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "nope:1 "}, "expect": [{"end": 6, "runs": [["nope:1", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "cart"}, "expect": [{"end": 4, "runs": [["cart", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "dart"}, "expect": [{"end": 4, "runs": [["dart", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u001b\n\u009b"}, "expect": [{"end": 1, "runs": [["\u001b", false]], "start": 0}, {"end": 3, "runs": [["\u009b", false]], "start": 2}]}
 {"case": {"op": "lex", "source": "link"}, "expect": [{"end": 4, "runs": [["link", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:\"\ud55c\uad6d\uc5b4\",'Dune' a OR 2717 OR !platform:\"Two)dune\" genre:\"level\",dune,\u0411\u0440\u0430\u0442 \"odyssey=us\""}, "expect": [{"end": 16, "runs": [["tag:", false], ["\ud55c\uad6d\uc5b4", true], [",'Dune'", false]], "start": 0}, {"end": 18, "runs": [["a", false]], "start": 17}, {"end": 21, "runs": [["OR", false]], "start": 19}, {"end": 26, "runs": [["2717", false]], "start": 22}, {"end": 29, "runs": [["OR", false]], "start": 27}, {"end": 50, "runs": [["!platform:", false], ["Two)dune", true]], "start": 30}, {"end": 74, "runs": [["genre:", false], ["level", true], [",dune,\u0411\u0440\u0430\u0442", false]], "start": 51}, {"end": 87, "runs": [["odyssey=us", true]], "start": 75}]}

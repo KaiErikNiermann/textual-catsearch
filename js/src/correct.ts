@@ -55,6 +55,13 @@ const KEY = /^\w[\w-]*$/u;
  * and so does the close of something still open only spaces before a caret at the end
  * (`kind:tv OR `, `genre:a, `, `(kind:tv`). A finished clause's own fix shows at once.
  *
+ * `rows` are what the query searches, as a search engine checks its own suggestion: a near-miss
+ * key or value is then picked by distance, then by how many rows the corrected query keeps, then
+ * uses, then code point; a value that would leave no rows is not offered. Each pick is counted
+ * with the query's other changes made as they are without `rows`. A key keeps its place even
+ * when the query keeps nothing, since its value may be what is wrong. Fixes of reported slips
+ * are offered whatever the rows.
+ *
  * @group Did you mean
  */
 export function correct<Row>(
@@ -62,9 +69,81 @@ export function correct<Row>(
   schema: Schema<Row>,
   vocab: Vocabulary | null = null,
   caret: number | null = null,
+  rows: Iterable<Row> | null = null,
 ): Correction | null {
-  const changes = new Reader(source, schema, vocab ?? new Vocabulary()).changes();
-  return applied(source, caret === null ? changes : changes.filter((c) => !typing(source, caret, c)));
+  const reader = new Reader(source, schema, vocab ?? new Vocabulary());
+  let changes = reader.changes();
+  if (caret !== null) changes = changes.filter((c) => !typing(source, caret, c));
+  if (rows !== null) changes = counted(source, schema, changes, reader.options, [...rows]);
+  return applied(source, changes);
+}
+
+/** A name or value a near-miss change could insert, and what ranks it. */
+interface Option {
+  readonly distance: number;
+  readonly uses: number;
+  /** As compared, for the code-point tie. */
+  readonly value: string;
+  /** As written into the query. */
+  readonly insert: string;
+}
+
+/** Every candidate a slip away from `word` (see `nearest`), the nearest first. */
+function options(word: string, candidates: readonly VocabEntry[], write: (value: string) => string = (v) => v): Option[] {
+  const needle = fold(word);
+  const limit = [...needle].length <= 4 ? 1 : 2;
+  const found: Option[] = [];
+  for (const entry of candidates) {
+    const d = distance(needle, fold(entry.value));
+    if (d > 0 && d <= limit) found.push({ distance: d, uses: entry.uses, value: entry.value, insert: write(entry.value) });
+  }
+  return found.toSorted((a, b) => a.distance - b.distance || b.uses - a.uses || compareCodePoints(a.value, b.value));
+}
+
+/**
+ * `changes` with each near miss picked again by the rows its query keeps, counted with the
+ * other changes as they were picked without rows, so no pick depends on the order.
+ */
+function counted<Row>(source: string, schema: Schema<Row>, changes: readonly Change[], choices: ReadonlyMap<Change, readonly Option[]>, rows: readonly Row[]): Change[] {
+  const out: Change[] = [];
+  for (const [i, change] of changes.entries()) {
+    const offered = choices.get(change);
+    if (offered === undefined || offered.length === 0) {
+      out.push(change);
+      continue;
+    }
+    const picked = recounted(source, schema, [changes.slice(0, i), change, changes.slice(i + 1)], offered, rows);
+    if (picked !== null) out.push(picked);
+  }
+  return out;
+}
+
+/**
+ * The change between `around`'s others, with the option that ranks first once the rows are
+ * counted; `null` for a value whose every option leaves no rows.
+ */
+function recounted<Row>(
+  source: string,
+  schema: Schema<Row>,
+  around: readonly [readonly Change[], Change, readonly Change[]],
+  offered: readonly Option[],
+  rows: readonly Row[],
+): Change | null {
+  const [before, change, after] = around;
+  let best: { readonly option: Option; readonly kept: number } | null = null;
+  for (const option of offered) {
+    const trial = [...before, { ...change, insert: option.insert }, ...after];
+    const kept = parse(applied(source, trial)?.text ?? source, schema).filter(rows).length;
+    if (kept === 0 && change.reason !== "field") continue;
+    if (best === null || ranksBefore(option, kept, best.option, best.kept)) best = { option, kept };
+  }
+  return best === null ? null : { ...change, insert: best.option.insert };
+}
+
+/** Distance, then rows kept, then uses, then code point. */
+function ranksBefore(a: Option, aKept: number, b: Option, bKept: number): boolean {
+  const order = a.distance - b.distance || bKept - aKept || b.uses - a.uses || compareCodePoints(a.value, b.value) || compareCodePoints(a.insert, b.insert);
+  return order < 0;
 }
 
 /** What a query still being typed has open at its end, rather than wrong. */
@@ -125,19 +204,7 @@ export function distance(a: string, b: string): number {
  * order. `null` when nothing is that close, and for an exact match.
  */
 export function nearest(word: string, candidates: readonly VocabEntry[]): string | null {
-  const needle = fold(word);
-  const limit = [...needle].length <= 4 ? 1 : 2;
-  let best: { d: number; uses: number; value: string } | null = null;
-  for (const entry of candidates) {
-    const d = distance(needle, fold(entry.value));
-    if (d === 0 || d > limit) continue;
-    const better =
-      best === null ||
-      d < best.d ||
-      (d === best.d && (entry.uses > best.uses || (entry.uses === best.uses && compareCodePoints(entry.value, best.value) < 0)));
-    if (better) best = { d, uses: entry.uses, value: entry.value };
-  }
-  return best?.value ?? null;
+  return options(word, candidates)[0]?.value ?? null;
 }
 
 /**
@@ -192,6 +259,8 @@ class Reader<Row> {
   readonly #schema: Schema<Row>;
   readonly #vocab: Vocabulary;
   readonly #diagnostics;
+  /** Every option each near-miss change had, for `correct` to count rows over. */
+  readonly options = new Map<Change, readonly Option[]>();
 
   constructor(source: string, schema: Schema<Row>, vocab: Vocabulary) {
     this.#source = source;
@@ -240,7 +309,11 @@ class Reader<Row> {
     let start = at;
     for (const [i, segment] of segments.entries()) {
       const name = names[i] ?? segment;
-      if (name !== segment) out.push({ start, end: start + segment.length, insert: name, reason: "field" });
+      if (name !== segment) {
+        const change: Change = { start, end: start + segment.length, insert: name, reason: "field" };
+        this.options.set(change, options(segment, i === segments.length - 1 ? this.#keys() : this.#relations()));
+        out.push(change);
+      }
       start += segment.length + 1;
     }
     return [out, fixed];
@@ -286,10 +359,13 @@ class Reader<Row> {
       if (core === "" || !whole(core)) continue;
       const word = stripChars(core, QUOTE);
       if (casefold(word) === NOTHING || offered(spec, word, pool)) continue;
-      const best = nearest(word, pool);
-      if (best === null) continue;
+      const near = options(word, pool, (v) => quote(v, extra));
+      const [best] = near;
+      if (best === undefined) continue;
       const left = lo + segment.length - lstrip(segment).length;
-      out.push({ start: at + left, end: at + left + core.length, insert: quote(best, extra), reason: "value" });
+      const change: Change = { start: at + left, end: at + left + core.length, insert: best.insert, reason: "value" };
+      this.options.set(change, near);
+      out.push(change);
     }
     return out;
   }

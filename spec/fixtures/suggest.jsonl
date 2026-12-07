@@ -440,6 +440,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:action \"+b\" c", "detail": "genre \u00b7 1", "end": 7, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}]}
 {"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:action \"+b\" c", "detail": "genre \u00b7 1", "end": 7, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}]}
 {"case": {"cursor": 14, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:a \"+b\" cast:", "detail": "field", "end": 14, "insert": "cast:", "kind": "field", "label": "cast:", "start": 13}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": [{"applied": "genre:crime tag:crama", "detail": "genre \u00b7 2", "end": 11, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": [{"applied": "genre:crime tag:crama", "detail": "genre \u00b7 2", "end": 11, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}]}
+{"case": {"cursor": 21, "op": "suggest", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": [{"applied": "theme:mythology kind:aovie", "detail": "theme \u00b7 1", "end": 15, "insert": "theme:mythology", "kind": "value", "label": "mythology", "start": 0}]}
+{"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": [{"applied": "theme:mythology kind:aovie", "detail": "theme \u00b7 1", "end": 15, "insert": "theme:mythology", "kind": "value", "label": "mythology", "start": 0}]}
+{"case": {"cursor": 26, "op": "suggest", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "catalog", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "catalog", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "catalog", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": [{"applied": "theme:mythology knd:aovie", "detail": "theme \u00b7 1", "end": 15, "insert": "theme:mythology", "kind": "value", "label": "mythology", "start": 0}]}
+{"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": [{"applied": "theme:mythology knd:aovie", "detail": "theme \u00b7 1", "end": 15, "insert": "theme:mythology", "kind": "value", "label": "mythology", "start": 0}]}
+{"case": {"cursor": 25, "op": "suggest", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
@@ -2388,6 +2403,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 18, "op": "suggest", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": [{"applied": "gnere:horror kind:movie", "detail": "kind \u00b7 6", "end": 18, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 13}, {"applied": "gnere:horror kind:tv", "detail": "kind \u00b7 4", "end": 18, "insert": "kind:tv", "kind": "value", "label": "tv", "start": 13}, {"applied": "gnere:horror kind:game", "detail": "kind \u00b7 2", "end": 18, "insert": "kind:game", "kind": "value", "label": "game", "start": 13}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": [{"applied": "did you mean kind:movie genre:dart?", "detail": "kind \u00b7 6", "end": 23, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 13}]}
+{"case": {"cursor": 35, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": [{"applied": "did you mean kind:movie genre:cart?", "detail": "kind \u00b7 6", "end": 23, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 13}]}
+{"case": {"cursor": 35, "op": "suggest", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "Dir Sinners"}, "expect": [{"applied": "director: Sinners", "detail": "field", "end": 3, "insert": "director:", "kind": "field", "label": "director:", "start": 0}]}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "Dir Sinners"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "Dir Sinners"}, "expect": []}
@@ -2482,6 +2503,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 15, "op": "suggest", "schema": "catalog", "source": "gnere:horror ki"}, "expect": [{"applied": "gnere:horror kind:", "detail": "field", "end": 15, "insert": "kind:", "kind": "field", "label": "kind:", "start": 13}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": [{"applied": "kind:movie genre:gart ", "detail": "kind \u00b7 6", "end": 10, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 0}]}
+{"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": [{"applied": "kind:movie genre:gart cast:", "detail": "field", "end": 22, "insert": "cast:", "kind": "field", "label": "cast:", "start": 22}, {"applied": "kind:movie genre:gart director:", "detail": "field", "end": 22, "insert": "director:", "kind": "field", "label": "director:", "start": 22}, {"applied": "kind:movie genre:gart genre:", "detail": "field", "end": 22, "insert": "genre:", "kind": "field", "label": "genre:", "start": 22}, {"applied": "kind:movie genre:gart is:", "detail": "field", "end": 22, "insert": "is:", "kind": "field", "label": "is:", "start": 22}, {"applied": "kind:movie genre:gart kind:", "detail": "field", "end": 22, "insert": "kind:", "kind": "field", "label": "kind:", "start": 22}, {"applied": "kind:movie genre:gart person:", "detail": "field", "end": 22, "insert": "person:", "kind": "field", "label": "person:", "start": 22}, {"applied": "kind:movie genre:gart platform:", "detail": "field", "end": 22, "insert": "platform:", "kind": "field", "label": "platform:", "start": 22}, {"applied": "kind:movie genre:gart prequel-of.", "detail": "relation", "end": 22, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 22}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": [{"applied": "kind:movie genre:cart ", "detail": "kind \u00b7 6", "end": 10, "insert": "kind:movie", "kind": "value", "label": "movie", "start": 0}]}
+{"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": [{"applied": "kind:movie genre:cart cast:", "detail": "field", "end": 22, "insert": "cast:", "kind": "field", "label": "cast:", "start": 22}, {"applied": "kind:movie genre:cart director:", "detail": "field", "end": 22, "insert": "director:", "kind": "field", "label": "director:", "start": 22}, {"applied": "kind:movie genre:cart genre:", "detail": "field", "end": 22, "insert": "genre:", "kind": "field", "label": "genre:", "start": 22}, {"applied": "kind:movie genre:cart is:", "detail": "field", "end": 22, "insert": "is:", "kind": "field", "label": "is:", "start": 22}, {"applied": "kind:movie genre:cart kind:", "detail": "field", "end": 22, "insert": "kind:", "kind": "field", "label": "kind:", "start": 22}, {"applied": "kind:movie genre:cart person:", "detail": "field", "end": 22, "insert": "person:", "kind": "field", "label": "person:", "start": 22}, {"applied": "kind:movie genre:cart platform:", "detail": "field", "end": 22, "insert": "platform:", "kind": "field", "label": "platform:", "start": 22}, {"applied": "kind:movie genre:cart prequel-of.", "detail": "relation", "end": 22, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 22}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "bar"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "bar"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "bar"}, "expect": []}
@@ -2500,6 +2527,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "nope:1 "}, "expect": [{"applied": "nope:1 cast:", "detail": "field", "end": 7, "insert": "cast:", "kind": "field", "label": "cast:", "start": 7}, {"applied": "nope:1 director:", "detail": "field", "end": 7, "insert": "director:", "kind": "field", "label": "director:", "start": 7}, {"applied": "nope:1 genre:", "detail": "field", "end": 7, "insert": "genre:", "kind": "field", "label": "genre:", "start": 7}, {"applied": "nope:1 is:", "detail": "field", "end": 7, "insert": "is:", "kind": "field", "label": "is:", "start": 7}, {"applied": "nope:1 kind:", "detail": "field", "end": 7, "insert": "kind:", "kind": "field", "label": "kind:", "start": 7}, {"applied": "nope:1 person:", "detail": "field", "end": 7, "insert": "person:", "kind": "field", "label": "person:", "start": 7}, {"applied": "nope:1 platform:", "detail": "field", "end": 7, "insert": "platform:", "kind": "field", "label": "platform:", "start": 7}, {"applied": "nope:1 prequel-of.", "detail": "relation", "end": 7, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 7}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "cart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "cart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "cart"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "dart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "dart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": "dart"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": []}
@@ -3512,6 +3545,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 21, "op": "suggest", "schema": "units", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 26, "op": "suggest", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "name:exact name:adge"}, "expect": [{"applied": "name:exact name:adge", "detail": "name \u00b7 1", "end": 10, "insert": "name:exact", "kind": "value", "label": "exact", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "name:exact name:adge"}, "expect": [{"applied": "name:exact name:adge", "detail": "name \u00b7 1", "end": 10, "insert": "name:exact", "kind": "value", "label": "exact", "start": 0}]}
+{"case": {"cursor": 20, "op": "suggest", "schema": "units", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "units", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "units", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
@@ -5460,6 +5508,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "units", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 18, "op": "suggest", "schema": "units", "source": "gnere:horror kind:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 35, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
+{"case": {"cursor": 35, "op": "suggest", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "Dir Sinners"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "Dir Sinners"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "Dir Sinners"}, "expect": []}
@@ -5554,6 +5608,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 15, "op": "suggest", "schema": "units", "source": "gnere:horror ki"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "units", "source": "kind:movie genre:gart "}, "expect": [{"applied": "kind:movie genre:gart took:", "detail": "field", "end": 22, "insert": "took:", "kind": "field", "label": "took:", "start": 22}, {"applied": "kind:movie genre:gart year:", "detail": "field", "end": 22, "insert": "year:", "kind": "field", "label": "year:", "start": 22}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "kind:movie genre:cart "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "kind:movie genre:cart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "units", "source": "kind:movie genre:cart "}, "expect": [{"applied": "kind:movie genre:cart took:", "detail": "field", "end": 22, "insert": "took:", "kind": "field", "label": "took:", "start": 22}, {"applied": "kind:movie genre:cart year:", "detail": "field", "end": 22, "insert": "year:", "kind": "field", "label": "year:", "start": 22}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "bar"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "bar"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "bar"}, "expect": []}
@@ -5572,6 +5632,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "nope:1 "}, "expect": [{"applied": "nope:1 took:", "detail": "field", "end": 7, "insert": "took:", "kind": "field", "label": "took:", "start": 7}, {"applied": "nope:1 year:", "detail": "field", "end": 7, "insert": "year:", "kind": "field", "label": "year:", "start": 7}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "cart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "cart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "cart"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "dart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "dart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": "dart"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "\u001b\n\u009b"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "\u001b\n\u009b"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "\u001b\n\u009b"}, "expect": []}
@@ -6560,6 +6626,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 14, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 21, "op": "suggest", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 26, "op": "suggest", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": [{"applied": "method:GET text:adle", "detail": "method \u00b7 1", "end": 10, "insert": "method:GET", "kind": "value", "label": "GET", "start": 0}]}
+{"case": {"cursor": 10, "op": "suggest", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": [{"applied": "method:GET text:adle", "detail": "method \u00b7 1", "end": 10, "insert": "method:GET", "kind": "value", "label": "GET", "start": 0}]}
+{"case": {"cursor": 20, "op": "suggest", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": []}
+{"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
@@ -8508,6 +8589,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 9, "op": "suggest", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": []}
 {"case": {"cursor": 18, "op": "suggest", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 35, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
+{"case": {"cursor": 17, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
+{"case": {"cursor": 35, "op": "suggest", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "Dir Sinners"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "Dir Sinners"}, "expect": []}
 {"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "Dir Sinners"}, "expect": []}
@@ -8602,6 +8689,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": []}
 {"case": {"cursor": 15, "op": "suggest", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": [{"applied": "kind:movie genre:gart kv:", "detail": "field", "end": 22, "insert": "kv:", "kind": "field", "label": "kv:", "start": 22}, {"applied": "kind:movie genre:gart level:", "detail": "field", "end": 22, "insert": "level:", "kind": "field", "label": "level:", "start": 22}, {"applied": "kind:movie genre:gart method:", "detail": "field", "end": 22, "insert": "method:", "kind": "field", "label": "method:", "start": 22}, {"applied": "kind:movie genre:gart parent.", "detail": "relation", "end": 22, "insert": "parent.", "kind": "field", "label": "parent.", "start": 22}, {"applied": "kind:movie genre:gart re:", "detail": "field", "end": 22, "insert": "re:", "kind": "field", "label": "re:", "start": 22}, {"applied": "kind:movie genre:gart status:", "detail": "key \u00b7 3", "end": 22, "insert": "status:", "kind": "field", "label": "status:", "start": 22}, {"applied": "kind:movie genre:gart path:", "detail": "key \u00b7 2", "end": 22, "insert": "path:", "kind": "field", "label": "path:", "start": 22}, {"applied": "kind:movie genre:gart Gr\u00f6\u00dfe:", "detail": "key \u00b7 1", "end": 22, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 22}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": []}
+{"case": {"cursor": 22, "op": "suggest", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": [{"applied": "kind:movie genre:cart kv:", "detail": "field", "end": 22, "insert": "kv:", "kind": "field", "label": "kv:", "start": 22}, {"applied": "kind:movie genre:cart level:", "detail": "field", "end": 22, "insert": "level:", "kind": "field", "label": "level:", "start": 22}, {"applied": "kind:movie genre:cart method:", "detail": "field", "end": 22, "insert": "method:", "kind": "field", "label": "method:", "start": 22}, {"applied": "kind:movie genre:cart parent.", "detail": "relation", "end": 22, "insert": "parent.", "kind": "field", "label": "parent.", "start": 22}, {"applied": "kind:movie genre:cart re:", "detail": "field", "end": 22, "insert": "re:", "kind": "field", "label": "re:", "start": 22}, {"applied": "kind:movie genre:cart status:", "detail": "key \u00b7 3", "end": 22, "insert": "status:", "kind": "field", "label": "status:", "start": 22}, {"applied": "kind:movie genre:cart path:", "detail": "key \u00b7 2", "end": 22, "insert": "path:", "kind": "field", "label": "path:", "start": 22}, {"applied": "kind:movie genre:cart Gr\u00f6\u00dfe:", "detail": "key \u00b7 1", "end": 22, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 22}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "bar"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "bar"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "bar"}, "expect": []}
@@ -8620,6 +8713,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "nope:1 "}, "expect": []}
 {"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "nope:1 "}, "expect": [{"applied": "nope:1 kv:", "detail": "field", "end": 7, "insert": "kv:", "kind": "field", "label": "kv:", "start": 7}, {"applied": "nope:1 level:", "detail": "field", "end": 7, "insert": "level:", "kind": "field", "label": "level:", "start": 7}, {"applied": "nope:1 method:", "detail": "field", "end": 7, "insert": "method:", "kind": "field", "label": "method:", "start": 7}, {"applied": "nope:1 parent.", "detail": "relation", "end": 7, "insert": "parent.", "kind": "field", "label": "parent.", "start": 7}, {"applied": "nope:1 re:", "detail": "field", "end": 7, "insert": "re:", "kind": "field", "label": "re:", "start": 7}, {"applied": "nope:1 status:", "detail": "key \u00b7 3", "end": 7, "insert": "status:", "kind": "field", "label": "status:", "start": 7}, {"applied": "nope:1 path:", "detail": "key \u00b7 2", "end": 7, "insert": "path:", "kind": "field", "label": "path:", "start": 7}, {"applied": "nope:1 Gr\u00f6\u00dfe:", "detail": "key \u00b7 1", "end": 7, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 7}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "cart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "cart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "cart"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "dart"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "dart"}, "expect": []}
+{"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": "dart"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": [{"applied": "status:\n\u009b", "detail": "key \u00b7 3", "end": 1, "insert": "status:", "kind": "field", "label": "status:", "start": 0}, {"applied": "path:\n\u009b", "detail": "key \u00b7 2", "end": 1, "insert": "path:", "kind": "field", "label": "path:", "start": 0}, {"applied": "Gr\u00f6\u00dfe:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 0}, {"applied": "http.status:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 0}, {"applied": "userId:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "userId:", "kind": "field", "label": "userId:", "start": 0}]}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": [{"applied": "status:\n\u009b", "detail": "key \u00b7 3", "end": 1, "insert": "status:", "kind": "field", "label": "status:", "start": 0}, {"applied": "path:\n\u009b", "detail": "key \u00b7 2", "end": 1, "insert": "path:", "kind": "field", "label": "path:", "start": 0}, {"applied": "Gr\u00f6\u00dfe:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 0}, {"applied": "http.status:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 0}, {"applied": "userId:\n\u009b", "detail": "key \u00b7 1", "end": 1, "insert": "userId:", "kind": "field", "label": "userId:", "start": 0}]}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": [{"applied": "\u001b\nstatus:", "detail": "key \u00b7 3", "end": 3, "insert": "status:", "kind": "field", "label": "status:", "start": 2}, {"applied": "\u001b\npath:", "detail": "key \u00b7 2", "end": 3, "insert": "path:", "kind": "field", "label": "path:", "start": 2}, {"applied": "\u001b\nGr\u00f6\u00dfe:", "detail": "key \u00b7 1", "end": 3, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 2}, {"applied": "\u001b\nhttp.status:", "detail": "key \u00b7 1", "end": 3, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 2}, {"applied": "\u001b\nuserId:", "detail": "key \u00b7 1", "end": 3, "insert": "userId:", "kind": "field", "label": "userId:", "start": 2}]}

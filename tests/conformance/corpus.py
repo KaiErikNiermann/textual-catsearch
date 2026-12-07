@@ -193,6 +193,12 @@ CURATED: Final[tuple[str, ...]] = (
     # a bare word that starts with `+`, after a keyed clause it must not join
     'year:1 "+x"',
     'genre:a "+b" c',
+    # near misses the spec's rows decide (found by trying every one-edit typo against them)
+    "genre:crime tag:crama",  # drama is used more; only crime keeps a crime row
+    "theme:mythology kind:aovie",  # no mythology movie: the value goes
+    "name:exact name:adge",
+    "method:GET text:adle",
+    "theme:mythology knd:aovie",  # the key stays though its query keeps nothing
 )
 
 

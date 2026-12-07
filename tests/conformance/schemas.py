@@ -34,7 +34,7 @@ from textual_catsearch import (
 )
 from textual_catsearch.text import fold
 
-__all__ = ["SPEC", "SchemaName", "rows", "schema", "vocabulary"]
+__all__ = ["SPEC", "SchemaName", "made_rows", "rows", "schema", "vocabulary"]
 
 SPEC = Path(__file__).resolve().parents[2] / "spec"
 
@@ -147,6 +147,11 @@ def schema(name: SchemaName) -> Schema[Any]:
 @cache
 def rows(name: SchemaName) -> tuple[Any, ...]:
     data: list[dict[str, Any]] = json.loads((SPEC / "rows" / f"{name}.json").read_text("utf-8"))
+    return made_rows(name, data)
+
+
+def made_rows(name: SchemaName, data: list[dict[str, Any]]) -> tuple[Any, ...]:
+    """Rows of ``name``'s schema from their JSON, as ``spec/rows`` holds them."""
     match name:
         case "catalog":
             return tuple(_work(d) for d in data)

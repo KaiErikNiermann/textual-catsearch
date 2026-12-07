@@ -20,7 +20,7 @@ Corrections are one layer deep: after taking one, correct again.
 from __future__ import annotations
 
 import re
-from collections.abc import Sequence
+from collections.abc import Callable, Iterable, Mapping, Sequence
 from dataclasses import dataclass, replace
 from typing import Final, Literal
 
@@ -89,7 +89,11 @@ class Correction:
 
 
 def correct[Row](
-    source: str, schema: Schema[Row], vocab: Vocabulary | None = None, caret: int | None = None
+    source: str,
+    schema: Schema[Row],
+    vocab: Vocabulary | None = None,
+    caret: int | None = None,
+    rows: Iterable[Row] | None = None,
 ) -> Correction | None:
     """The query with its slips fixed, or ``None`` when there is nothing to fix.
 
@@ -97,11 +101,89 @@ def correct[Row](
     until the clause is done, and so does the close of something still open only spaces
     before a caret at the end (``kind:tv OR ``, ``genre:a, ``, ``(kind:tv``), so ``genre:horo``
     is not corrected on its way to ``horror``. A finished clause's own fix shows at once.
+
+    ``rows`` are what the query searches, as a search engine checks its own suggestion: a
+    near-miss key or value is then picked by distance, then by how many rows the corrected
+    query keeps, then uses, then code point; a value that would leave no rows is not offered.
+    Each pick is counted with the query's other changes made as they are without ``rows``. A
+    key keeps its place even when the query keeps nothing, since its value may be what is
+    wrong. Fixes of reported slips are offered whatever the rows.
     """
-    changes = _Reader(source, schema, vocab or Vocabulary()).changes()
+    reader = _Reader(source, schema, vocab or Vocabulary())
+    changes = reader.changes()
     if caret is not None:
         changes = tuple(c for c in changes if not _typing(source, caret, c))
+    if rows is not None:
+        changes = _counted(source, schema, changes, reader.options, tuple(rows))
     return applied(source, changes)
+
+
+@dataclass(frozen=True, slots=True)
+class _Option:
+    """A name or value a near-miss change could insert, and what ranks it."""
+
+    distance: int
+    uses: int
+    value: str  # as compared, for the code-point tie
+    insert: str  # as written into the query
+
+
+def _options(
+    word: str, candidates: Sequence[VocabEntry], write: Callable[[str], str] = str
+) -> tuple[_Option, ...]:
+    """Every candidate a slip away from ``word`` (see :func:`nearest`), the nearest first."""
+    needle = fold(word)
+    limit = 1 if len(needle) <= 4 else 2
+    found = (
+        _Option(d, entry.uses, entry.value, write(entry.value))
+        for entry in candidates
+        if 0 < (d := distance(needle, fold(entry.value))) <= limit
+    )
+    return tuple(sorted(found, key=lambda o: (o.distance, -o.uses, o.value)))
+
+
+def _counted[Row](
+    source: str,
+    schema: Schema[Row],
+    changes: Sequence[Change],
+    options: Mapping[Change, tuple[_Option, ...]],
+    rows: Sequence[Row],
+) -> tuple[Change, ...]:
+    """``changes`` with each near miss picked again by the rows its query keeps, counted with
+    the other changes as they were picked without rows, so no pick depends on the order."""
+    out: list[Change] = []
+    for i, change in enumerate(changes):
+        if not (choices := options.get(change)):
+            out.append(change)
+        elif picked := _recounted(
+            source, schema, (changes[:i], change, changes[i + 1 :]), choices, rows
+        ):
+            out.append(picked)
+    return tuple(out)
+
+
+def _recounted[Row](
+    source: str,
+    schema: Schema[Row],
+    around: tuple[Sequence[Change], Change, Sequence[Change]],
+    choices: tuple[_Option, ...],
+    rows: Sequence[Row],
+) -> Change | None:
+    """The change between ``around``'s others, with the option that ranks first once the rows
+    are counted; ``None`` for a value whose every option leaves no rows."""
+    before, change, after = around
+    scored: list[tuple[int, int, int, str, str]] = []
+    for option in choices:
+        trial = (*before, replace(change, insert=option.insert), *after)
+        kept = len(parse(_text(source, trial), schema).filter(rows))
+        if kept or change.reason == "field":
+            scored.append((option.distance, -kept, -option.uses, option.value, option.insert))
+    return replace(change, insert=min(scored)[4]) if scored else None
+
+
+def _text(source: str, changes: Sequence[Change]) -> str:
+    found = applied(source, changes)
+    return source if found is None else found.text
 
 
 # What a query still being typed has open at its end, rather than wrong.
@@ -164,14 +246,8 @@ def nearest(word: str, candidates: Sequence[VocabEntry]) -> str | None:
     used, then the first in code-point order. ``None`` when nothing is that close, and for an
     exact match, which is no slip.
     """
-    needle = fold(word)
-    limit = 1 if len(needle) <= 4 else 2
-    scored = [
-        (d, -entry.uses, entry.value)
-        for entry in candidates
-        if 0 < (d := distance(needle, fold(entry.value))) <= limit
-    ]
-    return min(scored)[2] if scored else None
+    found = _options(word, candidates)
+    return found[0].value if found else None
 
 
 class _Reader[Row]:
@@ -182,6 +258,8 @@ class _Reader[Row]:
         self.schema = schema
         self.vocab = vocab
         self.query = parse(source, schema)
+        self.options: dict[Change, tuple[_Option, ...]] = {}
+        """Every option each near-miss change had, for :func:`correct` to count rows over."""
 
     def _faults_in(self, start: int, end: int) -> set[Fault]:
         """What the parser reported about this token: a key, a character, or all of it."""
@@ -252,12 +330,19 @@ class _Reader[Row]:
         names = [name for name in found if name is not None]
         if len(names) < len(found) or (spec := stepped(".".join(names), self.schema)[1]) is None:
             return [], None
+        return self._renamed(at, segments, names), spec
+
+    def _renamed(self, at: int, segments: Sequence[str], names: Sequence[str]) -> list[Change]:
+        """A change for each segment of the key at ``at`` its name replaces."""
         out: list[Change] = []
-        for segment, name in zip(segments, names, strict=True):
+        for i, (segment, name) in enumerate(zip(segments, names, strict=True)):
             if name != segment:
-                out.append(Change(at, at + len(segment), name, "field"))
+                change = Change(at, at + len(segment), name, "field")
+                pool = self._keys() if i == len(segments) - 1 else self._relations()
+                self.options[change] = _options(segment, pool)
+                out.append(change)
             at += len(segment) + 1
-        return out, spec
+        return out
 
     def _near_segment(self, segment: str, last: bool) -> str | None:
         """``segment`` if it names a field (``last``) or a relation (before a ``.``); else the
@@ -309,20 +394,24 @@ class _Reader[Row]:
         for lo, hi in separated(value, "," if "+" in extra else ",+"):
             segment = value[lo:hi]
             core = segment.strip()
-            if (best := _near_miss(spec, core, pool)) is not None:
+            if options := _near_misses(spec, core, pool, extra):
                 left = lo + len(segment) - len(segment.lstrip())
-                out.append(Change(at + left, at + left + len(core), quote(best, extra), "value"))
+                change = Change(at + left, at + left + len(core), options[0].insert, "value")
+                self.options[change] = options
+                out.append(change)
         return out
 
 
-def _near_miss[Row](spec: Field[Row], core: str, pool: Sequence[VocabEntry]) -> str | None:
-    """The value on offer ``core`` was probably meant to be, if it matches nothing on offer."""
+def _near_misses[Row](
+    spec: Field[Row], core: str, pool: Sequence[VocabEntry], extra: str
+) -> tuple[_Option, ...]:
+    """The values on offer ``core`` was probably meant to be, if it matches nothing on offer."""
     if not core or not _whole(core):
-        return None
+        return ()
     word = core.strip(QUOTE)
     if word.casefold() == NOTHING or _offered(spec, word, pool):
-        return None
-    return nearest(word, pool)
+        return ()
+    return _options(word, pool, lambda value: quote(value, extra))
 
 
 def _spaced_or(at: int, clause: str, faults: set[Fault]) -> list[Change]:

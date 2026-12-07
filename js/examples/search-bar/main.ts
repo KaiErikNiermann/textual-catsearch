@@ -152,6 +152,9 @@ function chosen(value: string): SearchBarOptions<Title> {
     ghost: on("ghost"),
     notices: on("notices"),
     corrections: on("corrections"),
+    // "Did you mean" checks its offer against the titles: of two values as near, the one that
+    // finds something is offered, and one that would find nothing is not.
+    ...(on("counted") && { rows: TITLES }),
     highlight: {
       keys: on("keys"),
       terms: on("terms"),
@@ -167,7 +170,12 @@ function chosen(value: string): SearchBarOptions<Title> {
 /** The bar on the page; a feature switched builds it again around the same text. */
 const current = { bar: new SearchBar(host, chosen("")) };
 
-features.addEventListener("change", () => {
+features.addEventListener("change", (event) => {
+  // The rows can be swapped on the bar as it stands; every other feature builds it again.
+  if (event.target instanceof HTMLInputElement && event.target.name === "counted") {
+    current.bar.rows = event.target.checked ? TITLES : null;
+    return;
+  }
   const text = current.bar.text;
   current.bar.destroy();
   current.bar = new SearchBar(host, chosen(text));

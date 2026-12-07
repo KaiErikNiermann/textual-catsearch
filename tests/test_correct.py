@@ -17,7 +17,13 @@ from hypothesis import strategies as st
 from catalog import SCHEMA, Work
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
 from textual_catsearch import Fault, Field, Relation, VocabEntry, Vocabulary, fold, parse
-from textual_catsearch.correct import correct, distance, nearest
+from textual_catsearch.correct import (
+    Change,
+    applied,
+    correct,
+    distance,
+    nearest,
+)
 
 VOCAB = Vocabulary(
     {
@@ -229,3 +235,70 @@ def test_a_path_with_one_segment_typed_off_is_put_right(paths: tuple[str, str]) 
     assert [c.reason for c in found.changes] == ["field"]
     (change,) = found.changes
     assert distance(fold(typed[change.start : change.end]), fold(change.insert)) <= 1
+
+
+# --- counted against the rows -----------------------------------------------------------------
+_PICK = Vocabulary({"genre": (VocabEntry("cart", 9), VocabEntry("dart", 1))})
+_ROWS = (
+    Work(title="A", kind="movie", genres=("dart",)),
+    Work(title="B", kind="tv", genres=("cart",)),
+    Work(title="C", kind="tv", genres=("cart",)),
+)
+
+
+def test_rows_pick_the_value_whose_query_keeps_some() -> None:
+    """`gart` is one edit from `cart` (used more) and `dart`; only `dart` is on a movie."""
+    picked = correct("kind:movie genre:gart", SCHEMA, _PICK)
+    assert picked is not None and picked.text == "kind:movie genre:cart"
+    counted = correct("kind:movie genre:gart", SCHEMA, _PICK, rows=_ROWS)
+    assert counted is not None and counted.text == "kind:movie genre:dart"
+    counted = correct("genre:gart", SCHEMA, _PICK, rows=_ROWS)
+    assert counted is not None and counted.text == "genre:cart"  # kept 2 against 1
+
+
+def test_rows_drop_a_value_that_keeps_nothing_but_not_a_key_or_a_fix() -> None:
+    assert correct("kind:game genre:gart", SCHEMA, _PICK, rows=_ROWS) is None
+    found = correct("kind:game genre:gart)", SCHEMA, _PICK, rows=_ROWS)
+    assert found is not None and found.text == "kind:game genre:gart"  # the stray ) still goes
+    found = correct("kind:game gnere:gart", SCHEMA, _PICK, rows=_ROWS)
+    assert found is not None and found.text == "kind:game genre:gart"  # the key still is genre
+
+
+_WORKS = st.builds(
+    Work,
+    title=st.sampled_from(("A", "B")),
+    kind=st.sampled_from(("movie", "tv", "game")),
+    genres=st.lists(
+        st.sampled_from(("horror", "thriller", "drama", "cart", "dart")), max_size=2
+    ).map(tuple),
+    cast=st.lists(st.sampled_from(("Zendaya", "Alan Ritchson")), max_size=1).map(tuple),
+)
+_ROW_VOCAB = VOCAB.merged(_PICK)
+
+
+@settings(max_examples=1000, deadline=None)
+@given(
+    _SOURCE
+    | st.sampled_from(("kind:movie genre:gart", "gnere:horor kind:tv", "genre:drma,thriler")),
+    st.lists(_WORKS, max_size=6),
+)
+def test_an_offer_counted_against_rows_is_the_plain_offer_with_values_that_keep_some(
+    source: str, rows: list[Work]
+) -> None:
+    plain = correct(source, SCHEMA, _ROW_VOCAB)
+    counted = correct(source, SCHEMA, _ROW_VOCAB, rows=rows)
+    before = () if plain is None else plain.changes
+    after = () if counted is None else counted.changes
+
+    def place(c: Change) -> tuple[int, int, str]:
+        return c.start, c.end, str(c.reason)
+
+    # The plain offer with picks swapped or values dropped: keys and fixes all stay.
+    assert {place(c) for c in after} <= {place(c) for c in before}
+    assert {place(c) for c in before if c.reason != "value"} <= {place(c) for c in after}
+    # Each value offered keeps a row, in place of its plain pick among the other plain picks.
+    for change in after:
+        if change.reason == "value":
+            swapped = [change if place(c) == place(change) else c for c in before]
+            found = applied(source, swapped)
+            assert found is not None and parse(found.text, SCHEMA).filter(rows), source

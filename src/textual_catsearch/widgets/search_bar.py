@@ -20,7 +20,7 @@ the results are filtered by is exactly what the bar displays.
 
 from __future__ import annotations
 
-from collections.abc import Collection
+from collections.abc import Collection, Iterable
 from typing import Any, ClassVar
 
 from rich.highlighter import Highlighter
@@ -121,6 +121,10 @@ class SearchBar[Row](Widget):
     field, a ``year:soon`` — on the hint line when there are no candidates to show.
     ``corrections`` puts "did you mean" there before them: the query with its slips fixed
     (:func:`~textual_catsearch.correct`), taken with tab when there is nothing to complete.
+    ``rows`` are what the query searches, for that offer to be checked against: of near misses
+    equally close, the one whose query keeps more rows is offered, and a value whose query keeps
+    none is not. Each candidate costs a parse and a filter on every change, so give it the rows
+    on screen rather than a whole database; settable later as :attr:`rows`.
     """
 
     COMPONENT_CLASSES: ClassVar[set[str]] = {
@@ -188,6 +192,7 @@ class SearchBar[Row](Widget):
         implicit_accept: bool = True,
         show_notices: bool = True,
         corrections: bool = True,
+        rows: Iterable[Row] | None = None,
         name: str | None = None,
         id: str | None = None,
         classes: str | None = None,
@@ -200,6 +205,7 @@ class SearchBar[Row](Widget):
         self._limit = limit
         self._show_notices = show_notices
         self._corrections = corrections
+        self._rows = None if rows is None else tuple(rows)
         self._announced: str | None = None
         self._input = CompletingInput(
             self._suggest,
@@ -265,7 +271,18 @@ class SearchBar[Row](Widget):
             return None
         text = self._input.value
         caret = self._input.cursor_position if self._input.has_focus else None
-        return correct(text, self.schema, self._vocabulary, caret)
+        return correct(text, self.schema, self._vocabulary, caret, self._rows)
+
+    @property
+    def rows(self) -> tuple[Row, ...] | None:
+        """The rows "did you mean" counts its offer against; ``None`` when it does not."""
+        return self._rows
+
+    @rows.setter
+    def rows(self, rows: Iterable[Row] | None) -> None:
+        """Swap the rows the offer is counted against, and offer again."""
+        self._rows = None if rows is None else tuple(rows)
+        self._paint_hint()
 
     @property
     def vocabulary(self) -> Vocabulary:

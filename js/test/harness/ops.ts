@@ -28,7 +28,7 @@ import {
   wordPrefixed,
 } from "../../src/index.ts";
 import type { Diagnostic, Query, Schema, Suggestion, Term } from "../../src/index.ts";
-import { SCHEMA_NAMES, rowsOf, schemaOf, vocabularyOf } from "./schemas.ts";
+import { SCHEMA_NAMES, madeRows, rowsOf, schemaOf, vocabularyOf } from "./schemas.ts";
 import type { SchemaName } from "./schemas.ts";
 
 export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
@@ -161,7 +161,15 @@ function parseOp(c: Case): Json {
 function correctOp(c: Case): Json {
   const source = str(c["source"]);
   const caret = typeof c["caret"] === "number" ? toUnits(source, c["caret"]) : null;
-  const found = correct(source, schema(c), vocabularyOf(nameOf(c)), caret);
+  // `rows` is `true` for the spec's rows, or a list of rows of the case's own.
+  const given = c["rows"];
+  let counted: readonly unknown[] | null = given === true ? rowsOf(nameOf(c)) : null;
+  let vocab = vocabularyOf(nameOf(c));
+  if (Array.isArray(given)) {
+    counted = madeRows(nameOf(c), given as object[]);
+    vocab = schema(c).vocabulary(counted);
+  }
+  const found = correct(source, schema(c), vocab, caret, counted);
   if (found === null) return null;
   return {
     text: found.text,

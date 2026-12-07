@@ -8,7 +8,7 @@
 
 import { Bench } from "tinybench";
 
-import { fold, parse, render, suggest } from "../src/index.ts";
+import { correct, fold, parse, render, suggest } from "../src/index.ts";
 import { CATALOG, work } from "../test/harness/schemas.ts";
 import type { Work } from "../test/harness/schemas.ts";
 
@@ -43,6 +43,10 @@ const VOCAB = CATALOG.vocabulary(ROWS);
 const SHORT = 'kind:tv cast:"alan rit" year:>2000';
 const LONG = Array.from({ length: 6 }, (_, i) => `(kind:tv OR kind:movie) -tag:horror${i} year:${1990 + i}..2030 cast:"a, b" on:netflix@us`).join(" ");
 
+/** Slips with near values to choose between: a key, two values in a list, a misspelt name. */
+const SLIPS = "kind:tv gnere:drma,comdy cast:zendya";
+const ROWS_1K = ROWS.slice(0, 1000);
+
 const QUERY = parse(SHORT, CATALOG);
 const ASCII = Array.from({ length: 500_000 }, (_, i) => `The Left Hand of Darkness ${i}`);
 const UNICODE = Array.from({ length: 500_000 }, (_, i) => `Ｃａｆé Straße İstanbul 薬屋 ${i}`);
@@ -65,6 +69,9 @@ const suite = new Bench({ time: 500, warmupTime: 100 })
     suggest(SHORT, SHORT.length - 10, CATALOG, VOCAB),
   ])
   .add("10k rows: vocabulary", () => CATALOG.vocabulary(ROWS))
+  .add("correct: 3 slips, no rows", () => correct(SLIPS, CATALOG, VOCAB))
+  .add("1k rows: correct, counted (3 slips)", () => correct(SLIPS, CATALOG, VOCAB, null, ROWS_1K))
+  .add("10k rows: correct, counted (3 slips)", () => correct(SLIPS, CATALOG, VOCAB, null, ROWS))
   .add("suggest: a value", () => suggest("cast:ti", 7, CATALOG, VOCAB))
   .add("suggest: a field", () => suggest("ca", 2, CATALOG, VOCAB))
   .add("fold: ascii, uncached", () => fold(nextAscii()))

@@ -18,8 +18,8 @@ from typing import Any, Final
 from catalog import BUCKETS
 from conformance.corpus import AWKWARD, CURATED, extracted, generated
 from conformance.ops import run
-from conformance.schemas import SPEC, SchemaName, rows, schema
-from textual_catsearch import Term, TextField, parse, to_json
+from conformance.schemas import SPEC, SchemaName, rows, schema, vocabulary
+from textual_catsearch import Term, TextField, correct, parse, to_json
 from textual_catsearch.schema import strings_of
 
 __all__ = ["FIXTURES", "META", "fixtures", "render_file"]
@@ -58,6 +58,12 @@ def _highlight_texts(name: SchemaName) -> dict[str, str]:
     }
 
 
+def _near_miss(name: SchemaName, source: str) -> bool:
+    """Does the correction without rows swap a key or a value for a near one?"""
+    found = correct(source, schema(name), vocabulary(name))
+    return found is not None and any(c.reason in ("field", "value") for c in found.changes)
+
+
 def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
     texts = _highlight_texts(name)
     for i, source in enumerate(_sources(name)):
@@ -80,6 +86,8 @@ def _query_cases(name: SchemaName) -> Iterator[tuple[str, Case]]:
             yield "parse", {"op": "parse", "schema": name, "source": source, "emptyAsText": True}
         yield "match", {"op": "match", "schema": name, "source": source}
         yield "correct", {"op": "correct", "schema": name, "source": source}
+        if _near_miss(name, source):  # what the rows can change: which near miss is picked
+            yield "correct", {"op": "correct", "schema": name, "source": source, "rows": True}
         for caret in _cursors(source)[1:]:  # as a bar asks while someone types there
             yield "correct", {"op": "correct", "schema": name, "source": source, "caret": caret}
         for cursor in _cursors(source):

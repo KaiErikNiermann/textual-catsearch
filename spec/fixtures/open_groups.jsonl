@@ -147,6 +147,11 @@
 {"case": {"op": "open_groups", "source": "parnt.level:1"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "year:1 \"+x\""}, "expect": 0}
 {"case": {"op": "open_groups", "source": "genre:a \"+b\" c"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:crime tag:crama"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "theme:mythology kind:aovie"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "name:exact name:adge"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "method:GET text:adle"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "theme:mythology knd:aovie"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "field"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "source"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, "}, "expect": 0}
@@ -815,6 +820,8 @@
 {"case": {"op": "open_groups", "source": "genre:horror "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "did you mean"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "gnere:horror kind:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "did you mean kind:movie genre:dart?"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "did you mean kind:movie genre:cart?"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Sinners"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Weapons"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Dir Dune"}, "expect": 0}
@@ -847,12 +854,16 @@
 {"case": {"op": "open_groups", "source": "gnere:horror "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "gnere:horr"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "gnere:horror ki"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:movie genre:gart "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kind:movie genre:cart "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "bar"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "rows"}, "expect": 0}
 {"case": {"op": "open_groups", "source": ".catsearch--hint"}, "expect": 0}
 {"case": {"op": "open_groups", "source": " kind:movie"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "fruit"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "nope:1 "}, "expect": 0}
+{"case": {"op": "open_groups", "source": "cart"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "dart"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u001b\n\u009b"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "link"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:\"\ud55c\uad6d\uc5b4\",'Dune' a OR 2717 OR !platform:\"Two)dune\" genre:\"level\",dune,\u0411\u0440\u0430\u0442 \"odyssey=us\""}, "expect": 0}

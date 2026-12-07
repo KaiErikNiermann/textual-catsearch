@@ -164,6 +164,13 @@ export interface SearchBarOptions<Row> {
    * is left alone until it is done. Default true.
    */
   readonly corrections?: boolean;
+  /**
+   * The rows the query searches, for "did you mean" to check its own offer against: of near
+   * misses equally close, the one whose query keeps more rows is offered, and a value whose
+   * query keeps none is not. Costs one parse and filter per candidate on each change, so give
+   * it the rows on screen rather than a whole database. Settable later as `bar.rows`.
+   */
+  readonly rows?: readonly Row[];
   /** Replace any of the class names; the rest stay the defaults. */
   readonly classes?: Partial<SearchBarClasses>;
   /** What the bar means changed: `source` is the text (with the preview, if one is shown). */
@@ -227,6 +234,7 @@ export class SearchBar<Row> {
   readonly #id: string;
   readonly #abort = new AbortController();
   #vocabulary: Vocabulary;
+  #rows: readonly Row[] | null;
   #options: readonly Suggestion[] = [];
   #active = 0;
   #walk: Walk | null = null;
@@ -243,6 +251,7 @@ export class SearchBar<Row> {
     this.host = host;
     this.#schema = options.schema;
     this.#vocabulary = options.vocabulary ?? new Vocabulary();
+    this.#rows = options.rows ?? null;
     this.#classes = { ...DEFAULT_CLASSES, ...options.classes };
     this.#draws = { ...ON, ...options.highlight };
     this.#mode = options.completions ?? "dropdown";
@@ -650,7 +659,7 @@ export class SearchBar<Row> {
 
   /** The correction for the text, less any change in the clause still being typed. */
   #offer(): Correction | null {
-    return correct(this.text, this.#schema, this.#vocabulary, this.#focused() ? this.#caret() : null);
+    return correct(this.text, this.#schema, this.#vocabulary, this.#focused() ? this.#caret() : null, this.#rows);
   }
 
   #paintCorrection(correction: Correction | null, notice: string): void {
@@ -839,6 +848,17 @@ export class SearchBar<Row> {
   set vocabulary(vocab: Vocabulary) {
     this.#vocabulary = vocab;
     this.#walk = null;
+    this.#suggest();
+  }
+
+  /** The rows "did you mean" counts its offer against; `null` when it does not. */
+  get rows(): readonly Row[] | null {
+    return this.#rows;
+  }
+
+  /** Swap the rows "did you mean" counts against (`null` to stop counting) and offer again. */
+  set rows(rows: readonly Row[] | null) {
+    this.#rows = rows;
     this.#suggest();
   }
 

@@ -10,9 +10,9 @@ from __future__ import annotations
 
 import hashlib
 from collections.abc import Callable, Mapping, Sequence
-from typing import Any
+from typing import Any, cast
 
-from conformance.schemas import SchemaName, rows, schema, vocabulary
+from conformance.schemas import SchemaName, made_rows, rows, schema, vocabulary
 from textual_catsearch import (
     Diagnostic,
     Suggestion,
@@ -142,7 +142,14 @@ def _quote(case: Case) -> Json:
 
 
 def _correct(case: Case) -> Json:
-    found = correct(case["source"], schema(_name(case)), vocabulary(_name(case)), case.get("caret"))
+    """``rows`` is ``true`` for the spec's rows, or a list of rows of the case's own."""
+    name = _name(case)
+    vocab, counted = vocabulary(name), rows(name) if case.get("rows") is True else None
+    given: Json = case.get("rows")
+    if isinstance(given, list):  # rows of the case's own, and their values
+        counted = made_rows(name, cast("list[dict[str, Any]]", given))
+        vocab = schema(name).vocabulary(counted)
+    found = correct(case["source"], schema(name), vocab, case.get("caret"), counted)
     if found is None:
         return None
     return {

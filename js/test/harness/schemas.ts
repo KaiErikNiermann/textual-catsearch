@@ -283,7 +283,13 @@ const ROWS = new Map<SchemaName, readonly unknown[]>();
 export function rowsOf(name: SchemaName): readonly unknown[] {
   const cached = ROWS.get(name);
   if (cached !== undefined) return cached;
-  const data = load(name) as readonly object[];
+  const made = madeRows(name, load(name) as readonly object[]);
+  ROWS.set(name, made);
+  return made;
+}
+
+/** Rows of `name`'s schema from their JSON, as `spec/rows` holds them. */
+export function madeRows(name: SchemaName, data: readonly object[]): readonly unknown[] {
   let made: readonly unknown[];
   switch (name) {
     case "catalog": {
@@ -299,7 +305,6 @@ export function rowsOf(name: SchemaName): readonly unknown[] {
       break;
     }
   }
-  ROWS.set(name, made);
   return made;
 }
 

@@ -83,6 +83,7 @@
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "sequel-of:x"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "sequel-of:x"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "author:'Ursula Le Guin'"}, "expect": {"changes": [{"end": 6, "insert": "actor", "reason": "field", "start": 0}], "text": "actor:'Ursula Le Guin'"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "author:'Ursula Le Guin'"}, "expect": {"changes": [{"end": 6, "insert": "actor", "reason": "field", "start": 0}], "text": "actor:'Ursula Le Guin'"}}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "author:'Ursula Le Guin'"}, "expect": null}
 {"case": {"caret": 23, "op": "correct", "schema": "catalog", "source": "author:'Ursula Le Guin'"}, "expect": {"changes": [{"end": 6, "insert": "actor", "reason": "field", "start": 0}], "text": "actor:'Ursula Le Guin'"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "title:\"The author:'Le Guin' and book\""}, "expect": null}
@@ -229,6 +230,7 @@
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "name:kind:tv"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "name:kind:tv"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Andor: Season 2"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor: Season 2"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "Andor: Season 2"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor: Season 2"}}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "Andor: Season 2"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor: Season 2"}}
 {"case": {"caret": 15, "op": "correct", "schema": "catalog", "source": "Andor: Season 2"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor: Season 2"}}
 {"case": {"op": "correct", "schema": "catalog", "source": ":x"}, "expect": null}
@@ -318,9 +320,11 @@
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "took:\u0665m"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "took:\u0665m"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:500"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:500"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:500"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:500"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "status:500"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "status:500"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:500,200"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:500,200"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:500,200"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:500,200"}}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "status:500,200"}, "expect": null}
 {"case": {"caret": 14, "op": "correct", "schema": "catalog", "source": "status:500,200"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "userId:7"}, "expect": null}
@@ -399,6 +403,7 @@
 {"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "method:none,patch"}, "expect": null}
 {"case": {"caret": 17, "op": "correct", "schema": "catalog", "source": "method:none,patch"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "state:wached"}, "expect": {"changes": [{"end": 12, "insert": "watched", "reason": "value", "start": 6}], "text": "state:watched"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "state:wached"}, "expect": {"changes": [{"end": 12, "insert": "watched", "reason": "value", "start": 6}], "text": "state:watched"}}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "state:wached"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "state:wached"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "state:watched,unknown"}, "expect": null}
@@ -408,21 +413,27 @@
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "parent.method:post"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "parent.method:post"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}], "text": "sequel-of.year:2020"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}], "text": "sequel-of.year:2020"}}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": null}
 {"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequal-of.year:2020"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": {"changes": [{"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": {"changes": [{"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": null}
 {"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequel-of.yera:2020"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}, {"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": {"changes": [{"end": 9, "insert": "sequel-of", "reason": "field", "start": 0}, {"end": 14, "insert": "year", "reason": "field", "start": 10}], "text": "sequel-of.year:2020"}}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": null}
 {"case": {"caret": 19, "op": "correct", "schema": "catalog", "source": "sequal-of.yera:2020"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": {"changes": [{"end": 9, "insert": "prequel-of", "reason": "field", "start": 0}, {"end": 15, "insert": "genre", "reason": "field", "start": 10}], "text": "prequel-of.genre:horor"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": {"changes": [{"end": 9, "insert": "prequel-of", "reason": "field", "start": 0}, {"end": 15, "insert": "genre", "reason": "field", "start": 10}], "text": "prequel-of.genre:horor"}}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": null}
 {"case": {"caret": 21, "op": "correct", "schema": "catalog", "source": "prequl-of.gnere:horor"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": {"changes": [{"end": 9, "insert": "sequel-to", "reason": "field", "start": 0}, {"end": 24, "insert": "kind", "reason": "field", "start": 21}], "text": "sequel-to.prequel-of.kind:tv"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": {"changes": [{"end": 9, "insert": "sequel-to", "reason": "field", "start": 0}, {"end": 24, "insert": "kind", "reason": "field", "start": 21}], "text": "sequel-to.prequel-of.kind:tv"}}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
 {"case": {"caret": 27, "op": "correct", "schema": "catalog", "source": "sequal-to.prequel-of.knd:tv"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "sequel-of", "reason": "field", "start": 1}], "text": "-sequel-of.kind:tv"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": {"changes": [{"end": 10, "insert": "sequel-of", "reason": "field", "start": 1}], "text": "-sequel-of.kind:tv"}}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "-sequal-of.kind:tv"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "sequel-of.sequel-of:x"}, "expect": null}
@@ -440,6 +451,24 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 14, "op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": {"changes": [{"end": 21, "insert": "drama", "reason": "value", "start": 16}], "text": "genre:crime tag:drama"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": {"changes": [{"end": 21, "insert": "crime", "reason": "value", "start": 16}], "text": "genre:crime tag:crime"}}
+{"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": {"changes": [{"end": 21, "insert": "drama", "reason": "value", "start": 16}], "text": "genre:crime tag:drama"}}
+{"case": {"caret": 21, "op": "correct", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": {"changes": [{"end": 26, "insert": "movie", "reason": "value", "start": 21}], "text": "theme:mythology kind:movie"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": {"changes": [{"end": 26, "insert": "movie", "reason": "value", "start": 21}], "text": "theme:mythology kind:movie"}}
+{"case": {"caret": 26, "op": "correct", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "catalog", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "catalog", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": {"changes": [{"end": 19, "insert": "kind", "reason": "field", "start": 16}, {"end": 25, "insert": "movie", "reason": "value", "start": 20}], "text": "theme:mythology kind:movie"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": {"changes": [{"end": 19, "insert": "kind", "reason": "field", "start": 16}], "text": "theme:mythology kind:aovie"}}
+{"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": {"changes": [{"end": 19, "insert": "kind", "reason": "field", "start": 16}, {"end": 25, "insert": "movie", "reason": "value", "start": 20}], "text": "theme:mythology kind:movie"}}
+{"case": {"caret": 25, "op": "correct", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
@@ -480,12 +509,14 @@
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "cast:'Ala"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "cast:'Ala"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": {"changes": [{"end": 10, "insert": "actor", "reason": "field", "start": 4}], "text": "The actor:'Le Guin' and book"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": {"changes": [{"end": 10, "insert": "actor", "reason": "field", "start": 4}], "text": "The actor:'Le Guin' and book"}}
 {"case": {"caret": 14, "op": "correct", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": null}
 {"case": {"caret": 29, "op": "correct", "schema": "catalog", "source": "The author:'Le Guin' and book"}, "expect": {"changes": [{"end": 10, "insert": "actor", "reason": "field", "start": 4}], "text": "The actor:'Le Guin' and book"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "a disjunction pins nothing"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "a disjunction pins nothing"}, "expect": null}
 {"case": {"caret": 26, "op": "correct", "schema": "catalog", "source": "a disjunction pins nothing"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": {"changes": [{"end": 17, "insert": "on", "reason": "field", "start": 16}], "text": "a odd:abc,oddx -on:\"ab cde\""}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": {"changes": [{"end": 17, "insert": "on", "reason": "field", "start": 16}], "text": "a odd:abc,oddx -on:\"ab cde\""}}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": {"changes": [{"end": 17, "insert": "on", "reason": "field", "start": 16}], "text": "a odd:abc,oddx -on:\"ab cde\""}}
 {"case": {"caret": 26, "op": "correct", "schema": "catalog", "source": "a odd:abc,oddx -o:\"ab cde\""}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "the value, not the key"}, "expect": null}
@@ -552,6 +583,7 @@
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "hi"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "hi"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Andor:"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor:"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "Andor:"}, "expect": {"changes": [{"end": 5, "insert": "actor", "reason": "field", "start": 0}], "text": "actor:"}}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "Andor:"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "Andor:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "{"}, "expect": null}
@@ -694,9 +726,11 @@
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "\u00b7 +1"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "\u00b7 +1"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "is:upcoming,airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 18, "insert": "aging", "reason": "value", "start": 12}], "text": "is:upcoming,aging tag:drama -kind:tv"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "is:upcoming,airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 18, "insert": "aging", "reason": "value", "start": 12}], "text": "is:upcoming,aging tag:drama -kind:tv"}}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "is:upcoming,airing tag:drama -kind:tv"}, "expect": null}
 {"case": {"caret": 37, "op": "correct", "schema": "catalog", "source": "is:upcoming,airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 18, "insert": "aging", "reason": "value", "start": 12}], "text": "is:upcoming,aging tag:drama -kind:tv"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "is:airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 9, "insert": "aging", "reason": "value", "start": 3}], "text": "is:aging tag:drama -kind:tv"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "is:airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 9, "insert": "aging", "reason": "value", "start": 3}], "text": "is:aging tag:drama -kind:tv"}}
 {"case": {"caret": 14, "op": "correct", "schema": "catalog", "source": "is:airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 9, "insert": "aging", "reason": "value", "start": 3}], "text": "is:aging tag:drama -kind:tv"}}
 {"case": {"caret": 28, "op": "correct", "schema": "catalog", "source": "is:airing tag:drama -kind:tv"}, "expect": {"changes": [{"end": 9, "insert": "aging", "reason": "value", "start": 3}], "text": "is:aging tag:drama -kind:tv"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "(is:upcoming OR tag:x) tag:y"}, "expect": null}
@@ -998,6 +1032,7 @@
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "state:watched"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "state:watched"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "state:watch"}, "expect": {"changes": [{"end": 11, "insert": "watched", "reason": "value", "start": 6}], "text": "state:watched"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "state:watch"}, "expect": {"changes": [{"end": 11, "insert": "watched", "reason": "value", "start": 6}], "text": "state:watched"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "state:watch"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "state:watch"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "movie"}, "expect": null}
@@ -1325,6 +1360,7 @@
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "is:upcoming"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "is:upcoming"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "odd:abc o:x"}, "expect": {"changes": [{"end": 9, "insert": "on", "reason": "field", "start": 8}], "text": "odd:abc on:x"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "odd:abc o:x"}, "expect": {"changes": [{"end": 9, "insert": "on", "reason": "field", "start": 8}], "text": "odd:abc on:x"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "odd:abc o:x"}, "expect": {"changes": [{"end": 9, "insert": "on", "reason": "field", "start": 8}], "text": "odd:abc on:x"}}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "odd:abc o:x"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "has"}, "expect": null}
@@ -1396,6 +1432,7 @@
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "CA"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "CA"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson'"}, "expect": {"changes": [{"end": 20, "insert": "\"Alan Ritchson\"", "reason": "value", "start": 5}], "text": "cast:\"Alan Ritchson\""}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "cast:'Alan Ritchson'"}, "expect": {"changes": [{"end": 20, "insert": "\"Alan Ritchson\"", "reason": "value", "start": 5}], "text": "cast:\"Alan Ritchson\""}}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson'"}, "expect": null}
 {"case": {"caret": 20, "op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson'"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "cast:\"Josh O'Connor\""}, "expect": null}
@@ -1557,6 +1594,7 @@
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": ")))((("}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": ")))((("}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson' Don't"}, "expect": {"changes": [{"end": 20, "insert": "\"Alan Ritchson\"", "reason": "value", "start": 5}], "text": "cast:\"Alan Ritchson\" Don't"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "cast:'Alan Ritchson' Don't"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson' Don't"}, "expect": null}
 {"case": {"caret": 26, "op": "correct", "schema": "catalog", "source": "cast:'Alan Ritchson' Don't"}, "expect": {"changes": [{"end": 20, "insert": "\"Alan Ritchson\"", "reason": "value", "start": 5}], "text": "cast:\"Alan Ritchson\" Don't"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "on:netflix@us year:>=2020 is:early-access"}, "expect": null}
@@ -1909,9 +1947,11 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "9"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "9"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "-status:500"}, "expect": {"changes": [{"end": 7, "insert": "state", "reason": "field", "start": 1}], "text": "-state:500"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "-status:500"}, "expect": {"changes": [{"end": 7, "insert": "state", "reason": "field", "start": 1}], "text": "-state:500"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "-status:500"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "-status:500"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:none"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:none"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:none"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:none"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "status:none"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "status:none"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "parent.level:3"}, "expect": null}
@@ -1923,6 +1963,7 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "k"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "k"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:1"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "Status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:1"}}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "Status:1"}, "expect": null}
 {"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "Status:1"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "le"}, "expect": null}
@@ -1935,6 +1976,7 @@
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "st"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "st"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:"}}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "status:"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "status:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "u"}, "expect": null}
@@ -1952,15 +1994,18 @@
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "-st"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "-st"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "-status:"}, "expect": {"changes": [{"end": 7, "insert": "state", "reason": "field", "start": 1}], "text": "-state:"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "-status:"}, "expect": {"changes": [{"end": 7, "insert": "state", "reason": "field", "start": 1}], "text": "-state:"}}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "-status:"}, "expect": null}
 {"case": {"caret": 8, "op": "correct", "schema": "catalog", "source": "-status:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "parent"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "parent"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "parent"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:500 status:200 -status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}, {"end": 17, "insert": "state", "reason": "field", "start": 11}, {"end": 29, "insert": "state", "reason": "field", "start": 23}], "text": "state:500 state:200 -state:1"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:500 status:200 -status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}, {"end": 17, "insert": "state", "reason": "field", "start": 11}, {"end": 29, "insert": "state", "reason": "field", "start": 23}], "text": "state:500 state:200 -state:1"}}
 {"case": {"caret": 15, "op": "correct", "schema": "catalog", "source": "status:500 status:200 -status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}, {"end": 29, "insert": "state", "reason": "field", "start": 23}], "text": "state:500 status:200 -state:1"}}
 {"case": {"caret": 31, "op": "correct", "schema": "catalog", "source": "status:500 status:200 -status:1"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}, {"end": 17, "insert": "state", "reason": "field", "start": 11}], "text": "state:500 state:200 -status:1"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "status:200"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:200"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "status:200"}, "expect": {"changes": [{"end": 6, "insert": "state", "reason": "field", "start": 0}], "text": "state:200"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "status:200"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "status:200"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "not the key"}, "expect": null}
@@ -2386,8 +2431,15 @@
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "did you mean"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "did you mean"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror kind:"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "gnere:horror kind:"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror kind:"}}
 {"case": {"caret": 9, "op": "correct", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror kind:"}}
+{"case": {"op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": {"changes": [{"end": 35, "insert": "\"dart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"dart?\""}}
+{"case": {"caret": 17, "op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": {"changes": [{"end": 35, "insert": "\"dart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"dart?\""}}
+{"case": {"caret": 35, "op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": {"changes": [{"end": 35, "insert": "\"cart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"cart?\""}}
+{"case": {"caret": 17, "op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": {"changes": [{"end": 35, "insert": "\"cart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"cart?\""}}
+{"case": {"caret": 35, "op": "correct", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "Dir Sinners"}, "expect": null}
@@ -2474,14 +2526,23 @@
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "e\u0301"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "e\u0301"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "gnere:horror "}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror "}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "gnere:horror "}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror "}}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "gnere:horror "}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "gnere:horror "}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror "}}
 {"case": {"op": "correct", "schema": "catalog", "source": "gnere:horr"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horr"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "gnere:horr"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horr"}}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "gnere:horr"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "gnere:horr"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "gnere:horror ki"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror ki"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "gnere:horror ki"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror ki"}}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "gnere:horror ki"}, "expect": null}
 {"case": {"caret": 15, "op": "correct", "schema": "catalog", "source": "gnere:horror ki"}, "expect": {"changes": [{"end": 5, "insert": "genre", "reason": "field", "start": 0}], "text": "genre:horror ki"}}
+{"case": {"op": "correct", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "bar"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "bar"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "bar"}, "expect": null}
@@ -2500,6 +2561,12 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "nope:1 "}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "cart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "cart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "cart"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "dart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "dart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": "dart"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": null}
@@ -2549,6 +2616,7 @@
 {"case": {"caret": 71, "op": "correct", "schema": "catalog", "source": "year:56s director:\"2230  b OR x:reacher  horror|odyssey  director:'steam' 1251 a OR a OR a OR !sequel-of.cast:\"354..1618,'<598' (-'2038..870')"}, "expect": null}
 {"case": {"caret": 142, "op": "correct", "schema": "catalog", "source": "year:56s director:\"2230  b OR x:reacher  horror|odyssey  director:'steam' 1251 a OR a OR a OR !sequel-of.cast:\"354..1618,'<598' (-'2038..870')"}, "expect": {"changes": [{"end": 127, "insert": "\"2230  b OR x:reacher  horror|odyssey  director:'steam' 1251 a OR a OR a OR !sequel-of.cast:354..1618\",\"'<598'\"", "reason": "partly-quoted", "start": 18}], "text": "year:56s director:\"2230  b OR x:reacher  horror|odyssey  director:'steam' 1251 a OR a OR a OR !sequel-of.cast:354..1618\",\"'<598'\" (-'2038..870')"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "OR:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}, "expect": {"changes": [{"end": 2, "insert": "on", "reason": "field", "start": 0}, {"end": 61, "insert": "\"", "reason": "unclosed-quote", "start": 61}, {"end": 61, "insert": ")", "reason": "unclosed-group", "start": 61}], "text": "on:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992\")"}}
+{"case": {"op": "correct", "rows": true, "schema": "catalog", "source": "OR:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}, "expect": {"changes": [{"end": 2, "insert": "on", "reason": "field", "start": 0}, {"end": 61, "insert": "\"", "reason": "unclosed-quote", "start": 61}, {"end": 61, "insert": ")", "reason": "unclosed-group", "start": 61}], "text": "on:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992\")"}}
 {"case": {"caret": 30, "op": "correct", "schema": "catalog", "source": "OR:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}, "expect": {"changes": [{"end": 2, "insert": "on", "reason": "field", "start": 0}], "text": "on:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}}
 {"case": {"caret": 61, "op": "correct", "schema": "catalog", "source": "OR:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}, "expect": {"changes": [{"end": 2, "insert": "on", "reason": "field", "start": 0}], "text": "on:Stra\u00dfe\ta OR () reacher -(-season:\"cafe)\tPLATFORM:765..1992"}}
 {"case": {"op": "correct", "schema": "catalog", "source": "!state:'2110' -name:'10' () sequel-of.x:\"1897..2850 OR none\t'a'\t\u03c2-TITLE:17h+<1065 OR a"}, "expect": {"changes": [{"end": 13, "insert": "\"'2110'\"", "reason": "reserved", "start": 7}, {"end": 24, "insert": "\"'10'\"", "reason": "reserved", "start": 20}, {"end": 86, "insert": "\"", "reason": "unclosed-quote", "start": 86}], "text": "!state:\"'2110'\" -name:\"'10'\" () sequel-of.x:\"1897..2850 OR none\t'a'\t\u03c2-TITLE:17h+<1065 OR a\""}}
@@ -3512,6 +3580,22 @@
 {"case": {"op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 14, "op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "units", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "units", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"caret": 26, "op": "correct", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "name:exact name:adge"}, "expect": {"changes": [{"end": 20, "insert": "edge", "reason": "value", "start": 16}], "text": "name:exact name:edge"}}
+{"case": {"op": "correct", "rows": true, "schema": "units", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "units", "source": "name:exact name:adge"}, "expect": {"changes": [{"end": 20, "insert": "edge", "reason": "value", "start": 16}], "text": "name:exact name:edge"}}
+{"case": {"caret": 20, "op": "correct", "schema": "units", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "units", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "units", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": null}
+{"case": {"caret": 12, "op": "correct", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": null}
+{"case": {"caret": 25, "op": "correct", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
@@ -5460,6 +5544,12 @@
 {"case": {"op": "correct", "schema": "units", "source": "gnere:horror kind:"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "units", "source": "gnere:horror kind:"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "units", "source": "gnere:horror kind:"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": null}
+{"case": {"caret": 17, "op": "correct", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": null}
+{"case": {"caret": 35, "op": "correct", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": null}
+{"case": {"caret": 17, "op": "correct", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": null}
+{"case": {"caret": 35, "op": "correct", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "units", "source": "Dir Sinners"}, "expect": null}
@@ -5554,6 +5644,12 @@
 {"case": {"op": "correct", "schema": "units", "source": "gnere:horror ki"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "units", "source": "gnere:horror ki"}, "expect": null}
 {"case": {"caret": 15, "op": "correct", "schema": "units", "source": "gnere:horror ki"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "units", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "units", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "units", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "units", "source": "kind:movie genre:cart "}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "bar"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "bar"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "bar"}, "expect": null}
@@ -5572,6 +5668,12 @@
 {"case": {"op": "correct", "schema": "units", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "units", "source": "nope:1 "}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "cart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "cart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "units", "source": "cart"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "dart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "dart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "units", "source": "dart"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "\u001b\n\u009b"}, "expect": null}
@@ -6501,6 +6603,7 @@
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "method:patch"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "dynamic", "source": "method:patch"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "method:gte"}, "expect": {"changes": [{"end": 10, "insert": "GET", "reason": "value", "start": 7}], "text": "method:GET"}}
+{"case": {"op": "correct", "rows": true, "schema": "dynamic", "source": "method:gte"}, "expect": {"changes": [{"end": 10, "insert": "GET", "reason": "value", "start": 7}], "text": "method:GET"}}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "method:gte"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "method:gte"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "method:get,patch,trace"}, "expect": null}
@@ -6560,6 +6663,22 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"caret": 14, "op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"caret": 21, "op": "correct", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"caret": 13, "op": "correct", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"caret": 26, "op": "correct", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": {"changes": [{"end": 20, "insert": "idle", "reason": "value", "start": 16}], "text": "method:GET text:idle"}}
+{"case": {"op": "correct", "rows": true, "schema": "dynamic", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": {"changes": [{"end": 20, "insert": "idle", "reason": "value", "start": 16}], "text": "method:GET text:idle"}}
+{"case": {"caret": 20, "op": "correct", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": null}
+{"case": {"caret": 12, "op": "correct", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": null}
+{"case": {"caret": 25, "op": "correct", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
@@ -8508,6 +8627,12 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": null}
 {"case": {"caret": 9, "op": "correct", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": null}
 {"case": {"caret": 18, "op": "correct", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": {"changes": [{"end": 35, "insert": "\"dart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"dart?\""}}
+{"case": {"caret": 17, "op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": {"changes": [{"end": 35, "insert": "\"dart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"dart?\""}}
+{"case": {"caret": 35, "op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": {"changes": [{"end": 35, "insert": "\"cart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"cart?\""}}
+{"case": {"caret": 17, "op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": {"changes": [{"end": 35, "insert": "\"cart?\"", "reason": "reserved", "start": 30}], "text": "did you mean kind:movie genre:\"cart?\""}}
+{"case": {"caret": 35, "op": "correct", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "Dir Sinners"}, "expect": null}
 {"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "Dir Sinners"}, "expect": null}
@@ -8602,6 +8727,12 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": null}
 {"case": {"caret": 15, "op": "correct", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": null}
+{"case": {"caret": 22, "op": "correct", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "bar"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "bar"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "bar"}, "expect": null}
@@ -8620,6 +8751,12 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "nope:1 "}, "expect": null}
 {"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "nope:1 "}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "cart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "cart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "cart"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "dart"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "dart"}, "expect": null}
+{"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": "dart"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": null}

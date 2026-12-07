@@ -147,6 +147,11 @@
 {"case": {"op": "match", "schema": "catalog", "source": "parnt.level:1"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:drama, "}, "expect": [4, 9, 11]}
@@ -815,6 +820,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "did you mean"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "gnere:horror kind:"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Dir Dune"}, "expect": []}
@@ -847,12 +854,16 @@
 {"case": {"op": "match", "schema": "catalog", "source": "gnere:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "gnere:horr"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "gnere:horror ki"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "kind:movie genre:cart "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": ".catsearch--hint"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": " kind:movie"}, "expect": [1, 2, 3, 5, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "fruit"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "nope:1 "}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "cart"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "dart"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u001b\n\u009b"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "link"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:\"\ud55c\uad6d\uc5b4\",'Dune' a OR 2717 OR !platform:\"Two)dune\" genre:\"level\",dune,\u0411\u0440\u0430\u0442 \"odyssey=us\""}, "expect": []}
@@ -1192,6 +1203,11 @@
 {"case": {"op": "match", "schema": "units", "source": "parnt.level:1"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year:1 \"+x\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:drama, "}, "expect": []}
@@ -1860,6 +1876,8 @@
 {"case": {"op": "match", "schema": "units", "source": "genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "did you mean"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "gnere:horror kind:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Dir Dune"}, "expect": []}
@@ -1892,12 +1910,16 @@
 {"case": {"op": "match", "schema": "units", "source": "gnere:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "gnere:horr"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "gnere:horror ki"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "kind:movie genre:cart "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": ".catsearch--hint"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": " kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "fruit"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "nope:1 "}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "cart"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "dart"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u001b\n\u009b"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "link"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "!name:'Sci-Fi'+ none|reacher+ 'steam|b'\t77"}, "expect": []}
@@ -2229,6 +2251,11 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "parnt.level:1"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:crime tag:crama"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "theme:mythology kind:aovie"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "name:exact name:adge"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "method:GET text:adle"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "theme:mythology knd:aovie"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
@@ -2897,6 +2924,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "did you mean"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror kind:"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "did you mean kind:movie genre:dart?"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "did you mean kind:movie genre:cart?"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Sinners"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Weapons"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Dir Dune"}, "expect": []}
@@ -2929,12 +2958,16 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "gnere:horr"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "gnere:horror ki"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kind:movie genre:gart "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kind:movie genre:cart "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "bar"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "rows"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": ".catsearch--hint"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": " kind:movie"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "fruit"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "nope:1 "}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "cart"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "dart"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u001b\n\u009b"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "link"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(!re:22x nope:\"OR\") !text:>=2959"}, "expect": [0, 1, 2, 3]}

@@ -740,3 +740,26 @@ async def test_corrections_can_be_switched_off() -> None:
         bar = await _type(pilot, "gnere:horror ")
         assert bar.correction is None
         assert "did you mean" not in _hint(app)
+
+
+async def test_given_rows_the_offer_is_counted_against_them() -> None:
+    """`gart` is as near `cart` (used more) as `dart`; only `dart` is on a movie, so with the
+    rows the bar offers `dart`, and swapping the rows out puts `cart` back."""
+    from textual_catsearch import VocabEntry
+
+    near = Vocabulary({"genre": (VocabEntry("cart", 9), VocabEntry("dart", 1))})
+    rows = (Work(title="A", kind="movie", genres=("dart",)), Work(title="B", genres=("cart",)))
+
+    class Counted(Browse):
+        def compose(self) -> ComposeResult:
+            yield SearchBar(SCHEMA, near, value=self.value, id="bar", rows=rows)
+            yield DataTable[str](id="rows")
+
+    app = Counted()
+    async with app.run_test(size=(140, 24)) as pilot:
+        bar = await _type(pilot, "kind:movie genre:gart ")
+        assert "did you mean kind:movie genre:dart?" in _hint(app)
+        bar.rows = None
+        await pilot.pause()
+        assert "did you mean kind:movie genre:cart?" in _hint(app)
+        assert bar.correction is not None and bar.correction.text == "kind:movie genre:cart "

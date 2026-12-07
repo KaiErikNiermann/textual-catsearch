@@ -26,7 +26,7 @@ from conformance.corpus import AWKWARD, random_source
 from conformance.ops import run
 from conformance.oracle import Oracle, node
 from conformance.schemas import SchemaName, schema, vocabulary
-from test_correct import path_typo
+from test_correct import path_typo, typo
 from test_props import _SOURCE  # pyright: ignore[reportPrivateUsage] — the shared generator
 from textual_catsearch import Term, parse, quote, to_json
 
@@ -120,6 +120,7 @@ def test_parse_agrees(oracle: Oracle, named: tuple[SchemaName, str], empty_as_te
     _same(oracle, {"op": "parse", "schema": name, "source": source, "emptyAsText": empty_as_text})
     _same(oracle, {"op": "match", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source})
+    _same(oracle, {"op": "correct", "schema": name, "source": source, "rows": True})
 
 
 @_SETTINGS
@@ -130,6 +131,64 @@ def test_matching_rows_that_carry_the_values_agrees(
     name, source = named
     _same(oracle, {"op": "match", "schema": name, "source": source})
     _same(oracle, {"op": "correct", "schema": name, "source": source})
+    _same(oracle, {"op": "correct", "schema": name, "source": source, "rows": True})
+
+
+@st.composite
+def _grounded_typos(draw: st.DrawFn) -> tuple[SchemaName, str]:
+    """Clauses over values the rows carry, some of them typed one edit off: what the rows
+    decide between is which near value a slip was meant to be, and whether any keeps a row."""
+    name: SchemaName = draw(_SCHEMA)
+    vocab = vocabulary(name)
+    fields = sorted(f for f, entries in vocab.entries.items() if entries)
+    clauses: list[str] = []
+    for _ in range(draw(st.integers(1, 3))):
+        field = draw(st.sampled_from(fields))
+        value = draw(st.sampled_from([e.value for e in vocab.of(field)]))
+        if len(value) >= 3 and draw(st.booleans()):
+            value = draw(typo(value))
+        clauses.append(f"{field}:{quote(value)}")
+    return name, " ".join(clauses)
+
+
+# Words one edit apart from each other, so a typo is often equally near two or more of them and
+# the rows have to decide: `gart` is one edit from `cart`, `dart` and `card`.
+_NEAR = ("cart", "dart", "card", "care", "dare")
+_ROW = st.fixed_dictionaries(
+    {
+        "title": st.sampled_from(("A", "B", "C")),
+        "kind": st.sampled_from(("movie", "tv", "game")),
+        "genres": st.lists(st.sampled_from(_NEAR), max_size=2, unique=True),
+        "themes": st.lists(st.sampled_from(_NEAR), max_size=1),
+    }
+)
+
+
+@_SETTINGS
+@given(
+    st.lists(_ROW, min_size=1, max_size=8),
+    st.sampled_from(("", "kind:movie ", "kind:tv ", "-kind:game ", "theme:cart ")),
+    st.sampled_from(_NEAR).flatmap(typo),
+    st.sampled_from(("genre", "tag", "theme")),
+)
+def test_ranking_corrections_by_rows_kept_agrees(
+    oracle: Oracle, rows: list[dict[str, Any]], before: str, typed: str, field: str
+) -> None:
+    """Rows of the case's own, with near values in more than one row each: which near value a
+    slip is taken for turns on how many rows each keeps, not only on whether any does."""
+    source = f"{before}{field}:{typed}"
+    _same(oracle, {"op": "correct", "schema": "catalog", "source": source, "rows": rows})
+
+
+@_SETTINGS
+@given(_grounded_typos(), st.booleans())
+def test_correcting_against_the_rows_agrees(
+    oracle: Oracle, named: tuple[SchemaName, str], at_end: bool
+) -> None:
+    name, source = named
+    case = {"op": "correct", "schema": name, "source": source, "rows": True}
+    _same(oracle, case)
+    _same(oracle, {**case, "caret": len(source)} if at_end else {**case, "rows": False})
 
 
 @_SETTINGS

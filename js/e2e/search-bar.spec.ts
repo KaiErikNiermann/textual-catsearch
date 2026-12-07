@@ -299,6 +299,19 @@ test.describe("everywhere", () => {
     await expect(page.locator(".cs-correction")).toBeHidden();
   });
 
+  test("counted against the rows, a value that would find nothing is not offered; the key still is", async ({ page }) => {
+    // Drama is no game's genre in the example, so `dramma` is left as typed.
+    await page.getByText("Features").click(); // before typing: the open completions cover it
+    await typeQuery(page, "kind:game gnere:dramma ");
+    const offer = page.locator(".cs-correction");
+    await expect(offer.getByRole("button")).toHaveText("kind:game genre:dramma");
+    await expect(offer.locator(".cs-correction-change")).toHaveText(["genre"]);
+    await bar(page).blur();
+    await page.getByLabel("Counted against rows").uncheck();
+    await expect(offer.getByRole("button")).toHaveText("kind:game genre:drama");
+    await expect(offer.locator(".cs-correction-change")).toHaveText(["genre", "drama"]);
+  });
+
   test("a switched-off did-you-mean offers nothing", async ({ page }) => {
     await page.getByText("Features").click();
     await page.getByLabel("Did you mean").uncheck();

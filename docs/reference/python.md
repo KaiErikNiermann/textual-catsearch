@@ -57,7 +57,7 @@ Everything below is importable from `textual_catsearch`. The widgets import Text
 
 ## Did you mean
 
-A query with its slips fixed: near-miss keys and values, and each reported slip that has an obvious fix. Each change is one edit to the text as typed: a `textual_catsearch.correct.Change` with `start`, `end`, `insert` and `reason` (`"field"` or `"value"` for a near miss, else the `Fault` it fixes).
+A query with its slips fixed: near-miss keys and values, and each reported slip that has an obvious fix. Each change is one edit to the text as typed: a `textual_catsearch.correct.Change` with `start`, `end`, `insert` and `reason` (`"field"` or `"value"` for a near miss, else the `Fault` it fixes). With `rows=`, each near miss is picked again by how many rows its query keeps, and a value whose query keeps none is dropped.
 
 ```{eval-rst}
 .. autofunction:: correct
