@@ -39,8 +39,8 @@ function pageKey(url: string): string {
 // Properties are a table (`*PropertiesFormat: "table"`), so their heading has none under it.
 const LABEL =
   /^#{4,6} (Returns|Parameters|Type Parameters|Type Declaration|Properties|Extends|Constructors?|(?:Get|Set|Call|Index) Signature)$/gmu;
-// A parameter table's header, and its rows up to the blank line that ends the table.
-const DEFAULTS_TABLE = /^\| Parameter \|.*\| Default value \|\n(?:\|.*\n)+/gmu;
+// A parameter table's header row.
+const DEFAULTS_HEADER = /^\| Parameter \|.*\| Default value \|$/u;
 
 /** Each heading anchor an explicit target, and links pointed at them. */
 function withTargets(contents: string, url: string): string {
@@ -53,11 +53,21 @@ function withTargets(contents: string, url: string): string {
     });
 }
 
+/** An empty default cell in place of `undefined`, in the rows of each parameter table. */
+function blankDefaults(contents: string): string {
+  let inTable = false;
+  return contents
+    .split("\n")
+    .map((line) => {
+      inTable = DEFAULTS_HEADER.test(line) || (inTable && line.startsWith("|"));
+      return inTable && line.endsWith("| `undefined` |") ? `${line.slice(0, -"`undefined` |".length)}|` : line;
+    })
+    .join("\n");
+}
+
 /** The page's Markdown as MyST reads it: see the module comment. */
 export function forMyst(contents: string, url: string): string {
-  return withTargets(contents, url)
-    .replaceAll(LABEL, "**$1**")
-    .replaceAll(DEFAULTS_TABLE, (table) => table.replaceAll(/\| `undefined` \|$/gmu, "| |"));
+  return blankDefaults(withTargets(contents, url).replaceAll(LABEL, "**$1**"));
 }
 
 /** Does the export, or its first signature, have a comment with text beyond its tags? */
