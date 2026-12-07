@@ -21,7 +21,8 @@ import type { Suggestion } from "../complete.ts";
 import { pinned, withTerm, without } from "../transform.ts";
 import { term } from "../tree.ts";
 import { paint, settled, typedValue } from "./paint.ts";
-import type { Piece } from "./paint.ts";
+import { HIGHLIGHT, spans } from "./spans.ts";
+import type { Span } from "./spans.ts";
 
 /**
  * Where the completions are shown: a list under the bar, a one-line strip, or nowhere.
@@ -186,8 +187,6 @@ interface Walk {
   index: number;
 }
 
-const ON: Required<Highlight> = { keys: true, terms: true, connectives: true, grouping: true, freeText: false, diagnostics: true };
-
 /** Each bar's element ids are its own, so two bars on one page do not share any. */
 const ids = { next: 0 };
 
@@ -195,6 +194,18 @@ const ids = { next: 0 };
 function autocomplete(list: boolean, inline: boolean): string {
   if (list) return inline ? "both" : "list";
   return inline ? "inline" : "none";
+}
+
+/** The node that draws `span`. */
+function node(span: Span): Node {
+  if (span.kind === "text") return document.createTextNode(span.text);
+  const el = element("span", span.className);
+  if (span.kind === "span") el.textContent = span.text;
+  else {
+    if (span.excluded) el.dataset["excluded"] = "";
+    el.append(...span.children.map((child) => node(child)));
+  }
+  return el;
 }
 
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, className: string): HTMLElementTagNameMap[K] {
@@ -253,7 +264,7 @@ export class SearchBar<Row> {
     this.#vocabulary = options.vocabulary ?? new Vocabulary();
     this.#rows = options.rows ?? null;
     this.#classes = { ...DEFAULT_CLASSES, ...options.classes };
-    this.#draws = { ...ON, ...options.highlight };
+    this.#draws = { ...HIGHLIGHT, ...options.highlight };
     this.#mode = options.completions ?? "dropdown";
     this.#ghostOn = options.ghost ?? false;
     this.#implicitAccept = options.implicitAccept ?? true;
@@ -726,61 +737,12 @@ export class SearchBar<Row> {
     // taken from the list (`genre:`) waits for its value in both.
     const marks = this.#draws.diagnostics ? this.#settled(query.diagnostics, text, caret) : [];
     const pieces = paint(text, this.#schema, { diagnostics: query.diagnostics, editing: typing ? caret : null, marks: marks.map((d) => [d.start, d.end] as const) });
-    this.editor.replaceChildren(...pieces.map((piece) => this.#node(piece)));
+    this.editor.replaceChildren(...spans(pieces, this.#classes, this.#draws).map((span) => node(span)));
     this.#paintGhost();
     if (this.#focused()) this.#place(caret);
   }
 
-  #node(piece: Piece): Node {
-    const c = this.#classes;
-    if (piece.kind === "term") {
-      const sign = piece.text.slice(0, piece.sign);
-      const key = piece.text.slice(piece.sign, piece.key);
-      if (!this.#draws.terms) {
-        // Drawn as it would be while typed: the sign, the key (if keys are drawn), then the value.
-        const fragment = document.createDocumentFragment();
-        const at = piece.start + piece.sign;
-        fragment.append(
-          this.#node({ kind: "sign", text: sign, start: piece.start, end: at, marked: false }),
-          this.#node({ kind: "key", text: key, start: at, end: piece.start + piece.key, marked: false }),
-          piece.text.slice(piece.key),
-        );
-        return fragment;
-      }
-      const span = element("span", c.term);
-      // An excluded clause: its sign sits inside the chip, which draws as excluded.
-      if (sign !== "") {
-        span.dataset["excluded"] = "";
-        const signSpan = element("span", c.termSign);
-        signSpan.textContent = sign;
-        span.append(signSpan);
-      }
-      const keySpan = element("span", c.termKey);
-      keySpan.textContent = key;
-      const parts = piece.values.map((part) => {
-        const el = element("span", part.kind === "value" ? c.value : c.separator);
-        el.textContent = part.text;
-        return el;
-      });
-      span.append(keySpan, ...parts);
-      return span;
-    }
-    const h = this.#draws;
-    const classOf: Record<Exclude<Piece["kind"], "term">, string | null> = {
-      plain: null,
-      key: h.keys ? c.key : null,
-      free: h.freeText ? c.free : null,
-      connective: h.connectives ? c.connective : null,
-      group: h.grouping ? c.group : null,
-      sign: h.grouping ? c.sign : null,
-    };
-    const className = [classOf[piece.kind], piece.marked ? c.mark : null].filter((x) => x !== null).join(" ");
-    if (piece.text === "") return document.createTextNode("");
-    if (className === "") return document.createTextNode(piece.text);
-    const span = element("span", className);
-    span.textContent = piece.text;
-    return span;
-  }
+
 
   /** The caret as a UTF-16 offset into the text, the unit the library's offsets are in. */
   #caret(): number {

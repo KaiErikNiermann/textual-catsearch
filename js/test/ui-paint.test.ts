@@ -7,9 +7,10 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import { Fault, diagnostic, parse } from "../src/index.ts";
-import { paint, settled, typedValue } from "../src/ui/index.ts";
-import type { Piece } from "../src/ui/index.ts";
+import { DEFAULT_CLASSES, paint, settled, spans, typedValue } from "../src/ui/index.ts";
+import type { Piece, Span } from "../src/ui/index.ts";
 import { CATALOG, DYNAMIC } from "./harness/schemas.ts";
+import { expression, source } from "./harness/sources.ts";
 
 function drawn(text: string, editing: number | null = null, marks: readonly (readonly [number, number])[] = []): string[] {
   return paint(text, CATALOG, { editing, marks }).map((p) => `${p.kind}${p.marked ? "!" : ""}:${p.text}`);
@@ -226,5 +227,54 @@ describe("typedValue", () => {
     ['cast:"a:b", c', "c"],
   ])("%s -> %j", (token, expected) => {
     expect(typedValue(token)).toBe(expected);
+  });
+});
+
+/** A span's text, its children's joined for a chip. */
+function textOf(span: Span): string {
+  return span.kind === "chip" ? span.children.map((child) => textOf(child)).join("") : span.text;
+}
+
+describe("spans", () => {
+  const highlight = fc.record({ keys: fc.boolean(), terms: fc.boolean(), connectives: fc.boolean(), grouping: fc.boolean(), freeText: fc.boolean() });
+
+  it("draws the text exactly, whatever is highlighted", () => {
+    fc.assert(
+      fc.property(fc.oneof(source, expression), highlight, (text, h) => {
+        expect(spans(paint(text, CATALOG), DEFAULT_CLASSES, h).map((span) => textOf(span)).join("")).toBe(text);
+      }),
+    );
+  });
+
+  it("draws a term as a chip of its sign, key and values, and nothing but a chip with no class", () => {
+    expect(spans(paint("-genre:drama, comedy x", CATALOG), DEFAULT_CLASSES)).toEqual([
+      {
+        kind: "chip",
+        className: "cs-term",
+        excluded: true,
+        children: [
+          { kind: "span", className: "cs-term-sign", text: "-" },
+          { kind: "span", className: "cs-term-key", text: "genre:" },
+          { kind: "span", className: "cs-value", text: "drama" },
+          { kind: "span", className: "cs-separator", text: ", " },
+          { kind: "span", className: "cs-value", text: "comedy" },
+        ],
+      },
+      { kind: "text", text: " " },
+      { kind: "text", text: "x" },
+    ]);
+  });
+
+  it("draws a term with terms off as it is drawn while typed", () => {
+    expect(spans(paint("-kind:tv", CATALOG), DEFAULT_CLASSES, { terms: false, grouping: false })).toEqual([
+      { kind: "text", text: "-" },
+      { kind: "span", className: "cs-key", text: "kind:" },
+      { kind: "text", text: "tv" },
+    ]);
+  });
+
+  it("adds the mark to a marked piece's class, and draws it alone where nothing else is on", () => {
+    expect(spans(paint("nope:x", CATALOG, { marks: [[0, 6]] }), DEFAULT_CLASSES, { freeText: true })).toEqual([{ kind: "span", className: "cs-free cs-mark", text: "nope:x" }]);
+    expect(spans(paint("nope:x", CATALOG, { marks: [[0, 6]] }), DEFAULT_CLASSES)).toEqual([{ kind: "span", className: "cs-mark", text: "nope:x" }]);
   });
 });
