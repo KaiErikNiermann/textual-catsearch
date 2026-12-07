@@ -34,10 +34,10 @@ fmt-py:
 typecheck-py:
     poetry run pyright
 
-# Cyclomatic complexity: grade C is listed, nothing may print at D or worse
+# Cyclomatic complexity: nothing may print at grade C or worse
 complexity:
     poetry run radon cc -n C -s src
-    test -z "$(poetry run radon cc -n D src)"
+    test -z "$(poetry run radon cc -n C src)"
 
 # The Python suite, conformance and differential tests included (needs node)
 test-py *args:

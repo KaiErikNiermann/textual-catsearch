@@ -227,13 +227,7 @@ def _field_values[Row](
     # `,` and `+` both end a value, unless the field spells its values with `+` (a regex).
     seps = "," if "+" in extra else ",+"
     spans = separated(value, seps)
-    lo, hi = next(span for span in spans if span[0] <= caret <= span[1])
-    # The segment's own padding stays where it was: completing `hor` in `genre:hor + x` keeps
-    # the space before the `+`.
-    padded = value[lo:hi]
-    left = len(padded) - len(padded.lstrip())
-    right = 0 if left == len(padded) else len(padded) - len(padded.rstrip())
-    lo, hi = lo + left, hi - right
+    lo, hi = _unpadded(value, *next(span for span in spans if span[0] <= caret <= span[1]))
     lead, segment, rest = value[:lo], value[lo:hi], value[hi:]
     # The list's other values are already asked for: offering `drama` again after
     # `genre:drama,` would only write the clause's own value in twice.
@@ -250,6 +244,15 @@ def _field_values[Row](
         for entry, detail in ranked
         if fold(entry.value) not in listed
     )[:limit]
+
+
+def _unpadded(value: str, lo: int, hi: int) -> tuple[int, int]:
+    """``[lo, hi)`` without the segment's own padding, which stays where it was: completing
+    `hor` in `genre:hor + x` keeps the space before the `+`. All blank stays where it starts."""
+    padded = value[lo:hi]
+    left = len(padded) - len(padded.lstrip())
+    right = 0 if left == len(padded) else len(padded) - len(padded.rstrip())
+    return lo + left, hi - right
 
 
 def _needle(segment: str, lead: str) -> str:

@@ -12,12 +12,12 @@ poetry run ruff format --check src tests examples docs
 echo "▶ pyright (strict)"
 poetry run pyright
 
-# Grade C is flagged, D and worse fail: the C functions are exhaustive dispatches over the
-# field kinds and comparison operators, where splitting would only hide the table.
+# Grade B is the ceiling: anything at C or worse is listed and fails.
 echo "▶ radon"
-poetry run radon cc -n C -s src
-if [ -n "$(poetry run radon cc -n D src)" ]; then
-    echo "✗ functions above complexity grade C" >&2
+above="$(poetry run radon cc -n C -s src)"
+if [ -n "$above" ]; then
+    echo "$above" >&2
+    echo "✗ functions above complexity grade B" >&2
     exit 1
 fi
 

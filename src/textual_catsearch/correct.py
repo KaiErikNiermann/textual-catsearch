@@ -221,28 +221,33 @@ class _Reader[Row]:
         if Fault.UNCLOSED_QUOTE in faults:
             return [Change(at + len(raw), at + len(raw), QUOTE, Fault.UNCLOSED_QUOTE)]
         clause = raw[lead:end]
-        sign = 1 if clause[:1] in ("-", "!") else 0
         colon = separated(clause, ":")[0][1]
         if colon >= len(clause):
             return _spaced_or(at + lead, clause, faults)  # a bare word: nothing to be near
-        head = clause[sign:colon]
-        start = at + lead
-        out: list[Change] = []
-        _, spec = stepped(head, self.schema)
-        if spec is None and Fault.UNKNOWN_FIELD in faults and _KEY.fullmatch(head):
-            if (best := nearest(head, self._keys())) is None:
-                return []
-            out.append(Change(start + sign, start + colon, best, "field"))
-            spec = self.schema.field(best)
-        if spec is None:
+        return self._clause(at + lead, clause, colon, faults)
+
+    def _clause(self, start: int, clause: str, colon: int, faults: set[Fault]) -> list[Change]:
+        """The changes to a ``key:value`` clause at ``start``: its key, then its values."""
+        sign = 1 if clause[:1] in ("-", "!") else 0
+        out, spec = self._key(start + sign, clause[sign:colon], faults)
+        if spec is None or Fault.MIXED_LIST in faults:
             return out
         value_at = start + colon + 1
         value = clause[colon + 1 :]
-        if Fault.MIXED_LIST in faults:
-            return out
         if fixed := next((f for f in _REWRITTEN if f in faults), None):
             return [*out, *self._rewritten(clause, spec, value_at, value, fixed)]
         return [*out, *self._near_values(spec, value_at, value)]
+
+    def _key(
+        self, at: int, head: str, faults: set[Fault]
+    ) -> tuple[list[Change], Field[Row] | None]:
+        """The key at ``at``, swapped for the nearest field when it names none; and its field."""
+        _, spec = stepped(head, self.schema)
+        if spec is not None or Fault.UNKNOWN_FIELD not in faults or not _KEY.fullmatch(head):
+            return [], spec
+        if (best := nearest(head, self._keys())) is None:
+            return [], None
+        return [Change(at, at + len(head), best, "field")], self.schema.field(best)
 
     def _keys(self) -> list[VocabEntry]:
         return [
@@ -276,15 +281,20 @@ class _Reader[Row]:
         for lo, hi in separated(value, "," if "+" in extra else ",+"):
             segment = value[lo:hi]
             core = segment.strip()
-            if not core or not _whole(core):
-                continue
-            word = core.strip(QUOTE)
-            if word.casefold() == NOTHING or _offered(spec, word, pool):
-                continue
-            if (best := nearest(word, pool)) is not None:
+            if (best := _near_miss(spec, core, pool)) is not None:
                 left = lo + len(segment) - len(segment.lstrip())
                 out.append(Change(at + left, at + left + len(core), quote(best, extra), "value"))
         return out
+
+
+def _near_miss[Row](spec: Field[Row], core: str, pool: Sequence[VocabEntry]) -> str | None:
+    """The value on offer ``core`` was probably meant to be, if it matches nothing on offer."""
+    if not core or not _whole(core):
+        return None
+    word = core.strip(QUOTE)
+    if word.casefold() == NOTHING or _offered(spec, word, pool):
+        return None
+    return nearest(word, pool)
 
 
 def _spaced_or(at: int, clause: str, faults: set[Fault]) -> list[Change]:

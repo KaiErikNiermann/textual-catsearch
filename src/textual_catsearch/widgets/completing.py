@@ -315,9 +315,7 @@ class CompletingInput(TextInput):
         and each tab after that steps to the next candidate, rewriting in place. The caret
         lands at the end, ready to carry on typing.
         """
-        live = self._live_walk()
-        chosen = live is not None and live.chosen
-        if delta > 0 and not chosen and self._on_tab is not None and self._on_tab():
+        if self._tab_handled(delta):
             self._walk = None
             return
         if (walk := self._live_walk() or self._fresh_walk()) is None:
@@ -329,7 +327,16 @@ class CompletingInput(TextInput):
             walk.index = (walk.index + delta) % len(walk.picks)
         walk.chosen = True
         self._walk = walk
+        self._write(walk)
 
+    def _tab_handled(self, delta: int) -> bool:
+        """Did the bar's own tab handler take a forward tab that no walk had taken yet?"""
+        live = self._live_walk()
+        chosen = live is not None and live.chosen
+        return delta > 0 and not chosen and self._on_tab is not None and self._on_tab()
+
+    def _write(self, walk: _Walk) -> None:
+        """Write ``walk``'s current pick into the field, the caret at its end."""
         pick = walk.picks[walk.index]
         self.ghost = ""
         self.value = apply(walk.origin, pick)

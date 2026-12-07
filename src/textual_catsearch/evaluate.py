@@ -110,16 +110,24 @@ def _holds_value[Row](term: Term, spec: Field[Row], row: Row) -> bool:
         case TextField(get=get):
             return _substring(term.values, strings_of(get(row)))
         case EnumField(get=get, normalize=normalize):
-            wanted = term.values if normalize is None else tuple(map(normalize, term.values))
-            return _equal(wanted, strings_of(get(row)))
+            return _equal(_normalized(term.values, normalize), strings_of(get(row)))
         case NumberField(get=get):
             return _match_num(term.ranges, numbers_of(get(row)))
         case FlagField(flags=flags):
             return _flagged(term.values, flags, row)
-        case CustomField(test=test, every=True):
-            return bool(term.values) and all(test(row, v) for v in term.values)
-        case CustomField(test=test):
-            return any(test(row, v) for v in term.values)
+        case CustomField():
+            return _tested(term.values, spec, row)
+
+
+def _normalized(values: Sequence[str], normalize: Callable[[str], str] | None) -> Sequence[str]:
+    return values if normalize is None else tuple(map(normalize, values))
+
+
+def _tested[Row](values: Sequence[str], spec: CustomField[Row], row: Row) -> bool:
+    """A custom field's values as alternatives, or with ``every`` as conditions that all hold."""
+    if spec.every:
+        return bool(values) and all(spec.test(row, v) for v in values)
+    return any(spec.test(row, v) for v in values)
 
 
 def _substring(needles: Sequence[str], haystacks: Sequence[str]) -> bool:

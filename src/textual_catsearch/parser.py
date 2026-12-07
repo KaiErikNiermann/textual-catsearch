@@ -69,18 +69,22 @@ def _comparison(
     v: str, read: Callable[[str], tuple[float, float]], *, integral: bool
 ) -> NumRange | None:
     """``>=n``, ``<=n``, ``>n``, ``<n`` as a window; None if ``v`` is not a comparison."""
-    for op, strict in ((">=", False), ("<=", False), (">", True), ("<", True)):
-        if v.startswith(op):
-            lo, hi = n = read(v[len(op) :])
-            upper = op.startswith("<")
-            if strict and integral:  # integers: > n is >= n + 1, the historical form
-                return NumRange(hi=lo - 1) if upper else NumRange(lo=lo + 1)
-            if _is_span(n):  # the span's edges: after all of it, before any of it
-                if upper:
-                    return NumRange(hi=lo if strict else hi, hi_strict=True)
-                return NumRange(lo=hi) if strict else NumRange(lo=lo)
-            return NumRange(hi=lo, hi_strict=strict) if upper else NumRange(lo=lo, lo_strict=strict)
-    return None
+    op = next((op for op in (">=", "<=", ">", "<") if v.startswith(op)), None)
+    if op is None:
+        return None
+    return _compared(read(v[len(op) :]), strict=len(op) == 1, upper=op[0] == "<", integral=integral)
+
+
+def _compared(n: tuple[float, float], *, strict: bool, upper: bool, integral: bool) -> NumRange:
+    """The window a comparison with ``n`` (a number, or the span a unit read) leaves open."""
+    lo, hi = n
+    if strict and integral:  # integers: > n is >= n + 1, the historical form
+        return NumRange(hi=lo - 1) if upper else NumRange(lo=lo + 1)
+    if _is_span(n):  # the span's edges: after all of it, before any of it
+        if upper:
+            return NumRange(hi=lo if strict else hi, hi_strict=True)
+        return NumRange(lo=hi) if strict else NumRange(lo=lo)
+    return NumRange(hi=lo, hi_strict=strict) if upper else NumRange(lo=lo, lo_strict=strict)
 
 
 def _reader(unit: Unit | None) -> Callable[[str], tuple[float, float]]:
@@ -387,13 +391,19 @@ def _merged[Row](parts: Sequence[Expr], schema: Schema[Row]) -> tuple[Expr, ...]
             seen[1].append(part)
     for index, terms in at.values():
         if len(terms) > 1:
-            plain = [t for t in terms if not t.every]
-            alternatives = (
-                *((_widened(plain, schema),) if plain else ()),
-                *(t for t in terms if t.every),
-            )
-            out[index] = alternatives[0] if len(alternatives) == 1 else Or(alternatives)
+            out[index] = _alternatives(terms, schema)
     return tuple(out)
+
+
+def _alternatives[Row](terms: Sequence[Term], schema: Schema[Row]) -> Expr:
+    """A key's clauses as one: the plain ones widened into one term, each all-of clause an
+    alternative beside it."""
+    plain = [t for t in terms if not t.every]
+    alternatives = (
+        *((_widened(plain, schema),) if plain else ()),
+        *(t for t in terms if t.every),
+    )
+    return alternatives[0] if len(alternatives) == 1 else Or(alternatives)
 
 
 def _widened[Row](terms: Sequence[Term], schema: Schema[Row]) -> Term:
@@ -562,16 +572,23 @@ def _noticed_about[Row](
         found.append(Diagnostic(Fault.RESERVED, held, token.start, token.end))
     if term.every and term.absent:
         found.append(Diagnostic(Fault.NONE_AND_VALUE, body, token.start, token.end))
+    return (*found, *_unusable(token, spec, pieces, term, body))
+
+
+def _unusable[Row](
+    token: Token, spec: Field[Row], pieces: Sequence[Guarded], term: Term, body: str
+) -> tuple[Diagnostic, ...]:
+    """The values the field itself cannot use: a number that is none, or what its check refuses."""
     numbers = [piece for piece in pieces if not _says_nothing(piece)]
     if isinstance(spec, NumberField) and len(term.ranges) < len(numbers):
-        found.append(Diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end))
+        return (Diagnostic(Fault.NOT_A_NUMBER, body, token.start, token.end),)
     if isinstance(spec, CustomField) and (check := spec.check) is not None:
-        found += [
+        return tuple(
             Diagnostic(Fault.INVALID_VALUE, value, token.start, token.end, why)
             for value in term.values
             if (why := check(value)) is not None
-        ]
-    return tuple(found)
+        )
+    return ()
 
 
 GRAMMAR_PUNCTUATION: Final[frozenset[str]] = frozenset(string.punctuation)

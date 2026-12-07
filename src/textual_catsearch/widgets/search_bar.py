@@ -71,13 +71,17 @@ def settled(
         if d.end <= typed
         and d.end != caret
         and not (d.fault in OPEN_WHILE_TYPING and caret == typed)
-        and not (
-            d.fault is Fault.EMPTY_ITEM
-            and text is not None
-            and caret == typed
-            and not text[d.end : caret].strip()
-            and text[d.start : d.end].rstrip()[-1:] in (",", "+")
-        )
+        and not (caret == typed and _list_waiting(d, caret, text))
+    )
+
+
+def _list_waiting(d: Diagnostic, caret: int, text: str | None) -> bool:
+    """Is ``d`` the empty last item of a list waiting for its next value at ``caret``?"""
+    return (
+        d.fault is Fault.EMPTY_ITEM
+        and text is not None
+        and not text[d.end : caret].strip()
+        and text[d.start : d.end].rstrip()[-1:] in (",", "+")
     )
 
 
