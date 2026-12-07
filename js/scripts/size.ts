@@ -35,6 +35,10 @@ async function measured(entry: string): Promise<{ readonly minified: number; rea
 const BUDGETS: readonly (readonly [string, string, number])[] = [
   ["catsearch", 'export * from "./index.ts";', 18_000],
   ["catsearch + catsearch/sql", 'export * from "./index.ts"; export * from "./sql.ts";', 19_500],
+  // The search bar with the language it draws, as a page that uses it loads them: 22.7 kB on
+  // 2026-12-08, before the framework wrappers (catsearch/svelte, catsearch/react), which must
+  // leave it as it is.
+  ["catsearch + catsearch/ui", 'export * from "./index.ts"; export * from "./ui/index.ts";', 23_000],
 ];
 for (const [name, entry, budget] of BUDGETS) {
   const { minified, gzip } = await measured(entry);
