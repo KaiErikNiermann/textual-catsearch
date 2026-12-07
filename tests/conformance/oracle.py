@@ -18,6 +18,13 @@ class OracleError(RuntimeError):
     """The port threw on a case, or the process died."""
 
 
+def _double(text: str) -> int | float:
+    """A JSON integer as JavaScript wrote it: a double, so past 2**53 the shortest digits that
+    round to it (`4611686018427388000` for 2**62), read back as that double, not as an int."""
+    n = int(text)
+    return n if abs(n) <= 2**53 else float(n)
+
+
 def node() -> str | None:
     """The ``node`` to run the oracle with: ``$CATSEARCH_NODE``, else the one on ``PATH``."""
     return os.environ.get("CATSEARCH_NODE") or shutil.which("node")
@@ -47,7 +54,7 @@ class Oracle:
         line = stdout.readline()
         if not line:
             raise OracleError(f"oracle exited with {self._proc.wait()}")
-        answer: dict[str, Any] = json.loads(line)
+        answer: dict[str, Any] = json.loads(line, parse_int=_double)
         if "error" in answer:
             raise OracleError(f"{case!r}\n{answer['error']}")
         return answer["ok"]
