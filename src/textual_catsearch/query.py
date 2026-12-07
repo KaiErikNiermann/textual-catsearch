@@ -93,7 +93,7 @@ def notice_of(diagnostics: Iterable[Diagnostic]) -> str:
 # so the test suite sweeps the enum.
 WORDING: dict[Fault, str] = {
     Fault.UNKNOWN_FIELD: "{text}: not a field — searched as text",
-    Fault.EMPTY_VALUE: "{text}: nothing to match on",
+    Fault.EMPTY_VALUE: "{text} has no value — nothing to match on",
     Fault.NOT_A_NUMBER: "{text}: not a number",
     Fault.RESERVED: "{text} in a value has to be quoted",
     Fault.UNCLOSED_QUOTE: "unclosed quote",

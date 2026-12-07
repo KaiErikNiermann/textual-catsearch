@@ -462,6 +462,11 @@
 {"case": {"op": "open_groups", "source": "name:\"x \"\"y\"\" "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Y"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:v"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "is:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "nope:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "kv:"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "re:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u043d\u0435\u0442"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u0441\u043a\u043e\u0440\u043e"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u0627\u0644\u0631\u0633\u0627\u0644\u0629"}, "expect": 0}
@@ -491,7 +496,6 @@
 {"case": {"op": "open_groups", "source": "\u00df"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u0130"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "'\""}, "expect": 0}
-{"case": {"op": "open_groups", "source": "nope:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": " OR "}, "expect": 0}
 {"case": {"op": "open_groups", "source": ","}, "expect": 0}
 {"case": {"op": "open_groups", "source": "+"}, "expect": 0}
@@ -510,6 +514,9 @@
 {"case": {"op": "open_groups", "source": "flag"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "path"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "absent"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "catalog"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "dynamic"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre: has no value \u2014 nothing to match on"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "Stra\u00dfe"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u0130stanbul"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\ufb01lm noir"}, "expect": 0}
@@ -523,7 +530,6 @@
 {"case": {"op": "open_groups", "source": "\u3000leading ideographic space"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u01c5ezva"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "is:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u043d\u0435\u0442:1"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:tv \u0646\u0639\u0645:x"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "\u0646\u0639\u0645"}, "expect": 0}
@@ -728,7 +734,6 @@
 {"case": {"op": "open_groups", "source": "is:upcoming "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "kind:movie genre:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": " gen"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "genre:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "genre:horror"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:watched genre:horror "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "is:available genre:horror "}, "expect": 0}
@@ -772,7 +777,6 @@
 {"case": {"op": "open_groups", "source": "ctrl+backspace"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "enter"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "space"}, "expect": 0}
-{"case": {"op": "open_groups", "source": "re:"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "gen"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "year:soon "}, "expect": 0}
 {"case": {"op": "open_groups", "source": "p"}, "expect": 0}

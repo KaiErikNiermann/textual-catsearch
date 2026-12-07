@@ -1367,6 +1367,21 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "tag:v"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "kv:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "kv:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "kv:"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": null}
@@ -1439,9 +1454,6 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "'\""}, "expect": {"changes": [{"end": 2, "insert": "\"", "reason": "unclosed-quote", "start": 2}], "text": "'\"\""}}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "'\""}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "'\""}, "expect": null}
-{"case": {"op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "nope:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": " OR "}, "expect": {"changes": [{"end": 3, "insert": "", "reason": "dangling-or", "start": 0}], "text": " "}}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": " OR "}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": " OR "}, "expect": null}
@@ -1493,6 +1505,15 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "absent"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "absent"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "absent"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "catalog"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "catalog"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "catalog"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "dynamic"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 41, "op": "correct", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": null}
@@ -1532,9 +1553,6 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
-{"case": {"op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "is:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": null}
@@ -2129,9 +2147,6 @@
 {"case": {"op": "correct", "schema": "catalog", "source": " gen"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": " gen"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "catalog", "source": " gen"}, "expect": null}
-{"case": {"op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
-{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "genre:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "genre:horror"}, "expect": null}
@@ -2260,9 +2275,6 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "space"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "space"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "space"}, "expect": null}
-{"case": {"op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "gen"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "gen"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "catalog", "source": "gen"}, "expect": null}
@@ -4271,6 +4283,21 @@
 {"case": {"op": "correct", "schema": "units", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "tag:v"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "is:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "is:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "is:"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "kv:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "kv:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "kv:"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "re:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "re:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": null}
@@ -4343,9 +4370,6 @@
 {"case": {"op": "correct", "schema": "units", "source": "'\""}, "expect": {"changes": [{"end": 2, "insert": "\"", "reason": "unclosed-quote", "start": 2}], "text": "'\"\""}}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "'\""}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "'\""}, "expect": null}
-{"case": {"op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "nope:"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": " OR "}, "expect": {"changes": [{"end": 3, "insert": "", "reason": "dangling-or", "start": 0}], "text": " "}}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": " OR "}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "units", "source": " OR "}, "expect": null}
@@ -4397,6 +4421,15 @@
 {"case": {"op": "correct", "schema": "units", "source": "absent"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "absent"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "units", "source": "absent"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "catalog"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "catalog"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "units", "source": "catalog"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "units", "source": "dynamic"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 41, "op": "correct", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "units", "source": "Stra\u00dfe"}, "expect": null}
@@ -4436,9 +4469,6 @@
 {"case": {"op": "correct", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
-{"case": {"op": "correct", "schema": "units", "source": "is:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "is:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "is:"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": null}
@@ -5033,9 +5063,6 @@
 {"case": {"op": "correct", "schema": "units", "source": " gen"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": " gen"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "units", "source": " gen"}, "expect": null}
-{"case": {"op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
-{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "genre:"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "units", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "units", "source": "genre:horror"}, "expect": null}
@@ -5164,9 +5191,6 @@
 {"case": {"op": "correct", "schema": "units", "source": "space"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "space"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "space"}, "expect": null}
-{"case": {"op": "correct", "schema": "units", "source": "re:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "units", "source": "re:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "units", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "gen"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "gen"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "units", "source": "gen"}, "expect": null}
@@ -7151,6 +7175,21 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "tag:v"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "tag:v"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
+{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "kv:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "kv:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "kv:"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
+{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": null}
@@ -7223,9 +7262,6 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "'\""}, "expect": {"changes": [{"end": 2, "insert": "\"", "reason": "unclosed-quote", "start": 2}], "text": "'\"\""}}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "'\""}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "'\""}, "expect": null}
-{"case": {"op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
-{"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
-{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "nope:"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": " OR "}, "expect": {"changes": [{"end": 3, "insert": "", "reason": "dangling-or", "start": 0}], "text": " "}}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": " OR "}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": " OR "}, "expect": null}
@@ -7277,6 +7313,15 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "absent"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "absent"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "absent"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "catalog"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "catalog"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "catalog"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "dynamic"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "dynamic"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 20, "op": "correct", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
+{"case": {"caret": 41, "op": "correct", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": null}
@@ -7316,9 +7361,6 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": null}
-{"case": {"op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "is:"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": null}
@@ -7913,9 +7955,6 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": " gen"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": " gen"}, "expect": null}
 {"case": {"caret": 4, "op": "correct", "schema": "dynamic", "source": " gen"}, "expect": null}
-{"case": {"op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
-{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "genre:"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "genre:horror"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "dynamic", "source": "genre:horror"}, "expect": null}
@@ -8044,9 +8083,6 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "space"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "space"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "space"}, "expect": null}
-{"case": {"op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
-{"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
-{"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "re:"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "gen"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "gen"}, "expect": null}
 {"case": {"caret": 3, "op": "correct", "schema": "dynamic", "source": "gen"}, "expect": null}

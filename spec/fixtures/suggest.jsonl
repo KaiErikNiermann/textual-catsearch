@@ -1367,6 +1367,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "tag:v"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
+{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
+{"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": []}
@@ -1439,9 +1454,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "'\""}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "'\""}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "'\""}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "nope:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": " OR "}, "expect": [{"applied": "cast: OR ", "detail": "field", "end": 0, "insert": "cast:", "kind": "field", "label": "cast:", "start": 0}, {"applied": "director: OR ", "detail": "field", "end": 0, "insert": "director:", "kind": "field", "label": "director:", "start": 0}, {"applied": "genre: OR ", "detail": "field", "end": 0, "insert": "genre:", "kind": "field", "label": "genre:", "start": 0}, {"applied": "is: OR ", "detail": "field", "end": 0, "insert": "is:", "kind": "field", "label": "is:", "start": 0}, {"applied": "kind: OR ", "detail": "field", "end": 0, "insert": "kind:", "kind": "field", "label": "kind:", "start": 0}, {"applied": "person: OR ", "detail": "field", "end": 0, "insert": "person:", "kind": "field", "label": "person:", "start": 0}, {"applied": "platform: OR ", "detail": "field", "end": 0, "insert": "platform:", "kind": "field", "label": "platform:", "start": 0}, {"applied": "prequel-of. OR ", "detail": "relation", "end": 0, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": " OR "}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": " OR "}, "expect": [{"applied": " OR cast:", "detail": "field", "end": 4, "insert": "cast:", "kind": "field", "label": "cast:", "start": 4}, {"applied": " OR director:", "detail": "field", "end": 4, "insert": "director:", "kind": "field", "label": "director:", "start": 4}, {"applied": " OR genre:", "detail": "field", "end": 4, "insert": "genre:", "kind": "field", "label": "genre:", "start": 4}, {"applied": " OR is:", "detail": "field", "end": 4, "insert": "is:", "kind": "field", "label": "is:", "start": 4}, {"applied": " OR kind:", "detail": "field", "end": 4, "insert": "kind:", "kind": "field", "label": "kind:", "start": 4}, {"applied": " OR person:", "detail": "field", "end": 4, "insert": "person:", "kind": "field", "label": "person:", "start": 4}, {"applied": " OR platform:", "detail": "field", "end": 4, "insert": "platform:", "kind": "field", "label": "platform:", "start": 4}, {"applied": " OR prequel-of.", "detail": "relation", "end": 4, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 4}]}
@@ -1493,6 +1505,15 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "absent"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "absent"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "absent"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": [{"applied": "genre:Sci-Fi has no value \u2014 nothing to match on", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama has no value \u2014 nothing to match on", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime has no value \u2014 nothing to match on", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action has no value \u2014 nothing to match on", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy has no value \u2014 nothing to match on", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic has no value \u2014 nothing to match on", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery has no value \u2014 nothing to match on", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike has no value \u2014 nothing to match on", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
+{"case": {"cursor": 20, "op": "suggest", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
+{"case": {"cursor": 41, "op": "suggest", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": []}
@@ -1532,9 +1553,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
-{"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
-{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "is:"}, "expect": [{"applied": "is:aging", "detail": "flag", "end": 3, "insert": "is:aging", "kind": "value", "label": "aging", "start": 0}, {"applied": "is:available", "detail": "flag", "end": 3, "insert": "is:available", "kind": "value", "label": "available", "start": 0}, {"applied": "is:blocked", "detail": "flag", "end": 3, "insert": "is:blocked", "kind": "value", "label": "blocked", "start": 0}, {"applied": "is:dated", "detail": "flag", "end": 3, "insert": "is:dated", "kind": "value", "label": "dated", "start": 0}, {"applied": "is:early-access", "detail": "flag", "end": 3, "insert": "is:early-access", "kind": "value", "label": "early-access", "start": 0}, {"applied": "is:fresh", "detail": "flag", "end": 3, "insert": "is:fresh", "kind": "value", "label": "fresh", "start": 0}, {"applied": "is:shelved", "detail": "flag", "end": 3, "insert": "is:shelved", "kind": "value", "label": "shelved", "start": 0}, {"applied": "is:stale", "detail": "flag", "end": 3, "insert": "is:stale", "kind": "value", "label": "stale", "start": 0}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": []}
@@ -2129,9 +2147,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": " gen"}, "expect": [{"applied": "cast: gen", "detail": "field", "end": 0, "insert": "cast:", "kind": "field", "label": "cast:", "start": 0}, {"applied": "director: gen", "detail": "field", "end": 0, "insert": "director:", "kind": "field", "label": "director:", "start": 0}, {"applied": "genre: gen", "detail": "field", "end": 0, "insert": "genre:", "kind": "field", "label": "genre:", "start": 0}, {"applied": "is: gen", "detail": "field", "end": 0, "insert": "is:", "kind": "field", "label": "is:", "start": 0}, {"applied": "kind: gen", "detail": "field", "end": 0, "insert": "kind:", "kind": "field", "label": "kind:", "start": 0}, {"applied": "person: gen", "detail": "field", "end": 0, "insert": "person:", "kind": "field", "label": "person:", "start": 0}, {"applied": "platform: gen", "detail": "field", "end": 0, "insert": "platform:", "kind": "field", "label": "platform:", "start": 0}, {"applied": "prequel-of. gen", "detail": "relation", "end": 0, "insert": "prequel-of.", "kind": "field", "label": "prequel-of.", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": " gen"}, "expect": [{"applied": " genre:", "detail": "field", "end": 4, "insert": "genre:", "kind": "field", "label": "genre:", "start": 1}]}
 {"case": {"cursor": 4, "op": "suggest", "schema": "catalog", "source": " gen"}, "expect": [{"applied": " genre:", "detail": "field", "end": 4, "insert": "genre:", "kind": "field", "label": "genre:", "start": 1}]}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
-{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
-{"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "genre:"}, "expect": [{"applied": "genre:Sci-Fi", "detail": "genre \u00b7 4", "end": 6, "insert": "genre:Sci-Fi", "kind": "value", "label": "Sci-Fi", "start": 0}, {"applied": "genre:drama", "detail": "genre \u00b7 3", "end": 6, "insert": "genre:drama", "kind": "value", "label": "drama", "start": 0}, {"applied": "genre:crime", "detail": "genre \u00b7 2", "end": 6, "insert": "genre:crime", "kind": "value", "label": "crime", "start": 0}, {"applied": "genre:action", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}, {"applied": "genre:comedy", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:comedy", "kind": "value", "label": "comedy", "start": 0}, {"applied": "genre:epic", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:epic", "kind": "value", "label": "epic", "start": 0}, {"applied": "genre:mystery", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:mystery", "kind": "value", "label": "mystery", "start": 0}, {"applied": "genre:roguelike", "detail": "genre \u00b7 1", "end": 6, "insert": "genre:roguelike", "kind": "value", "label": "roguelike", "start": 0}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "genre:horror"}, "expect": []}
@@ -2260,9 +2275,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "space"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "space"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "space"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
-{"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "gen"}, "expect": [{"applied": "genre:", "detail": "field", "end": 3, "insert": "genre:", "kind": "field", "label": "genre:", "start": 0}]}
 {"case": {"cursor": 1, "op": "suggest", "schema": "catalog", "source": "gen"}, "expect": [{"applied": "genre:", "detail": "field", "end": 3, "insert": "genre:", "kind": "field", "label": "genre:", "start": 0}]}
 {"case": {"cursor": 3, "op": "suggest", "schema": "catalog", "source": "gen"}, "expect": [{"applied": "genre:", "detail": "field", "end": 3, "insert": "genre:", "kind": "field", "label": "genre:", "start": 0}]}
@@ -4271,6 +4283,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "tag:v"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": []}
@@ -4343,9 +4370,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "'\""}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "'\""}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "'\""}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "nope:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": " OR "}, "expect": [{"applied": "took: OR ", "detail": "field", "end": 0, "insert": "took:", "kind": "field", "label": "took:", "start": 0}, {"applied": "year: OR ", "detail": "field", "end": 0, "insert": "year:", "kind": "field", "label": "year:", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": " OR "}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": " OR "}, "expect": [{"applied": " OR took:", "detail": "field", "end": 4, "insert": "took:", "kind": "field", "label": "took:", "start": 4}, {"applied": " OR year:", "detail": "field", "end": 4, "insert": "year:", "kind": "field", "label": "year:", "start": 4}]}
@@ -4397,6 +4421,15 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "absent"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "absent"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "absent"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
+{"case": {"cursor": 41, "op": "suggest", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "Stra\u00dfe"}, "expect": []}
@@ -4436,9 +4469,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
-{"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "is:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": []}
@@ -5033,9 +5063,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": " gen"}, "expect": [{"applied": "took: gen", "detail": "field", "end": 0, "insert": "took:", "kind": "field", "label": "took:", "start": 0}, {"applied": "year: gen", "detail": "field", "end": 0, "insert": "year:", "kind": "field", "label": "year:", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": " gen"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "units", "source": " gen"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
-{"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "genre:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "genre:horror"}, "expect": []}
@@ -5164,9 +5191,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "space"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "space"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "space"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
-{"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "gen"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "units", "source": "gen"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "units", "source": "gen"}, "expect": []}
@@ -7151,6 +7175,21 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "tag:v"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "tag:v"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "kv:"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
+{"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": []}
@@ -7223,9 +7262,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "'\""}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "'\""}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "'\""}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
-{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "nope:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": " OR "}, "expect": [{"applied": "kv: OR ", "detail": "field", "end": 0, "insert": "kv:", "kind": "field", "label": "kv:", "start": 0}, {"applied": "level: OR ", "detail": "field", "end": 0, "insert": "level:", "kind": "field", "label": "level:", "start": 0}, {"applied": "parent. OR ", "detail": "relation", "end": 0, "insert": "parent.", "kind": "field", "label": "parent.", "start": 0}, {"applied": "re: OR ", "detail": "field", "end": 0, "insert": "re:", "kind": "field", "label": "re:", "start": 0}, {"applied": "status: OR ", "detail": "key \u00b7 3", "end": 0, "insert": "status:", "kind": "field", "label": "status:", "start": 0}, {"applied": "path: OR ", "detail": "key \u00b7 2", "end": 0, "insert": "path:", "kind": "field", "label": "path:", "start": 0}, {"applied": "Gr\u00f6\u00dfe: OR ", "detail": "key \u00b7 1", "end": 0, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 0}, {"applied": "http.status: OR ", "detail": "key \u00b7 1", "end": 0, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": " OR "}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": " OR "}, "expect": [{"applied": " OR kv:", "detail": "field", "end": 4, "insert": "kv:", "kind": "field", "label": "kv:", "start": 4}, {"applied": " OR level:", "detail": "field", "end": 4, "insert": "level:", "kind": "field", "label": "level:", "start": 4}, {"applied": " OR parent.", "detail": "relation", "end": 4, "insert": "parent.", "kind": "field", "label": "parent.", "start": 4}, {"applied": " OR re:", "detail": "field", "end": 4, "insert": "re:", "kind": "field", "label": "re:", "start": 4}, {"applied": " OR status:", "detail": "key \u00b7 3", "end": 4, "insert": "status:", "kind": "field", "label": "status:", "start": 4}, {"applied": " OR path:", "detail": "key \u00b7 2", "end": 4, "insert": "path:", "kind": "field", "label": "path:", "start": 4}, {"applied": " OR Gr\u00f6\u00dfe:", "detail": "key \u00b7 1", "end": 4, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 4}, {"applied": " OR http.status:", "detail": "key \u00b7 1", "end": 4, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 4}]}
@@ -7277,6 +7313,15 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "absent"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "absent"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "absent"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "catalog"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "dynamic"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
+{"case": {"cursor": 20, "op": "suggest", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
+{"case": {"cursor": 41, "op": "suggest", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": []}
@@ -7316,9 +7361,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
-{"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "is:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": []}
@@ -7913,9 +7955,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": " gen"}, "expect": [{"applied": "kv: gen", "detail": "field", "end": 0, "insert": "kv:", "kind": "field", "label": "kv:", "start": 0}, {"applied": "level: gen", "detail": "field", "end": 0, "insert": "level:", "kind": "field", "label": "level:", "start": 0}, {"applied": "parent. gen", "detail": "relation", "end": 0, "insert": "parent.", "kind": "field", "label": "parent.", "start": 0}, {"applied": "re: gen", "detail": "field", "end": 0, "insert": "re:", "kind": "field", "label": "re:", "start": 0}, {"applied": "status: gen", "detail": "key \u00b7 3", "end": 0, "insert": "status:", "kind": "field", "label": "status:", "start": 0}, {"applied": "path: gen", "detail": "key \u00b7 2", "end": 0, "insert": "path:", "kind": "field", "label": "path:", "start": 0}, {"applied": "Gr\u00f6\u00dfe: gen", "detail": "key \u00b7 1", "end": 0, "insert": "Gr\u00f6\u00dfe:", "kind": "field", "label": "Gr\u00f6\u00dfe:", "start": 0}, {"applied": "http.status: gen", "detail": "key \u00b7 1", "end": 0, "insert": "http.status:", "kind": "field", "label": "http.status:", "start": 0}]}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": " gen"}, "expect": []}
 {"case": {"cursor": 4, "op": "suggest", "schema": "dynamic", "source": " gen"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
-{"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "genre:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "genre:horror"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "genre:horror"}, "expect": []}
@@ -8044,9 +8083,6 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "space"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "space"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "space"}, "expect": []}
-{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
-{"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
-{"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "re:"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "gen"}, "expect": []}
 {"case": {"cursor": 1, "op": "suggest", "schema": "dynamic", "source": "gen"}, "expect": []}
 {"case": {"cursor": 3, "op": "suggest", "schema": "dynamic", "source": "gen"}, "expect": []}

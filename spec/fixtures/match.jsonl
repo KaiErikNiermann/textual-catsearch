@@ -462,6 +462,11 @@
 {"case": {"op": "match", "schema": "catalog", "source": "name:\"x \"\"y\"\" "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Y"}, "expect": [3, 5, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:v"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "is:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "nope:"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "kv:"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "re:"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u0441\u043a\u043e\u0440\u043e"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u0627\u0644\u0631\u0633\u0627\u0644\u0629"}, "expect": []}
@@ -491,7 +496,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "\u00df"}, "expect": [5, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\u0130"}, "expect": [3, 7, 8, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "'\""}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "nope:"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": " OR "}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": ","}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "+"}, "expect": []}
@@ -510,6 +514,9 @@
 {"case": {"op": "match", "schema": "catalog", "source": "flag"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "path"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "absent"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "catalog"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "dynamic"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "Stra\u00dfe"}, "expect": [11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\u0130stanbul"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\ufb01lm noir"}, "expect": []}
@@ -523,7 +530,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "\u3000leading ideographic space"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u01c5ezva"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "is:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:tv \u0646\u0639\u0645:x"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "\u0646\u0639\u0645"}, "expect": []}
@@ -728,7 +734,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "is:upcoming "}, "expect": [4, 5, 8]}
 {"case": {"op": "match", "schema": "catalog", "source": "kind:movie genre:"}, "expect": [1, 2, 3, 5, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": " gen"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "genre:"}, "expect": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "is:watched genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "is:available genre:horror "}, "expect": []}
@@ -772,7 +777,6 @@
 {"case": {"op": "match", "schema": "catalog", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "enter"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "space"}, "expect": []}
-{"case": {"op": "match", "schema": "catalog", "source": "re:"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "gen"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "year:soon "}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "p"}, "expect": [1, 2, 8, 9]}
@@ -1451,6 +1455,11 @@
 {"case": {"op": "match", "schema": "units", "source": "name:\"x \"\"y\"\" "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Y"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:v"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "is:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "nope:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "kv:"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "re:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u0441\u043a\u043e\u0440\u043e"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u0627\u0644\u0631\u0633\u0627\u0644\u0629"}, "expect": []}
@@ -1480,7 +1489,6 @@
 {"case": {"op": "match", "schema": "units", "source": "\u00df"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u0130"}, "expect": [0, 4]}
 {"case": {"op": "match", "schema": "units", "source": "'\""}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "nope:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": " OR "}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": ","}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "+"}, "expect": []}
@@ -1499,6 +1507,9 @@
 {"case": {"op": "match", "schema": "units", "source": "flag"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "path"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "absent"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "catalog"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "dynamic"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u0130stanbul"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\ufb01lm noir"}, "expect": []}
@@ -1512,7 +1523,6 @@
 {"case": {"op": "match", "schema": "units", "source": "\u3000leading ideographic space"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u01c5ezva"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "is:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:tv \u0646\u0639\u0645:x"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "\u0646\u0639\u0645"}, "expect": []}
@@ -1717,7 +1727,6 @@
 {"case": {"op": "match", "schema": "units", "source": "is:upcoming "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "kind:movie genre:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": " gen"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "genre:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "is:watched genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "is:available genre:horror "}, "expect": []}
@@ -1761,7 +1770,6 @@
 {"case": {"op": "match", "schema": "units", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "enter"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "space"}, "expect": []}
-{"case": {"op": "match", "schema": "units", "source": "re:"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "gen"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "year:soon "}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "p"}, "expect": []}
@@ -2432,6 +2440,11 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "name:\"x \"\"y\"\" "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Y"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:v"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "is:"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "nope:"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "kv:"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "re:"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u043d\u0435\u0442"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u0441\u043a\u043e\u0440\u043e"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u0627\u0644\u0631\u0633\u0627\u0644\u0629"}, "expect": []}
@@ -2461,7 +2474,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "\u00df"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u0130"}, "expect": [0, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "'\""}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "nope:"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": " OR "}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": ","}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "+"}, "expect": []}
@@ -2480,6 +2492,9 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "flag"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "path"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "absent"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "catalog"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "dynamic"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre: has no value \u2014 nothing to match on"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "Stra\u00dfe"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u0130stanbul"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\ufb01lm noir"}, "expect": []}
@@ -2493,7 +2508,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "\u3000leading ideographic space"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u01c5ezva"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "is:"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u043d\u0435\u0442:1"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:tv \u0646\u0639\u0645:x"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "\u0646\u0639\u0645"}, "expect": []}
@@ -2698,7 +2712,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "is:upcoming "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "kind:movie genre:"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": " gen"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "genre:"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "genre:horror"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "is:watched genre:horror "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "is:available genre:horror "}, "expect": []}
@@ -2742,7 +2755,6 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "ctrl+backspace"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "enter"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "space"}, "expect": []}
-{"case": {"op": "match", "schema": "dynamic", "source": "re:"}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "gen"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "year:soon "}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "p"}, "expect": [0]}

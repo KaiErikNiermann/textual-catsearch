@@ -462,6 +462,11 @@
 {"case": {"op": "lex", "source": "name:\"x \"\"y\"\" "}, "expect": [{"end": 14, "runs": [["name:", false], ["x \"y\" ", true]], "start": 0}]}
 {"case": {"op": "lex", "source": "Y"}, "expect": [{"end": 1, "runs": [["Y", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:v"}, "expect": [{"end": 5, "runs": [["tag:v", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "genre:"}, "expect": [{"end": 6, "runs": [["genre:", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "is:"}, "expect": [{"end": 3, "runs": [["is:", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "nope:"}, "expect": [{"end": 5, "runs": [["nope:", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "kv:"}, "expect": [{"end": 3, "runs": [["kv:", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "re:"}, "expect": [{"end": 3, "runs": [["re:", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u043d\u0435\u0442"}, "expect": [{"end": 3, "runs": [["\u043d\u0435\u0442", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u0441\u043a\u043e\u0440\u043e"}, "expect": [{"end": 5, "runs": [["\u0441\u043a\u043e\u0440\u043e", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u0627\u0644\u0631\u0633\u0627\u0644\u0629"}, "expect": [{"end": 7, "runs": [["\u0627\u0644\u0631\u0633\u0627\u0644\u0629", false]], "start": 0}]}
@@ -491,7 +496,6 @@
 {"case": {"op": "lex", "source": "\u00df"}, "expect": [{"end": 1, "runs": [["\u00df", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u0130"}, "expect": [{"end": 1, "runs": [["\u0130", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "'\""}, "expect": [{"end": 2, "runs": [["'", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "nope:"}, "expect": [{"end": 5, "runs": [["nope:", false]], "start": 0}]}
 {"case": {"op": "lex", "source": " OR "}, "expect": [{"end": 3, "runs": [["OR", false]], "start": 1}]}
 {"case": {"op": "lex", "source": ","}, "expect": [{"end": 1, "runs": [[",", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "+"}, "expect": [{"end": 1, "runs": [["+", false]], "start": 0}]}
@@ -510,6 +514,9 @@
 {"case": {"op": "lex", "source": "flag"}, "expect": [{"end": 4, "runs": [["flag", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "path"}, "expect": [{"end": 4, "runs": [["path", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "absent"}, "expect": [{"end": 6, "runs": [["absent", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "catalog"}, "expect": [{"end": 7, "runs": [["catalog", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "dynamic"}, "expect": [{"end": 7, "runs": [["dynamic", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "genre: has no value \u2014 nothing to match on"}, "expect": [{"end": 6, "runs": [["genre:", false]], "start": 0}, {"end": 10, "runs": [["has", false]], "start": 7}, {"end": 13, "runs": [["no", false]], "start": 11}, {"end": 19, "runs": [["value", false]], "start": 14}, {"end": 21, "runs": [["\u2014", false]], "start": 20}, {"end": 29, "runs": [["nothing", false]], "start": 22}, {"end": 32, "runs": [["to", false]], "start": 30}, {"end": 38, "runs": [["match", false]], "start": 33}, {"end": 41, "runs": [["on", false]], "start": 39}]}
 {"case": {"op": "lex", "source": "Stra\u00dfe"}, "expect": [{"end": 6, "runs": [["Stra\u00dfe", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u0130stanbul"}, "expect": [{"end": 8, "runs": [["\u0130stanbul", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\ufb01lm noir"}, "expect": [{"end": 3, "runs": [["\ufb01lm", false]], "start": 0}, {"end": 8, "runs": [["noir", false]], "start": 4}]}
@@ -523,7 +530,6 @@
 {"case": {"op": "lex", "source": "\u3000leading ideographic space"}, "expect": [{"end": 8, "runs": [["leading", false]], "start": 1}, {"end": 20, "runs": [["ideographic", false]], "start": 9}, {"end": 26, "runs": [["space", false]], "start": 21}]}
 {"case": {"op": "lex", "source": "\u01c5ezva"}, "expect": [{"end": 5, "runs": [["\u01c5ezva", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u216f\u216d\u216f\u216c\u2169\u2169"}, "expect": [{"end": 6, "runs": [["\u216f\u216d\u216f\u216c\u2169\u2169", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "is:"}, "expect": [{"end": 3, "runs": [["is:", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "\u043d\u0435\u0442:1"}, "expect": [{"end": 5, "runs": [["\u043d\u0435\u0442:1", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "kind:tv \u0646\u0639\u0645:x"}, "expect": [{"end": 7, "runs": [["kind:tv", false]], "start": 0}, {"end": 13, "runs": [["\u0646\u0639\u0645:x", false]], "start": 8}]}
 {"case": {"op": "lex", "source": "\u0646\u0639\u0645"}, "expect": [{"end": 3, "runs": [["\u0646\u0639\u0645", false]], "start": 0}]}
@@ -728,7 +734,6 @@
 {"case": {"op": "lex", "source": "is:upcoming "}, "expect": [{"end": 11, "runs": [["is:upcoming", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "kind:movie genre:"}, "expect": [{"end": 10, "runs": [["kind:movie", false]], "start": 0}, {"end": 17, "runs": [["genre:", false]], "start": 11}]}
 {"case": {"op": "lex", "source": " gen"}, "expect": [{"end": 4, "runs": [["gen", false]], "start": 1}]}
-{"case": {"op": "lex", "source": "genre:"}, "expect": [{"end": 6, "runs": [["genre:", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "genre:horror"}, "expect": [{"end": 12, "runs": [["genre:horror", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "is:watched genre:horror "}, "expect": [{"end": 10, "runs": [["is:watched", false]], "start": 0}, {"end": 23, "runs": [["genre:horror", false]], "start": 11}]}
 {"case": {"op": "lex", "source": "is:available genre:horror "}, "expect": [{"end": 12, "runs": [["is:available", false]], "start": 0}, {"end": 25, "runs": [["genre:horror", false]], "start": 13}]}
@@ -772,7 +777,6 @@
 {"case": {"op": "lex", "source": "ctrl+backspace"}, "expect": [{"end": 14, "runs": [["ctrl+backspace", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "enter"}, "expect": [{"end": 5, "runs": [["enter", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "space"}, "expect": [{"end": 5, "runs": [["space", false]], "start": 0}]}
-{"case": {"op": "lex", "source": "re:"}, "expect": [{"end": 3, "runs": [["re:", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "gen"}, "expect": [{"end": 3, "runs": [["gen", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "year:soon "}, "expect": [{"end": 9, "runs": [["year:soon", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "p"}, "expect": [{"end": 1, "runs": [["p", false]], "start": 0}]}

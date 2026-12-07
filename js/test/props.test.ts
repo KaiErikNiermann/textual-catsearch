@@ -10,7 +10,9 @@ import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 
 import {
+  Fault,
   Vocabulary,
+  WORDING,
   and,
   exprEquals,
   holds,
@@ -130,6 +132,28 @@ function splitsPair(text: string, at: number): boolean {
   const after = text.charCodeAt(at);
   return before >= 0xD8_00 && before <= 0xDB_FF && after >= 0xDC_00 && after <= 0xDF_FF;
 }
+
+describe("wording", () => {
+  const keyed = ["kind:", "genre:", "year:", "is:", "nope:", "sequel-of.year:", "kv:", "re:", ",", "+", '"', " ", "a", "(", ")", "-"];
+  const keyedSource = fc.array(fc.constantFrom(...keyed), { maxLength: 10 }).map((parts) => parts.join(""));
+
+  it("names an empty value without a doubled colon", () => {
+    fc.assert(
+      fc.property(keyedSource, (text) => {
+        for (const schema of [CATALOG, DYNAMIC] as Schema<unknown>[]) {
+          for (const d of parse(text, schema).diagnostics) {
+            if (d.fault === Fault.EMPTY_VALUE && !text.includes("::")) expect(WORDING[d.fault](d)).not.toContain("::");
+          }
+        }
+      }),
+      opts,
+    );
+  });
+
+  it("says an empty value has none", () => {
+    expect(parse("genre:", CATALOG).notice).toBe("genre: has no value — nothing to match on");
+  });
+});
 
 describe("spans", () => {
   it("points every diagnostic into the text, on whole characters", () => {

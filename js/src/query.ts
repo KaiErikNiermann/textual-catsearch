@@ -85,7 +85,7 @@ export function diagnostic(fault: Fault, text: string, start: number, end: numbe
  */
 export const WORDING: Readonly<Record<Fault, (d: Diagnostic) => string>> = {
   [Fault.UNKNOWN_FIELD]: (d) => `${d.text}: not a field — searched as text`,
-  [Fault.EMPTY_VALUE]: (d) => `${d.text}: nothing to match on`,
+  [Fault.EMPTY_VALUE]: (d) => `${d.text} has no value — nothing to match on`,
   [Fault.NOT_A_NUMBER]: (d) => `${d.text}: not a number`,
   [Fault.RESERVED]: (d) => `${d.text} in a value has to be quoted`,
   [Fault.UNCLOSED_QUOTE]: () => "unclosed quote",

@@ -21,6 +21,7 @@ from hypothesis import HealthCheck, given, settings
 from hypothesis import strategies as st
 
 from catalog import BUCKETS, FLAGS, KINDS, SCHEMA, STATES, Work
+from conformance.schemas import schema as spec_schema
 from query_checks import check
 from textual_catsearch import (
     NOTHING,
@@ -177,6 +178,28 @@ def test_every_diagnostic_points_into_what_was_typed(source: str) -> None:
             assert pointed.startswith(('"', "'")) and d.end == len(source)
         else:
             assert set(d.text) <= set(pointed) | QUOTES, (source, d)  # `'v'` reads as `"v"`
+
+
+_KEYED = ("kind:", "genre:", "year:", "is:", "nope:", "sequel-of.year:", "kv:", "re:")
+
+
+@_SETTINGS
+@given(
+    st.lists(st.sampled_from((*_KEYED, ",", "+", '"', " ", "a", "(", ")", "-")), max_size=10).map(
+        "".join
+    )
+)
+def test_an_empty_value_is_named_without_a_doubled_colon(source: str) -> None:
+    """The clause names itself with its colon, so the wording must not add a second one:
+    `genre:: nothing to match on` read as a typo in the message."""
+    for name in ("catalog", "dynamic"):
+        for d in _parse(source, spec_schema(name)).diagnostics:
+            if d.fault is Fault.EMPTY_VALUE:
+                assert "::" not in d.render() or "::" in source, (source, d.render())
+
+
+def test_an_empty_value_says_it_has_none() -> None:
+    assert parse("genre:").notice == "genre: has no value — nothing to match on"
 
 
 # Text that breaks offset arithmetic somewhere: more than one code point per glyph (flags, ZWJ
