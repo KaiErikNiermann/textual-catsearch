@@ -20,7 +20,7 @@
 
 import path from "node:path";
 import { Converter } from "typedoc";
-import type { Context, DeclarationReflection } from "typedoc";
+import type { Context, DeclarationReflection, ReflectionGroup } from "typedoc";
 import { MarkdownPageEvent } from "typedoc-plugin-markdown";
 import type { MarkdownApplication } from "typedoc-plugin-markdown";
 
@@ -66,20 +66,26 @@ function described(reflection: DeclarationReflection): boolean {
   return comment?.summary.some((part) => part.text.trim() !== "") ?? false;
 }
 
+/** Every export in `group` of `module` is described, and the group is a section `groupOrder` names. */
+function checkGroup(app: MarkdownApplication, module: string, group: ReflectionGroup, sections: ReadonlySet<string>): void {
+  // A name another entry point documents too (catsearch/svelte's props types are
+  // catsearch/react's): TypeDoc links it to that description, and sorts it under "References".
+  if (group.children.every((child) => child.isReference())) return;
+  for (const child of group.children) {
+    if (child.isDeclaration() && !described(child)) app.logger.error(`${module}: ${child.name} has no description`);
+  }
+  if (sections.has(group.title)) return;
+  const names = group.children.map((child) => child.name).join(", ");
+  app.logger.error(`${module}: ${names} in no section of groupOrder; tag with @group (got "${group.title}")`);
+}
+
 /** Every export of every module is described and sits in a section `groupOrder` names. */
 function checkGroups(app: MarkdownApplication, context: Context): void {
   const sections = new Set(app.options.getValue("groupOrder"));
   const modules = context.project.children ?? [];
   for (const module of modules) {
     const groups = module.groups ?? [];
-    for (const group of groups) {
-      for (const child of group.children) {
-        if (child.isDeclaration() && !described(child)) app.logger.error(`${module.name}: ${child.name} has no description`);
-      }
-      if (sections.has(group.title)) continue;
-      const names = group.children.map((child) => child.name).join(", ");
-      app.logger.error(`${module.name}: ${names} in no section of groupOrder; tag with @group (got "${group.title}")`);
-    }
+    for (const group of groups) checkGroup(app, module.name, group, sections);
   }
 }
 
