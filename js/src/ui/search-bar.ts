@@ -407,8 +407,15 @@ export class SearchBar<Row> {
     document.addEventListener(
       "selectionchange",
       () => {
-        if (document.activeElement !== editor || this.#composing || this.#walk !== null) return;
-        if (this.#where() !== this.#suggestedFor) this.#suggest();
+        if (document.activeElement !== editor || this.#composing) return;
+        // Firefox moves the caret into the preview's uneditable tail on End, where typing is
+        // lost: back to the end of the text, which is where the tail starts.
+        const tail = editor.querySelector(`.${CSS.escape(this.#classes.ghost)}`);
+        if (tail?.contains(document.getSelection()?.focusNode ?? null)) {
+          this.#place(this.text.length);
+          return;
+        }
+        if (this.#walk === null && this.#where() !== this.#suggestedFor) this.#suggest();
       },
       { signal },
     );

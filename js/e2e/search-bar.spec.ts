@@ -514,6 +514,18 @@ test.describe("with a keyboard", { tag: "@keyboard" }, () => {
     await expect(bar(page)).toHaveText("kind:tv");
   });
 
+  test("End with the preview shown keeps the caret in the text, so typing goes on", async ({ page }) => {
+    await page.getByText("Features").click();
+    await page.getByLabel("Preview").check();
+    await typeQuery(page, "is:wa");
+    await expect(bar(page).locator(".cs-ghost")).toHaveAttribute("data-ghost", "tched");
+    // Firefox put the caret inside the preview's uneditable tail, and what was typed was lost.
+    await page.keyboard.press("End");
+    await page.keyboard.type("t");
+    await expect(bar(page)).toHaveText("is:wat");
+    await expect(bar(page).locator(".cs-ghost")).toHaveAttribute("data-ghost", "ched");
+  });
+
   test("the preview shows the rest of the value, filters by it, and a space takes it", async ({ page }) => {
     await page.getByText("Features").click();
     await page.getByLabel("Preview").check();
