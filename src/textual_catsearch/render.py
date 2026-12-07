@@ -55,6 +55,8 @@ def _loose(value: str) -> str:
     unsafe = (
         value in OR_WORDS
         or value[:1] in ("-", "!")
+        # A leading `+` would join a keyed list before it: `year:1 +x` reads as `year:1+x`.
+        or value[:1] == "+"
         or any(c.isspace() or c in _SEPARATORS or c == QUOTE for c in value)
     )
     return _wrapped(value) if unsafe else value

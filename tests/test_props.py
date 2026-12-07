@@ -17,7 +17,7 @@ from __future__ import annotations
 import unicodedata
 
 import pytest
-from hypothesis import HealthCheck, given, settings
+from hypothesis import HealthCheck, example, given, settings
 from hypothesis import strategies as st
 
 from catalog import BUCKETS, FLAGS, KINDS, SCHEMA, STATES, Work
@@ -286,6 +286,8 @@ def test_completion_splits_a_comma_list_where_the_lexer_does(source: str) -> Non
 # --- parse and render are inverses ---------------------------------------------------------
 @_SETTINGS
 @given(_SOURCE)
+@example('year:1 "+x"')  # a bare word written as `+x` joined the list before it
+@example('(((sequel-of.year:0..0 "+."))) OR kind:none OR "A."')  # as fast-check first found it
 def test_a_query_written_back_out_parses_to_the_same_query(source: str) -> None:
     """``parse ∘ render == id`` on the trees ``parse`` can produce.
 

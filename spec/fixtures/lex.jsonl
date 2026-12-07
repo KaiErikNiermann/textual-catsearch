@@ -145,6 +145,8 @@
 {"case": {"op": "lex", "source": "sequel-of.sequel-of:x"}, "expect": [{"end": 21, "runs": [["sequel-of.sequel-of:x", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "sequal-of.xyzzy:1"}, "expect": [{"end": 17, "runs": [["sequal-of.xyzzy:1", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "parnt.level:1"}, "expect": [{"end": 13, "runs": [["parnt.level:1", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "year:1 \"+x\""}, "expect": [{"end": 6, "runs": [["year:1", false]], "start": 0}, {"end": 11, "runs": [["+x", true]], "start": 7}]}
+{"case": {"op": "lex", "source": "genre:a \"+b\" c"}, "expect": [{"end": 7, "runs": [["genre:a", false]], "start": 0}, {"end": 12, "runs": [["+b", true]], "start": 8}, {"end": 14, "runs": [["c", false]], "start": 13}]}
 {"case": {"op": "lex", "source": "field"}, "expect": [{"end": 5, "runs": [["field", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "source"}, "expect": [{"end": 6, "runs": [["source", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "tag:drama, "}, "expect": [{"end": 10, "runs": [["tag:drama,", false]], "start": 0}]}
@@ -524,6 +526,7 @@
 {"case": {"op": "lex", "source": "+"}, "expect": [{"end": 1, "runs": [["+", false]], "start": 0}]}
 {"case": {"op": "lex", "source": ">"}, "expect": [{"end": 1, "runs": [[">", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "depth"}, "expect": [{"end": 5, "runs": [["depth", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": [{"end": 22, "runs": [["(((sequel-of.year:0..0", false]], "start": 0}, {"end": 30, "runs": [["+.", true], [")))", false]], "start": 23}, {"end": 33, "runs": [["OR", false]], "start": 31}, {"end": 43, "runs": [["kind:none", false]], "start": 34}, {"end": 46, "runs": [["OR", false]], "start": 44}, {"end": 51, "runs": [["A.", true]], "start": 47}]}
 {"case": {"op": "lex", "source": "tag:none,horror -tag:none"}, "expect": [{"end": 15, "runs": [["tag:none,horror", false]], "start": 0}, {"end": 25, "runs": [["-tag:none", false]], "start": 16}]}
 {"case": {"op": "lex", "source": "a OR () b"}, "expect": [{"end": 1, "runs": [["a", false]], "start": 0}, {"end": 4, "runs": [["OR", false]], "start": 2}, {"end": 7, "runs": [["()", false]], "start": 5}, {"end": 9, "runs": [["b", false]], "start": 8}]}
 {"case": {"op": "lex", "source": "-(-(kind:tv))"}, "expect": [{"end": 13, "runs": [["-(-(kind:tv))", false]], "start": 0}]}

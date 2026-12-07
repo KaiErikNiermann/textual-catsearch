@@ -434,6 +434,12 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "catalog", "source": "parnt.level:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 14, "op": "correct", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "field"}, "expect": null}
@@ -1535,6 +1541,9 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "depth"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "catalog", "source": "depth"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "depth"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
+{"case": {"caret": 25, "op": "correct", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
+{"case": {"caret": 51, "op": "correct", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 25, "op": "correct", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": null}
@@ -3497,6 +3506,12 @@
 {"case": {"op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "units", "source": "parnt.level:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "units", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 14, "op": "correct", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "field"}, "expect": null}
@@ -4598,6 +4613,9 @@
 {"case": {"op": "correct", "schema": "units", "source": "depth"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "units", "source": "depth"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "depth"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
+{"case": {"caret": 25, "op": "correct", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
+{"case": {"caret": 51, "op": "correct", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 25, "op": "correct", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": null}
@@ -6536,6 +6554,12 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
 {"case": {"caret": 13, "op": "correct", "schema": "dynamic", "source": "parnt.level:1"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 7, "op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
+{"case": {"caret": 14, "op": "correct", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "field"}, "expect": null}
@@ -7637,6 +7661,9 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "depth"}, "expect": null}
 {"case": {"caret": 2, "op": "correct", "schema": "dynamic", "source": "depth"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "depth"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": {"changes": [{"end": 22, "insert": "\"0..0\"", "reason": "reserved", "start": 18}], "text": "(((sequel-of.year:\"0..0\" \"+.\"))) OR kind:none OR \"A.\""}}
+{"case": {"caret": 25, "op": "correct", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": {"changes": [{"end": 22, "insert": "\"0..0\"", "reason": "reserved", "start": 18}], "text": "(((sequel-of.year:\"0..0\" \"+.\"))) OR kind:none OR \"A.\""}}
+{"case": {"caret": 51, "op": "correct", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": {"changes": [{"end": 22, "insert": "\"0..0\"", "reason": "reserved", "start": 18}], "text": "(((sequel-of.year:\"0..0\" \"+.\"))) OR kind:none OR \"A.\""}}
 {"case": {"op": "correct", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 12, "op": "correct", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": null}
 {"case": {"caret": 25, "op": "correct", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": null}

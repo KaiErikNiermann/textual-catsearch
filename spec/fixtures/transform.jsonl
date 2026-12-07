@@ -354,10 +354,10 @@
 {"case": {"field": "kind", "op": "without", "schema": "catalog", "source": ""}, "expect": ""}
 {"case": {"among": ["available", "upcoming", "watched", "shelved"], "field": "is", "op": "pinned", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": null}
 {"case": {"field": "kind", "op": "pinned", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": null}
-{"case": {"among": ["available", "upcoming", "watched", "shelved"], "op": "with_term", "schema": "catalog", "source": "-()  +!2662..2497", "term": {"absent": false, "every": false, "field": "is", "kind": "term", "negated": false, "ranges": [], "values": ["watched"], "via": []}}, "expect": "is:watched -() +!2662..2497"}
-{"case": {"op": "with_term", "schema": "catalog", "source": "-()  +!2662..2497", "term": {"absent": false, "every": false, "field": "kind", "kind": "term", "negated": false, "ranges": [], "values": ["movie"], "via": []}}, "expect": "kind:movie -() +!2662..2497"}
-{"case": {"among": ["available", "upcoming", "watched", "shelved"], "field": "is", "op": "without", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": "-() +!2662..2497"}
-{"case": {"field": "kind", "op": "without", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": "-() +!2662..2497"}
+{"case": {"among": ["available", "upcoming", "watched", "shelved"], "op": "with_term", "schema": "catalog", "source": "-()  +!2662..2497", "term": {"absent": false, "every": false, "field": "is", "kind": "term", "negated": false, "ranges": [], "values": ["watched"], "via": []}}, "expect": "is:watched -() \"+!2662..2497\""}
+{"case": {"op": "with_term", "schema": "catalog", "source": "-()  +!2662..2497", "term": {"absent": false, "every": false, "field": "kind", "kind": "term", "negated": false, "ranges": [], "values": ["movie"], "via": []}}, "expect": "kind:movie -() \"+!2662..2497\""}
+{"case": {"among": ["available", "upcoming", "watched", "shelved"], "field": "is", "op": "without", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": "-() \"+!2662..2497\""}
+{"case": {"field": "kind", "op": "without", "schema": "catalog", "source": "-()  +!2662..2497"}, "expect": "-() \"+!2662..2497\""}
 {"case": {"among": ["available", "upcoming", "watched", "shelved"], "field": "is", "op": "pinned", "schema": "catalog", "source": ""}, "expect": null}
 {"case": {"field": "kind", "op": "pinned", "schema": "catalog", "source": ""}, "expect": null}
 {"case": {"among": ["available", "upcoming", "watched", "shelved"], "op": "with_term", "schema": "catalog", "source": "", "term": {"absent": false, "every": false, "field": "is", "kind": "term", "negated": false, "ranges": [], "values": ["watched"], "via": []}}, "expect": "is:watched"}

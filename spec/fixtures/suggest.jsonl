@@ -434,6 +434,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "catalog", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 13, "op": "suggest", "schema": "catalog", "source": "parnt.level:1"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:action \"+b\" c", "detail": "genre \u00b7 1", "end": 7, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}]}
+{"case": {"cursor": 7, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:action \"+b\" c", "detail": "genre \u00b7 1", "end": 7, "insert": "genre:action", "kind": "value", "label": "action", "start": 0}]}
+{"case": {"cursor": 14, "op": "suggest", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": [{"applied": "genre:a \"+b\" cast:", "detail": "field", "end": 14, "insert": "cast:", "kind": "field", "label": "cast:", "start": 13}]}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "field"}, "expect": []}
@@ -1535,6 +1541,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "depth"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "catalog", "source": "depth"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "catalog", "source": "depth"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 51, "op": "suggest", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": [{"applied": "tag:none,\"body horror\" -tag:none", "detail": "tag \u00b7 1", "end": 15, "insert": "tag:none,\"body horror\"", "kind": "value", "label": "body horror", "start": 0}]}
 {"case": {"cursor": 25, "op": "suggest", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": []}
@@ -3497,6 +3506,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "units", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 13, "op": "suggest", "schema": "units", "source": "parnt.level:1"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "units", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 14, "op": "suggest", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "field"}, "expect": []}
@@ -4598,6 +4613,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "depth"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "units", "source": "depth"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "units", "source": "depth"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 51, "op": "suggest", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"cursor": 25, "op": "suggest", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": []}
@@ -6536,6 +6554,12 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 6, "op": "suggest", "schema": "dynamic", "source": "parnt.level:1"}, "expect": []}
 {"case": {"cursor": 13, "op": "suggest", "schema": "dynamic", "source": "parnt.level:1"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 11, "op": "suggest", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 7, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
+{"case": {"cursor": 14, "op": "suggest", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "field"}, "expect": []}
@@ -7637,6 +7661,9 @@
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "depth"}, "expect": []}
 {"case": {"cursor": 2, "op": "suggest", "schema": "dynamic", "source": "depth"}, "expect": []}
 {"case": {"cursor": 5, "op": "suggest", "schema": "dynamic", "source": "depth"}, "expect": []}
+{"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 25, "op": "suggest", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
+{"case": {"cursor": 51, "op": "suggest", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
 {"case": {"cursor": 0, "op": "suggest", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"cursor": 12, "op": "suggest", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"cursor": 25, "op": "suggest", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": []}

@@ -184,6 +184,14 @@ describe("spans", () => {
 
 // --- the round trip -----------------------------------------------------------------------------
 describe("render is the inverse of parse", () => {
+  it.each(['year:1 "+x"', '(((sequel-of.year:0..0 "+."))) OR kind:none OR "A."'])(
+    "keeps a bare word that starts with + apart from the keyed list before it: %s",
+    (text) => {
+      const once = render(parse(text, CATALOG).expr, CATALOG);
+      expect(exprEquals(parse(once, CATALOG).expr, parse(text, CATALOG).expr)).toBe(true);
+    },
+  );
+
   it("for every well-formed query", () => {
     fc.assert(
       fc.property(expression, (text) => {

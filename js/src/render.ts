@@ -38,7 +38,11 @@ export function quote(value: string, extra = ""): string {
 /** A bare word, quoted only where writing it bare would not read back as one word. */
 function loose(value: string): string {
   const unsafe =
-    OR_WORDS.has(value) || signed(value) || [...value].some((c) => isSpace(c) || SEPARATORS.has(c) || c === QUOTE);
+    OR_WORDS.has(value) ||
+    signed(value) ||
+    // A leading `+` would join a keyed list before it: `year:1 +x` reads as `year:1+x`.
+    value.startsWith("+") ||
+    [...value].some((c) => isSpace(c) || SEPARATORS.has(c) || c === QUOTE);
   return unsafe ? wrapped(value) : value;
 }
 

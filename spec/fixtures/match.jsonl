@@ -145,6 +145,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "sequel-of.sequel-of:x"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "sequal-of.xyzzy:1"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "parnt.level:1"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:drama, "}, "expect": [4, 9, 11]}
@@ -524,6 +526,7 @@
 {"case": {"op": "match", "schema": "catalog", "source": "+"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": ">"}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "depth"}, "expect": []}
+{"case": {"op": "match", "schema": "catalog", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
 {"case": {"op": "match", "schema": "catalog", "source": "tag:none,horror -tag:none"}, "expect": [6]}
 {"case": {"op": "match", "schema": "catalog", "source": "a OR () b"}, "expect": [10]}
 {"case": {"op": "match", "schema": "catalog", "source": "-(-(kind:tv))"}, "expect": [0, 4, 6, 9]}
@@ -1187,6 +1190,8 @@
 {"case": {"op": "match", "schema": "units", "source": "sequel-of.sequel-of:x"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "sequal-of.xyzzy:1"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "parnt.level:1"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:drama, "}, "expect": []}
@@ -1566,6 +1571,7 @@
 {"case": {"op": "match", "schema": "units", "source": "+"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": ">"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "depth"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "a OR () b"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "-(-(kind:tv))"}, "expect": []}
@@ -2221,6 +2227,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "sequel-of.sequel-of:x"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "sequal-of.xyzzy:1"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "parnt.level:1"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "year:1 \"+x\""}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "genre:a \"+b\" c"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "field"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "source"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:drama, "}, "expect": []}
@@ -2600,6 +2608,7 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "+"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": ">"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "depth"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": [0, 1, 2, 3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "tag:none,horror -tag:none"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "a OR () b"}, "expect": [3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "-(-(kind:tv))"}, "expect": []}

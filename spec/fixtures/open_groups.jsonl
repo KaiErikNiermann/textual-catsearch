@@ -145,6 +145,8 @@
 {"case": {"op": "open_groups", "source": "sequel-of.sequel-of:x"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "sequal-of.xyzzy:1"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "parnt.level:1"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "year:1 \"+x\""}, "expect": 0}
+{"case": {"op": "open_groups", "source": "genre:a \"+b\" c"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "field"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "source"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:drama, "}, "expect": 0}
@@ -524,6 +526,7 @@
 {"case": {"op": "open_groups", "source": "+"}, "expect": 0}
 {"case": {"op": "open_groups", "source": ">"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "depth"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "(((sequel-of.year:0..0 \"+.\"))) OR kind:none OR \"A.\""}, "expect": 0}
 {"case": {"op": "open_groups", "source": "tag:none,horror -tag:none"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "a OR () b"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "-(-(kind:tv))"}, "expect": 0}

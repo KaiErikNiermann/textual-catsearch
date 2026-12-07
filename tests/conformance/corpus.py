@@ -190,6 +190,9 @@ CURATED: Final[tuple[str, ...]] = (
     "sequel-of.sequel-of:x",
     "sequal-of.xyzzy:1",
     "parnt.level:1",
+    # a bare word that starts with `+`, after a keyed clause it must not join
+    'year:1 "+x"',
+    'genre:a "+b" c',
 )
 
 
