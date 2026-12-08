@@ -9,6 +9,9 @@ echo "▶ ruff check"
 poetry run ruff check src tests examples docs
 echo "▶ ruff format"
 poetry run ruff format --check src tests examples docs
+# Pyrefly first: under a second, where pyright, the checker of record, takes several.
+echo "▶ pyrefly"
+poetry run pyrefly check
 echo "▶ pyright (strict)"
 poetry run pyright
 
@@ -52,13 +55,12 @@ pnpm -C js build
 echo "▶ docs"
 make -C docs html
 # The principled-css markup rules (Tailwind arbitrary values, !important, breakpoint ladders in
-# class attributes): they live in the local skill, so they run where it is installed. Python
-# 3.13, since semgrep's ruamel-yaml-clib does not build for a free-threaded 3.14. The docs'
+# class attributes): they live in the local skill, so they run where it is installed. The docs'
 # custom.css is LangCheck's stylesheet copied as is, so it is not held to these rules.
 rules="$HOME/.claude/skills/principled-css/rules/principled-css.yml"
 if [ -f "$rules" ]; then
     echo "▶ semgrep (principled-css)"
-    EIO_BACKEND=posix uvx --python 3.13 --from semgrep semgrep --quiet --metrics off --error \
+    EIO_BACKEND=posix poetry run semgrep --quiet --metrics off --error \
         --config "$rules" --exclude custom.css js/examples/search-bar js/src/ui docs/_static docs/_templates
 else
     echo "▷ principled-css rules not installed, markup not checked" >&2

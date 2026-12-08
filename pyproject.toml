@@ -32,7 +32,9 @@ dev = [
     "pytest (>=9.2.0,<10.0.0)",
     "pytest-asyncio (>=1.5.0,<2.0.0)",
     "hypothesis (>=6.170.27,<7.0.0)",
-    "radon (>=6.0.1,<7.0.0)"
+    "radon (>=6.0.1,<7.0.0)",
+    "pyrefly (>=1.5.2,<2.0.0)",
+    "semgrep (>=1.188.0,<2.0.0)"
 ]
 
 # proc-mngr depends on this package by path. uv rebuilds a path dependency only when
@@ -54,7 +56,7 @@ line-length = 100
 src = ["src", "tests"]
 
 [tool.ruff.lint]
-select = ["E", "F", "W", "I", "N", "UP", "B", "S", "SIM", "RUF", "PTH"]
+select = ["E", "F", "W", "I", "N", "UP", "B", "BLE", "S", "SIM", "RUF", "PTH"]
 # The formatter owns layout; a long line it chose to leave alone is not a lint failure.
 ignore = ["E501"]
 
@@ -75,6 +77,25 @@ include = ["src", "tests", "examples", "docs/conf.py", "docs/_ext"]
 extraPaths = ["tests", "examples"]
 typeCheckingMode = "strict"
 pythonVersion = "3.13"
+
+[tool.pyrefly]
+# The fast first type gate; pyright stays the checker of record. Mirrors [tool.pyright].
+project-includes = ["src", "tests", "examples", "docs/conf.py", "docs/_ext"]
+# src first: with the root first, src/ files also resolve as `src.<package>`.
+search-path = ["src", "tests", "examples", "."]
+python-version = "3.13"
+preset = "strict"
+# A `# pyright: ignore[...]` line was already reviewed; pyrefly takes it as an ignore of the line.
+enabled-ignores = ["type", "pyrefly", "pyright"]
+
+[tool.pyrefly.errors]
+invalid-format-spec = "error"
+# pyright's reportUnknown* covers these.
+implicit-any-empty-container = "ignore"
+implicit-any-type-argument = "ignore"
+unnecessary-type-conversion = "ignore"
+# pyright strict reports a missing stub (reportMissingTypeStubs) and finds docutils' in its typeshed.
+untyped-import = "ignore"
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
