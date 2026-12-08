@@ -55,7 +55,7 @@
     "node": ">=22.18"
   },
   "scripts": {
-    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/ && svelte-package -i src/svelte -o dist/svelte",
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.build-ui.json && cp src/ui/*.css dist/ui/ && svelte-package -i src/svelte -o dist/svelte && node scripts/check-exports.ts",
     "typecheck": "tsc --noEmit && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
     "lint": "eslint . && stylelint 'examples/**/styles/*.css' 'src/ui/*.css' && pnpm lint:docs && pnpm lint:api",
     "test": "vitest run",

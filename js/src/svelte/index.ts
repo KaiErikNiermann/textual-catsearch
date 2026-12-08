@@ -29,7 +29,7 @@ import SearchBarComponent from "./SearchBar.svelte";
  *
  * @group Components
  */
-export const SearchBar = SearchBarComponent;
+export const SearchBar: typeof SearchBarComponent = SearchBarComponent;
 
 /**
  * A query drawn as the bar draws it when nobody is typing: terms as chips, its slips marked. For
@@ -38,6 +38,6 @@ export const SearchBar = SearchBarComponent;
  *
  * @group Components
  */
-export const QueryPieces = QueryPiecesComponent;
+export const QueryPieces: typeof QueryPiecesComponent = QueryPiecesComponent;
 
 export type { BarProps, PiecesOptions, QueryPiecesProps, SearchBarProps } from "../ui/frameworks.js";
