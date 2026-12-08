@@ -8,7 +8,7 @@ anything; what the step means is up to the screen.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import ClassVar
+from typing import ClassVar, override
 
 from rich.text import Text
 from textual.binding import Binding, BindingType
@@ -41,6 +41,7 @@ class Cycle(Widget):
             self.value = value
 
         @property
+        @override
         def control(self) -> Cycle:
             return self.cycle
 
@@ -60,6 +61,7 @@ class Cycle(Widget):
         """The label currently selected."""
         return self.values[self.index]
 
+    @override
     def render(self) -> Text:
         # a value, not markup, and its control characters shown rather than sent
         return Text.assemble(("◂", "dim"), f" {printable(self.value)} ", ("▸", "dim"))

@@ -7,7 +7,7 @@ press 1/2/3 (from the table) to pin a category.
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import ClassVar, cast
+from typing import ClassVar, cast, override
 
 from textual.app import App, ComposeResult
 from textual.binding import Binding, BindingType
@@ -99,6 +99,7 @@ class Library(App[None]):
         Binding("tab", "focus_next", show=False),
     ]
 
+    @override
     def compose(self) -> ComposeResult:
         yield SearchBar(
             SCHEMA,

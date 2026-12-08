@@ -72,7 +72,7 @@ _PIECES = (
     "method:", "state:", "get", "del", "watched",
 )  # fmt: skip
 _SOUP = st.lists(st.sampled_from(_PIECES), max_size=14).map("".join)
-_SCHEMA = st.sampled_from(("catalog", "units", "dynamic"))
+_SCHEMA: st.SearchStrategy[SchemaName] = st.sampled_from(("catalog", "units", "dynamic"))
 
 
 @st.composite

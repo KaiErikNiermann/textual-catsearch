@@ -21,7 +21,7 @@ the results are filtered by is exactly what the bar displays.
 from __future__ import annotations
 
 from collections.abc import Collection, Iterable
-from typing import Any, ClassVar
+from typing import Any, ClassVar, override
 
 from rich.highlighter import Highlighter
 from rich.style import Style
@@ -107,6 +107,7 @@ class _QueryMessage(Message):
         self.query = query
 
     @property
+    @override
     def control(self) -> SearchBar[Any]:
         return self.bar
 
@@ -217,6 +218,7 @@ class SearchBar[Row](Widget):
         self._spans = _Spans()
         self._input.highlighter = self._spans
 
+    @override
     def compose(self) -> ComposeResult:
         yield self._input
         yield Static("", classes="catsearch--hint")
@@ -335,6 +337,7 @@ class SearchBar[Row](Widget):
         self.value = found.text
         return True
 
+    @override
     def focus(self, scroll_visible: bool = True) -> SearchBar[Row]:
         """Focusing the bar focuses the text field in it."""
         self._input.focus(scroll_visible)

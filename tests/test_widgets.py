@@ -8,7 +8,7 @@ that SVG diffs would be noise.
 from __future__ import annotations
 
 import re
-from typing import ClassVar, cast
+from typing import ClassVar, cast, override
 
 import pytest
 from textual import events
@@ -70,6 +70,7 @@ class Browse(App[None]):
         self.shown: list[str] = []
         self.changes = 0
 
+    @override
     def compose(self) -> ComposeResult:
         yield SearchBar(SCHEMA, VOCAB, value=self.value, id="bar")
         yield DataTable[str](id="rows")
@@ -237,6 +238,7 @@ async def test_without_implicit_accept_leaving_keeps_what_was_typed() -> None:
     freeform value that happens to be a prefix of a known one."""
 
     class Form(App[None]):
+        @override
         def compose(self) -> ComposeResult:
             yield SearchBar(SCHEMA, VOCAB, implicit_accept=False, id="bar")
             yield DataTable[str]()
@@ -268,6 +270,7 @@ async def test_submitting_is_announced() -> None:
     seen: list[str] = []
 
     class Submit(App[None]):
+        @override
         def compose(self) -> ComposeResult:
             yield SearchBar(SCHEMA, VOCAB)
 
@@ -444,6 +447,7 @@ async def test_a_completing_input_works_without_a_schema() -> None:
         return tuple(Suggestion(w, w, "fruit", 0, len(text)) for w in words if w.startswith(text))
 
     class Fruit(App[None]):
+        @override
         def compose(self) -> ComposeResult:
             yield CompletingInput(fruit)
 
@@ -463,6 +467,7 @@ async def test_a_cycle_steps_and_wraps() -> None:
     seen: list[str] = []
 
     class Pick(App[None]):
+        @override
         def compose(self) -> ComposeResult:
             yield Cycle(("tv", "movie", "game"))
 
@@ -731,6 +736,7 @@ async def test_once_something_is_typed_completion_comes_first() -> None:
 
 async def test_corrections_can_be_switched_off() -> None:
     class Off(Browse):
+        @override
         def compose(self) -> ComposeResult:
             yield SearchBar(SCHEMA, VOCAB, value=self.value, id="bar", corrections=False)
             yield DataTable[str](id="rows")
@@ -751,6 +757,7 @@ async def test_given_rows_the_offer_is_counted_against_them() -> None:
     rows = (Work(title="A", kind="movie", genres=("dart",)), Work(title="B", genres=("cart",)))
 
     class Counted(Browse):
+        @override
         def compose(self) -> ComposeResult:
             yield SearchBar(SCHEMA, near, value=self.value, id="bar", rows=rows)
             yield DataTable[str](id="rows")

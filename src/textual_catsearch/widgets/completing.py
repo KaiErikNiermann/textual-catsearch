@@ -15,7 +15,7 @@ from __future__ import annotations
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
-from typing import ClassVar
+from typing import ClassVar, override
 
 from rich.text import Text
 from textual import events
@@ -149,6 +149,7 @@ class CompletingInput(TextInput):
             self.input = input
 
         @property
+        @override
         def control(self) -> CompletingInput:
             return self.input
 
@@ -371,6 +372,7 @@ class CompletingInput(TextInput):
         if self._implicit_accept:
             self.accept_ghost()
 
+    @override
     async def _on_key(self, event: events.Key) -> None:
         # Where a space ends the token — the query bar — it reads as "take what I can
         # see". Where the field holds one value it means nothing of the sort: `Vince
