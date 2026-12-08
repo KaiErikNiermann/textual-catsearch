@@ -54,6 +54,13 @@ pnpm -C js build
 # built into the site. Needs the docs group: poetry install --with docs.
 echo "▶ docs"
 make -C docs html
+# The project's own semgrep rules (.semgrep/), each with its planted cases. Tested one rule file
+# at a time: semgrep --test finds no tests in a dot-directory when given the directory.
+echo "▶ semgrep (project rules)"
+for rule in .semgrep/*.yaml; do
+    EIO_BACKEND=posix poetry run semgrep --quiet --metrics off --test --config "$rule" "${rule%.yaml}.py"
+done
+EIO_BACKEND=posix poetry run semgrep --quiet --metrics off --error --config .semgrep src
 # The principled-css markup rules (Tailwind arbitrary values, !important, breakpoint ladders in
 # class attributes): they live in the local skill, so they run where it is installed. The docs'
 # custom.css is LangCheck's stylesheet copied as is, so it is not held to these rules.

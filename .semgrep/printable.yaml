@@ -1,0 +1,45 @@
+rules:
+  - id: catsearch-text-from-data-without-printable
+    message: >-
+      Text drawn in a widget comes from data without textual_catsearch.text.printable(). A
+      value can hold control characters (an ESC, a BEL, a CR) that rich keeps in a Text and
+      the terminal then runs, so an escape sequence in a row repaints the screen (25717a6).
+      Pass the value through printable() before it goes into the Text.
+    severity: ERROR
+    languages: [python]
+    metadata:
+      category: security
+      rcp-origin: textual-catsearch 25717a6 (fix(widgets) show the control characters in data, never send them)
+    paths:
+      include: ["**/textual_catsearch/widgets/*.py"]
+    patterns:
+      - pattern-either:
+          - pattern: Text($X, ...)
+          - pattern: Text.assemble(..., $X, ...)
+          - pattern: Text.assemble(..., ($X, $STYLE), ...)
+          - patterns:
+              - pattern-either:
+                  - pattern-inside: |
+                      $H = Text(...)
+                      ...
+                  - pattern-inside: |
+                      $H = Text.assemble(...)
+                      ...
+              - pattern-either:
+                  - pattern: $H.append($X, ...)
+                  - pattern: $H.append(...).append($X, ...)
+      # Literals, numbers and printable() are safe. An f-string is judged by its
+      # interpolations' text (a regex, since `{$X}` binds nothing in a file holding PEP 695
+      # syntax, upi 403): one that is a bare name, attribute, subscript or call other than
+      # printable() is data.
+      - metavariable-pattern:
+          metavariable: $X
+          patterns:
+            - pattern-not: |
+                "..."
+            - pattern-not: printable(...)
+            - pattern-not: ("...", ...)
+            - pattern-not: (printable(...), ...)
+            - pattern-not: $N + $M
+            - pattern-not: len(...)
+            - pattern-not-regex: ^f["'](?:[^{}]|\{\{|\}\}|\{(?:printable\([^{}]*\)|[^{}]*(?:\+|-|\*|//|len\()[^{}]*)(?:![rsa])?(?::[^{}]*)?\})*["']$
