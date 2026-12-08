@@ -11,6 +11,7 @@
 import './vendor/ninja-keys.bundled.js';
 
 const INDEX_URL = new URL('command-palette-index.json', import.meta.url);
+const INDEX_TIMEOUT_MS = 10_000;
 const SITE_ROOT = new URL('../', import.meta.url);
 
 const IS_APPLE = /mac|iphone|ipad|ipod/i.test(navigator.platform || navigator.userAgent);
@@ -121,7 +122,9 @@ const wireSearchBox = (palette) => {
 };
 
 const init = async () => {
-  const response = await fetch(INDEX_URL);
+  // A server that never answers would leave the palette waiting for good, and the catch below,
+  // which leaves the theme's own search in place, would never run.
+  const response = await fetch(INDEX_URL, { signal: AbortSignal.timeout(INDEX_TIMEOUT_MS) });
   if (!response.ok) {
     throw new Error(`palette index: ${response.status} ${response.statusText}`);
   }
