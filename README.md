@@ -80,7 +80,7 @@ A complete, runnable version is in [`examples/books.py`](examples/books.py): `po
 | `a OR b`, `a \| b` | alternation, binding tighter than juxtaposition: `a OR b c` is `(a OR b) c` |
 | `(…)`, `-(…)` | grouping, and negating a group |
 | `year:2020..2026`, `year:>=2020`, `year:<1970` | ranges on number fields |
-| `series:none` | rows with nothing under the field |
+| `series:none` | rows with nothing under the field: `None`, no values, `''`, or for a number NaN |
 | `follows.year:<1970` | ask the question of the rows a relation leads to |
 
 A key written twice ORs (`format:ebook format:hardcover` is `format:ebook,hardcover`, and `genre:drama genre:sci-fi+fantasy` is `genre:drama OR genre:sci-fi+fantasy`); different keys AND. A field whose accessor returns several values matches a value when any of them does, so `genre:sci-fi` asks "is sci-fi among the genres", `,` asks "is one of these", and `+` "are all of these"; each value is compared as it would be alone (a substring for a `TextField`, equality for an `EnumField`, a range for a `NumberField`). One list is one or the other: `genre:a,b+c` is reported and read as the `,` list, with `+` as a character, so group them instead (`(genre:a,b) genre:c+d`). Spaces beside a separator end nothing, so `genre:a + b`, `genre:a, b` and `genre:a ,b` are the lists they look like. A field that declares `+` as its own (`unquoted="+"`, a regex field) keeps it as a character; there, quote a value to keep a following `+word` apart (`re:"a+" +b`). The parser never raises: an unknown field is searched as text, a half-typed `kind:` constrains nothing, and every recovery is reported as a `Diagnostic` (`query.notice` gives one line for a status bar; the `SearchBar` shows it on its hint line).

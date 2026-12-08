@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass
 
 import pytest
@@ -103,6 +104,8 @@ def test_a_lone_string_is_one_value_not_its_characters() -> None:
     assert numbers_of(3) == (3,)
     assert numbers_of([1, 2]) == (1, 2)
     assert numbers_of(None) == ()
+    assert numbers_of(math.nan) == ()
+    assert numbers_of([1, math.nan, 2]) == (1, 2)
 
 
 def test_a_single_valued_accessor_matches_as_a_whole() -> None:

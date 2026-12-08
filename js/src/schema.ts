@@ -55,14 +55,15 @@ export function stringsOf(value: Strings): string[] {
 }
 
 /**
- * An accessor's answer as numbers.
+ * An accessor's answer as numbers, NaN left out: NaN is no number, so a row holding only NaN
+ * has nothing under the field (`took:none`), as a database storing it as NULL (SQLite) reads it.
  *
  * @group Schema and fields
  */
 export function numbersOf(value: Numbers): number[] {
   if (value === null || value === undefined) return [];
-  if (typeof value === "number") return [value];
-  return [...value];
+  if (typeof value === "number") return Number.isNaN(value) ? [] : [value];
+  return [...value].filter((v) => !Number.isNaN(v));
 }
 
 // --- completion vocabulary ---------------------------------------------------------------

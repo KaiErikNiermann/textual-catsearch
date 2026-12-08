@@ -45,7 +45,7 @@ const rows: Record<SchemaName, fc.Arbitrary<unknown>> = {
     .map((w) => work(w)),
   units: fc.record({
     name: word,
-    took: fc.oneof(fc.double({ min: -1, max: 8000, noNaN: true }), fc.constantFrom(300, 300.5, 0, Infinity)),
+    took: fc.oneof(fc.double({ min: -1, max: 8000, noNaN: true }), fc.constantFrom(300, 300.5, 0, Infinity, NaN)),
     year: fc.oneof(fc.integer({ min: 1990, max: 2030 }), fc.constantFrom(2 ** 62, -(2 ** 63))),
   }),
   dynamic: fc

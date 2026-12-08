@@ -330,6 +330,8 @@
 {"case": {"op": "lex", "source": "year:2025"}, "expect": [{"end": 9, "runs": [["year:2025", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "season:.."}, "expect": [{"end": 9, "runs": [["season:..", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "season:>=0"}, "expect": [{"end": 10, "runs": [["season:>=0", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "season:none"}, "expect": [{"end": 11, "runs": [["season:none", false]], "start": 0}]}
+{"case": {"op": "lex", "source": "-season:none"}, "expect": [{"end": 12, "runs": [["-season:none", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "H"}, "expect": [{"end": 1, "runs": [["H", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "C"}, "expect": [{"end": 1, "runs": [["C", false]], "start": 0}]}
 {"case": {"op": "lex", "source": "available"}, "expect": [{"end": 9, "runs": [["available", false]], "start": 0}]}

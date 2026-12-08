@@ -59,7 +59,8 @@ _WORKS = st.builds(
 _JOBS = st.builds(
     Job,
     name=_WORD,
-    took=st.floats(-1, 8000, allow_nan=False) | st.sampled_from((300.0, 300.5, 0.0, math.inf)),
+    took=st.floats(-1, 8000, allow_nan=False)
+    | st.sampled_from((300.0, 300.5, 0.0, math.inf, math.nan)),
     year=st.integers(1990, 2030) | st.sampled_from((2**62, -(2**63))),
 )
 _LINES = st.builds(
@@ -151,6 +152,9 @@ def _case(draw: st.DrawFn) -> tuple[SchemaName, str, list[Any]]:
 @example(("units", 'name:"\u200b"', [Job("", 0.0), Job("x", 0.0)]))
 @example(("catalog", 'kind:"\u0301"', [Work(kind="")]))
 @example(("dynamic", "-method:none", [Line("x", {"method": ""}), Line("y", {})]))
+# NaN is no number, as SQLite stores it (NULL).
+@example(("units", "took:none", [Job("nan", math.nan), Job("x", 1.0)]))
+@example(("units", "-took:none", [Job("nan", math.nan), Job("x", 1.0)]))
 def test_the_sql_never_loses_a_row_and_keeps_only_them_when_exact(
     case: tuple[SchemaName, str, list[Any]],
 ) -> None:

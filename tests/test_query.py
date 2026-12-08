@@ -345,6 +345,13 @@ def test_nan_is_in_no_range_not_even_an_open_one() -> None:
     assert keep("season:..", nan) == keep("season:>=0", nan) == []
 
 
+def test_nan_is_nothing() -> None:
+    """NaN is no number, so a field holding only NaN holds nothing, as SQLite's NULL for it."""
+    nan = Work(season=float("nan"))  # pyright: ignore[reportArgumentType] — data is data
+    assert keep("season:none", nan) == [nan.title]
+    assert keep("-season:none", nan) == []
+
+
 def test_negation_inverts_the_term() -> None:
     horror = Work(title="H", genres=("horror",))
     comedy = Work(title="C", genres=("comedy",))

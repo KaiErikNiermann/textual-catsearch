@@ -14,6 +14,7 @@ import {
   enumField,
   flagField,
   numberField,
+  numbersOf,
   parse,
   pinned,
   render,
@@ -94,6 +95,14 @@ describe("queries", () => {
     expect(parse("format:EBOOK", books).filter(LIBRARY)).toHaveLength(2);
     expect(parse("nope:x", books).diagnostics.map((d) => d.fault)).toEqual([Fault.UNKNOWN_FIELD]);
     expect(parse("year:soon", books).notice).toBe("year:soon: not a number");
+  });
+
+  it("reads NaN as no number: nothing under the field, in no range", () => {
+    const undated = { ...LIBRARY[1], year: NaN } as Book;
+    expect(parse("year:none", books).filter([undated])).toEqual([undated]);
+    expect(parse("-year:none", books).filter([undated])).toEqual([]);
+    expect(parse("year:..", books).filter([undated])).toEqual([]);
+    expect(numbersOf([1, NaN, 2])).toEqual([1, 2]);
   });
 
   it("counts offsets in UTF-16 code units, as the DOM does", () => {

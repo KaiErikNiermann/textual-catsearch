@@ -330,6 +330,8 @@
 {"case": {"op": "open_groups", "source": "year:2025"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "season:.."}, "expect": 0}
 {"case": {"op": "open_groups", "source": "season:>=0"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "season:none"}, "expect": 0}
+{"case": {"op": "open_groups", "source": "-season:none"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "H"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "C"}, "expect": 0}
 {"case": {"op": "open_groups", "source": "available"}, "expect": 0}

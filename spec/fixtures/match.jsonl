@@ -330,6 +330,8 @@
 {"case": {"op": "match", "schema": "catalog", "source": "year:2025"}, "expect": [0, 4, 6]}
 {"case": {"op": "match", "schema": "catalog", "source": "season:.."}, "expect": [0, 4, 6, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "season:>=0"}, "expect": [0, 4, 6, 9]}
+{"case": {"op": "match", "schema": "catalog", "source": "season:none"}, "expect": [1, 2, 3, 5, 7, 8, 10, 11]}
+{"case": {"op": "match", "schema": "catalog", "source": "-season:none"}, "expect": [0, 4, 6, 9]}
 {"case": {"op": "match", "schema": "catalog", "source": "H"}, "expect": [0, 5, 7, 9, 10, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "C"}, "expect": [0, 3, 6, 8, 9, 11]}
 {"case": {"op": "match", "schema": "catalog", "source": "available"}, "expect": []}
@@ -1386,6 +1388,8 @@
 {"case": {"op": "match", "schema": "units", "source": "year:2025"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "season:.."}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "season:>=0"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "season:none"}, "expect": []}
+{"case": {"op": "match", "schema": "units", "source": "-season:none"}, "expect": [0, 1, 2, 3, 4]}
 {"case": {"op": "match", "schema": "units", "source": "H"}, "expect": []}
 {"case": {"op": "match", "schema": "units", "source": "C"}, "expect": [0, 2]}
 {"case": {"op": "match", "schema": "units", "source": "available"}, "expect": []}
@@ -2434,6 +2438,8 @@
 {"case": {"op": "match", "schema": "dynamic", "source": "year:2025"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "season:.."}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "season:>=0"}, "expect": []}
+{"case": {"op": "match", "schema": "dynamic", "source": "season:none"}, "expect": [0, 1, 2, 3]}
+{"case": {"op": "match", "schema": "dynamic", "source": "-season:none"}, "expect": []}
 {"case": {"op": "match", "schema": "dynamic", "source": "H"}, "expect": [1]}
 {"case": {"op": "match", "schema": "dynamic", "source": "C"}, "expect": [3]}
 {"case": {"op": "match", "schema": "dynamic", "source": "available"}, "expect": []}

@@ -26,6 +26,7 @@ Pure: no I/O, no terminal. The accessors are the only thing that knows what a ro
 
 from __future__ import annotations
 
+import math
 import re
 from collections import Counter
 from collections.abc import Callable, Iterable, Mapping
@@ -84,12 +85,16 @@ def strings_of(value: Strings) -> tuple[str, ...]:
 
 
 def numbers_of(value: Numbers) -> tuple[float, ...]:
-    """An accessor's answer as a tuple of numbers."""
+    """An accessor's answer as a tuple of numbers, NaN left out.
+
+    NaN is no number, so a row holding only NaN has nothing under the field (``took:none``), as
+    a database storing it as NULL (SQLite) reads it too.
+    """
     if value is None:
         return ()
     if isinstance(value, int | float):
-        return (value,)
-    return tuple(value)
+        return () if math.isnan(value) else (value,)
+    return tuple(v for v in value if not math.isnan(v))
 
 
 # --- completion vocabulary ------------------------------------------------------------------

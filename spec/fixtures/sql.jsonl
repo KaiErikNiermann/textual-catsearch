@@ -330,6 +330,8 @@
 {"case": {"op": "sql", "schema": "catalog", "source": "year:2025"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "catalog", "source": "season:.."}, "expect": {"exact": true, "params": [], "sql": "(season IS NOT NULL)"}}
 {"case": {"op": "sql", "schema": "catalog", "source": "season:>=0"}, "expect": {"exact": true, "params": [{"number": 0.0}], "sql": "(season IS NOT NULL AND season >= ?)"}}
+{"case": {"op": "sql", "schema": "catalog", "source": "season:none"}, "expect": {"exact": true, "params": [], "sql": "(season IS NULL)"}}
+{"case": {"op": "sql", "schema": "catalog", "source": "-season:none"}, "expect": {"exact": true, "params": [], "sql": "(NOT (season IS NULL))"}}
 {"case": {"op": "sql", "schema": "catalog", "source": "H"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "catalog", "source": "C"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "catalog", "source": "available"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
@@ -1386,6 +1388,8 @@
 {"case": {"op": "sql", "schema": "units", "source": "year:2025"}, "expect": {"exact": true, "params": [{"number": 2025.0}, {"number": 2025.0}], "sql": "(year IS NOT NULL AND year >= ? AND year <= ?)"}}
 {"case": {"op": "sql", "schema": "units", "source": "season:.."}, "expect": {"exact": true, "params": [{"text": "%season:..%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
 {"case": {"op": "sql", "schema": "units", "source": "season:>=0"}, "expect": {"exact": true, "params": [{"text": "%season:>=0%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
+{"case": {"op": "sql", "schema": "units", "source": "season:none"}, "expect": {"exact": true, "params": [{"text": "%season:none%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
+{"case": {"op": "sql", "schema": "units", "source": "-season:none"}, "expect": {"exact": true, "params": [{"text": "%season:none%"}], "sql": "(NOT (COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\')))"}}
 {"case": {"op": "sql", "schema": "units", "source": "H"}, "expect": {"exact": true, "params": [{"text": "%h%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
 {"case": {"op": "sql", "schema": "units", "source": "C"}, "expect": {"exact": true, "params": [{"text": "%c%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
 {"case": {"op": "sql", "schema": "units", "source": "available"}, "expect": {"exact": true, "params": [{"text": "%available%"}], "sql": "(COALESCE(name, '') <> '' AND (catsearch_fold(name) LIKE ? ESCAPE '\\'))"}}
@@ -2434,6 +2438,8 @@
 {"case": {"op": "sql", "schema": "dynamic", "source": "year:2025"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "dynamic", "source": "season:.."}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "dynamic", "source": "season:>=0"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
+{"case": {"op": "sql", "schema": "dynamic", "source": "season:none"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
+{"case": {"op": "sql", "schema": "dynamic", "source": "-season:none"}, "expect": {"exact": false, "params": [], "sql": "TRUE"}}
 {"case": {"op": "sql", "schema": "dynamic", "source": "H"}, "expect": {"exact": true, "params": [{"text": "%h%"}], "sql": "(COALESCE(text, '') <> '' AND (catsearch_fold(text) LIKE ? ESCAPE '\\'))"}}
 {"case": {"op": "sql", "schema": "dynamic", "source": "C"}, "expect": {"exact": true, "params": [{"text": "%c%"}], "sql": "(COALESCE(text, '') <> '' AND (catsearch_fold(text) LIKE ? ESCAPE '\\'))"}}
 {"case": {"op": "sql", "schema": "dynamic", "source": "available"}, "expect": {"exact": true, "params": [{"text": "%available%"}], "sql": "(COALESCE(text, '') <> '' AND (catsearch_fold(text) LIKE ? ESCAPE '\\'))"}}

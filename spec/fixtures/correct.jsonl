@@ -998,6 +998,12 @@
 {"case": {"op": "correct", "schema": "catalog", "source": "season:>=0"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "season:>=0"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "catalog", "source": "season:>=0"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "season:none"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "catalog", "source": "season:none"}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "catalog", "source": "season:none"}, "expect": null}
+{"case": {"op": "correct", "schema": "catalog", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "catalog", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 12, "op": "correct", "schema": "catalog", "source": "-season:none"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "H"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "catalog", "source": "H"}, "expect": null}
 {"case": {"op": "correct", "schema": "catalog", "source": "C"}, "expect": null}
@@ -4120,6 +4126,12 @@
 {"case": {"op": "correct", "schema": "units", "source": "season:>=0"}, "expect": null}
 {"case": {"caret": 5, "op": "correct", "schema": "units", "source": "season:>=0"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "units", "source": "season:>=0"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "season:none"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "units", "source": "season:none"}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "units", "source": "season:none"}, "expect": null}
+{"case": {"op": "correct", "schema": "units", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "units", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 12, "op": "correct", "schema": "units", "source": "-season:none"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "H"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "units", "source": "H"}, "expect": null}
 {"case": {"op": "correct", "schema": "units", "source": "C"}, "expect": null}
@@ -7203,6 +7215,12 @@
 {"case": {"op": "correct", "schema": "dynamic", "source": "season:>=0"}, "expect": {"changes": [{"end": 10, "insert": "\">=0\"", "reason": "reserved", "start": 7}], "text": "season:\">=0\""}}
 {"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "season:>=0"}, "expect": null}
 {"case": {"caret": 10, "op": "correct", "schema": "dynamic", "source": "season:>=0"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "season:none"}, "expect": null}
+{"case": {"caret": 5, "op": "correct", "schema": "dynamic", "source": "season:none"}, "expect": null}
+{"case": {"caret": 11, "op": "correct", "schema": "dynamic", "source": "season:none"}, "expect": null}
+{"case": {"op": "correct", "schema": "dynamic", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 6, "op": "correct", "schema": "dynamic", "source": "-season:none"}, "expect": null}
+{"case": {"caret": 12, "op": "correct", "schema": "dynamic", "source": "-season:none"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "H"}, "expect": null}
 {"case": {"caret": 1, "op": "correct", "schema": "dynamic", "source": "H"}, "expect": null}
 {"case": {"op": "correct", "schema": "dynamic", "source": "C"}, "expect": null}
