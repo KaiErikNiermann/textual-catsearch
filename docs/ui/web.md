@@ -93,11 +93,76 @@ Nothing is previewed for an empty value (`format:`, `genre:drama, `), where the 
 
 ## Notices
 
-The line under the bar names the diagnostic under the caret, else every distinct one, as `query.notice` words them (`nope: not a field — searched as text`). It and the underline leave out what is still being typed: a span that ends at the caret, an open quote or bracket while the caret is at the end, and a list waiting for its next value (`genre:a, ` with the caret after the space). An empty item further in (`genre:a,,b`) is a slip, and is marked. In strip mode the strip takes the line while it has completions. `bar.diagnostics` gives what is marked.
+The line under the bar names the diagnostic under the caret, else every distinct one, as `query.notice` words them (`nope: not a field — searched as text`). `bar.diagnostics` gives what is marked. In strip mode the strip takes the line while it has completions.
+
+The line and the underline leave out what is still being typed:
+
+| Left out | Example |
+| --- | --- |
+| a span that ends at the caret | `year:abc` until a space follows it |
+| an open quote or bracket while the caret is at the end | `title:"dune`, `(genre:drama` |
+| a list waiting for its next value | `genre:a, ` with the caret after the space |
+
+An empty item further in (`genre:a,,b`) is a slip, and is marked.
 
 ## Did you mean
 
-With `corrections` on, the line under the bar offers the query with its slips fixed, from `correct` in `catsearch`, and marks what would change: `gnere:dramma` offers `genre:drama`. It fixes a key or a value one or two keystrokes from one the schema takes (values from what completion offers for the field, so a value that matches nothing on offer is the signal; in a relation path each segment is matched against what fits there, so `sequal-of.yera:` offers `sequel-of.year:`), and each reported slip with an obvious fix: an unquoted reserved character, an empty item, a partly quoted value, an `OR` with a quote typed against it (`OR"dune"` offers `OR "dune"`), `none+x`, an open quote or bracket, a stray `)`, a dangling `OR`. A `,` and `+` mixed in one list gets no offer, since which grouping was meant is a guess. Click or tap it to take it, or press Tab when nothing is typed at the caret (where the completions would only be every field name) or nothing is on offer; once something is typed, Tab completes it as before. In the strip, the offer takes the line before every field name, as on the Textual hint line. While you type, the clause under the caret, and an open quote, bracket, `OR` or list just before the caret, are left alone until they are done. The offer takes the notice's place on the line, and the notice becomes its tooltip. The dropdown hangs right under the field while that line is empty, and below the line while it says something, so it never covers a notice or an offer. Give the bar `rows`, the rows the query searches, and the offer is checked against them as a search engine checks its own suggestion: of near misses equally close, the one whose query keeps more rows is offered (`genre:crime tag:crama` offers `tag:crime`, not the more used `tag:drama`, when no crime row is also drama), and a value whose query would keep no rows is not offered at all; a key still is, since its value may be what is wrong, and so is every fix of a reported slip. Each candidate costs one parse and filter: with three slips, `correct` took 5.1 ms over 10,000 rows and 0.6 ms over 1,000, against 0.1 ms without rows (tinybench, `just bench`, Node 26 on a Ryzen 9 9900X3D), so give it the rows on screen, not a whole database.
+With `corrections` on, the line under the bar offers the query with its slips fixed (`correct` in `catsearch`) and marks what would change.
+
+What it fixes, over the example's catalogue:
+
+| Slip | Typed | Offered |
+| --- | --- | --- |
+| a key one or two keystrokes off | `gnere:drama` | `genre:drama` |
+| a value one or two keystrokes off | `genre:dramma` | `genre:drama` |
+| both | `gnere:dramma` | `genre:drama` |
+| a relation path, each segment against what fits there | `sequal-of.yera:1999` | `sequel-of.year:1999` |
+| an unquoted reserved character | `title:rock&roll` | `title:"rock&roll"` |
+| an empty list item | `genre:drama,,horror` | `genre:drama,horror` |
+| a partly quoted value | `title:dune" messiah"` | `title:"dune messiah"` |
+| an `OR` with a quote typed against it | `OR"dune"` | `OR "dune"` |
+| `none` joined with `+` | `genre:none+horror` | `genre:none,horror` |
+| an open quote | `title:"dune` | `title:"dune"` |
+| an open bracket | `(genre:drama` | `(genre:drama)` |
+| a stray `)` | `genre:drama)` | `genre:drama` |
+| a dangling `OR` | `genre:drama OR` | `genre:drama` |
+| `,` and `+` mixed in one list | `genre:drama,horror+crime` | nothing: which grouping was meant is a guess |
+
+- A value counts as a slip when it matches nothing completion offers for its field, and the fix is picked from those offers.
+- While you type, the clause under the caret is left alone until it is done, and so is an open quote, bracket, `OR` or list just before the caret.
+
+### Taking it
+
+| How | When |
+| --- | --- |
+| click or tap the offer | always |
+| Tab | nothing is typed at the caret (the completions would only be every field name), or nothing is on offer |
+| Tab completes instead | something is typed at the caret |
+
+### Where it shows
+
+- The offer takes the notice's place on the line under the bar, and the notice becomes its tooltip.
+- In strip mode the offer wins the line over the list of every field name, as on the Textual hint line.
+- The dropdown hangs right under the field while that line is empty, and below the line while it says something, so it never covers a notice or an offer.
+
+### Checking it against the rows
+
+Give the bar `rows`, the rows the query searches, and the offer is checked against them as a search engine checks its own suggestion:
+
+| Case | Offered |
+| --- | --- |
+| near misses equally close | the one whose query keeps more rows: `genre:crime tag:crama` offers `tag:crime`, not the more used `tag:drama`, when no crime row is also drama |
+| a value whose query would keep no rows | nothing |
+| a key whose query would keep no rows | still offered, since its value may be what is wrong |
+| the fix of a reported slip | always offered |
+
+Each candidate costs one parse and one filter, so give it the rows on screen, not a whole database. `correct` with three slips took, under tinybench (`just bench`, Node 26 on a Ryzen 9 9900X3D):
+
+| Rows | Time |
+| --- | --- |
+| none | 0.1 ms |
+| 1,000 | 0.6 ms |
+| 10,000 | 5.1 ms |
 
 ## Marking results
 
@@ -170,7 +235,25 @@ Every value comes from a `--cs-*` custom property, set on the bar or on any ance
 }
 ```
 
-To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`: any of `root`, `field`, `editor`, `dropdown`, `option`, `optionLabel`, `optionDetail`, `chin`, `strip`, `counter`, `notice`, `key`, `term`, `termKey`, `termSign`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost`, `correction`, `correctionText`, `correctionChange`. `DEFAULT_CLASSES` has the defaults. State is in attributes the bar keeps anyway: `aria-selected="true"` on the highlighted option, `data-kind` (`field` or `value`) on each option, `data-completions` on the host, `data-ghost` on the preview, `data-excluded` on the chip of an excluded clause (`-genre:drama`).
+To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet out and pass `classes`. `DEFAULT_CLASSES` has the defaults. The keys, by part:
+
+| Part | `classes` keys |
+| --- | --- |
+| frame | `root`, `field`, `editor` |
+| dropdown | `dropdown`, `option`, `optionLabel`, `optionDetail` |
+| line under the bar | `chin`, `strip`, `counter`, `notice` |
+| chips and text | `key`, `term`, `termKey`, `termSign`, `value`, `separator`, `connective`, `group`, `sign`, `free`, `mark`, `ghost` |
+| did you mean | `correction`, `correctionText`, `correctionChange` |
+
+State is in attributes the bar keeps anyway:
+
+| Attribute | On | Says |
+| --- | --- | --- |
+| `aria-selected="true"` | an option | it is highlighted |
+| `data-kind` | each option | `field` or `value` |
+| `data-completions` | the host | the `completions` mode: `dropdown`, `strip` or `none` |
+| `data-ghost` | the preview | its tail's text, which the stylesheet draws with `::after` |
+| `data-excluded` | the chip of an excluded clause | it is excluded (`-genre:drama`) |
 
 | Property | Default |
 | --- | --- |
@@ -207,4 +290,12 @@ To style the bar entirely yourself (Tailwind classes, say), leave the stylesheet
 
 ## Drawing it yourself
 
-The drawing is worked out without the DOM, so a framework component can render the same thing its own way. `paint(text, schema, { editing, marks })` returns the text as a list of pieces (`term`, `key`, `free`, `connective`, `group`, `sign`, `plain`), in order and covering every character. A `term` piece says how long its sign is (`sign`, 1 for `-genre:drama`) and where its key ends (`key`, counted from the start of its text); `settled(diagnostics, caret, typed)` is the rule for which diagnostics to mark; `typedValue(token)` is what has been typed of the value at the end of a token, empty when a preview should not show.
+The drawing is worked out without the DOM, so a framework component can render the same thing its own way.
+
+| Function | Gives |
+| --- | --- |
+| `paint(text, schema, { editing, marks })` | the text as a list of pieces (`term`, `key`, `free`, `connective`, `group`, `sign`, `plain`), in order and covering every character |
+| `settled(diagnostics, caret, typed)` | the rule for which diagnostics to mark |
+| `typedValue(token)` | what has been typed of the value at the end of a token, empty when a preview should not show |
+
+A `term` piece says how long its sign is (`sign`, 1 for `-genre:drama`) and where its key ends (`key`, counted from the start of its text).

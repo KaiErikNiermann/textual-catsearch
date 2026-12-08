@@ -69,4 +69,18 @@ Text is compared folded on both sides (`Café` finds `cafe`), so the database ne
 
 ## What was checked
 
-Both ports were checked against SQLite: Python's `sqlite3` with Hypothesis and TypeScript's `node:sqlite` with fast-check, generating rows and queries over the spec's three schemas and asserting that the clause keeps every row `filter` keeps, and exactly those when `exact`. Planted mutants (a negation pushed below an inexact clause, a bound off by one, `''` counted as a value) were each caught. The two ports give the same SQL, parameters and `exact` for every spec case. Other databases were not tested, though the SQL is plain (`COALESCE`, `LIKE … ESCAPE`, `IN`, `TRUE`, `FALSE`). SQLite stores a NaN as NULL (seen with SQLite 3.54.0 through both drivers), and the evaluator reads NaN as no number, so `took:none` keeps such a row in both; the property generates NaN durations and pins the case. A database that keeps NaN apart from NULL (PostgreSQL) would not match it with `IS NULL`; that was not tested.
+Both ports were checked against SQLite, generating rows and queries over the spec's three schemas and asserting that the clause keeps every row `filter` keeps, and exactly those when `exact`.
+
+| Port | Driver | Generator |
+| --- | --- | --- |
+| Python | `sqlite3` | Hypothesis |
+| TypeScript | `node:sqlite` | fast-check |
+
+- Planted mutants were each caught: a negation pushed below an inexact clause, a bound off by one, `''` counted as a value.
+- The two ports give the same SQL, parameters and `exact` for every spec case.
+- NaN: SQLite stores a NaN as NULL (seen with SQLite 3.54.0 through both drivers), and the evaluator reads NaN as no number, so `took:none` keeps such a row in both. The property generates NaN durations and pins the case.
+
+Not tested:
+
+- Other databases, though the SQL is plain (`COALESCE`, `LIKE … ESCAPE`, `IN`, `TRUE`, `FALSE`).
+- A database that keeps NaN apart from NULL (PostgreSQL), which would not match it with `IS NULL`.

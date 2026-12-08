@@ -69,4 +69,9 @@ How a change of props reaches the bar:
 
 ## What was checked
 
-Both `QueryPieces` were rendered on the server (`react-dom/server`, `svelte/server`) for queries fast-check drew from the spec's sources, under the three spec schemas with random class names and highlights, and read back by an HTML parser (parse5): the text is the query's and the elements and class names are the pieces `paint()` gives. `SearchBar` was driven in an example page per framework by Playwright, in Chromium, Firefox and a Chromium phone, ten times over: typing filters, the page's text and the bar's follow each other, an option change rebuilds the bar around its text, and unmounting removes the bar's nodes, its event listeners and its observer (counted by patching `addEventListener` and `MutationObserver`). Safari was not checked here.
+| What | How | Checked |
+| --- | --- | --- |
+| both `QueryPieces` | rendered on the server (`react-dom/server`, `svelte/server`) for queries fast-check drew from the spec's sources, under the three spec schemas with random class names and highlights, and read back by an HTML parser (parse5) | the text is the query's, and the elements and class names are the pieces `paint()` gives |
+| `SearchBar` | an example page per framework driven by Playwright in Chromium, Firefox and a Chromium phone, ten times over | typing filters; the page's text and the bar's follow each other; an option change rebuilds the bar around its text; unmounting removes the bar's nodes, its event listeners and its observer (counted by patching `addEventListener` and `MutationObserver`) |
+
+Safari was not checked here.

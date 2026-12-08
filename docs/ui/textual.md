@@ -137,7 +137,14 @@ While you type, the bar offers candidates for the token under the caret: field n
 | Enter | post `Submitted` |
 | Ctrl+Backspace, Alt+Backspace, Ctrl+H | delete the word to the left (see [TextInput](#textinput)) |
 
-What decides whether there is a dim tail: the caret is at the end of the text, something has been typed for the candidate to extend, the candidate is a value (not a field name), and its text begins with exactly what was typed, case included. Anything else is not previewed but is still listed on the hint line and taken by Tab: a field name such as `author:`, a candidate that has to rewrite what was typed (one that differs in case, say), or a caret in the middle of the text.
+A candidate is previewed as a dim tail only when all of these hold:
+
+- the caret is at the end of the text;
+- something has been typed for the candidate to extend;
+- the candidate is a value, not a field name;
+- its text begins with exactly what was typed, case included.
+
+Anything else is not previewed, but is still listed on the hint line and taken by Tab: a field name such as `author:`, a candidate that has to rewrite what was typed (one that differs in case, say), or a caret in the middle of the text.
 
 The walk follows the token as it was typed, not as it was last rewritten, so a second Tab keeps stepping through the same list. Typing, or moving the caret, ends the walk. A token with a sole candidate has nowhere to cycle, so the next Tab moves on to the next stage: `gen` becomes `genre:`, and the next Tab offers its values.
 
@@ -157,7 +164,22 @@ Candidates win over notices, so a diagnostic shows once the bar has nothing to o
 
 ### Did you mean
 
-With `corrections` (on by default) the bar offers the query with its slips fixed, from `correct`: a key or value one or two keystrokes from one the schema takes (`gnere:dramma` offers `genre:drama`, and `sequal-of.yera:` offers `sequel-of.year:`, a relation before each `.` and a field at the end), and each reported slip with an obvious fix, such as an unquoted reserved character, an empty list item, an open quote or bracket. The hint line reads `did you mean genre:drama?  ↹`, each change in `catsearch--correction-change`. Tab takes it when nothing is typed at the caret, where the candidates would only be every field name; once something is typed, tab completes it as before, and the offer comes back when that clause is done. The clause under the caret is never corrected while it is being typed. `bar.correction` gives what is offered. Give the bar `rows`, the rows the query searches, and the offer is checked against them as a search engine checks its own suggestion: of near misses equally close, the one whose query keeps more rows is offered (`genre:crime tag:crama` offers `tag:crime`, not the more used `tag:drama`, when no crime row is also drama), and a value whose query would keep no rows is not offered at all; a key still is, since its value may be what is wrong, and so is every fix of a reported slip. Each candidate costs one parse and filter: with three slips, `correct` took 5.1 ms over 10,000 rows and 0.6 ms over 1,000, against 0.1 ms without rows (the TypeScript port under tinybench, `just bench`, Node 26 on a Ryzen 9 9900X3D; the Python port was not measured), so give it the rows on screen, not a whole database.
+With `corrections` (on by default) the bar offers the query with its slips fixed, from `correct`: the hint line reads `did you mean genre:drama?  ↹`, each change in `catsearch--correction-change`. `bar.correction` gives what is offered.
+
+- It fixes a key or value one or two keystrokes from one the schema takes, and each reported slip with an obvious fix. The [web guide's table](web.md#did-you-mean) lists them with examples; `gnere:dramma` offers `genre:drama`, and `sequal-of.yera:` offers `sequel-of.year:` (a relation before each `.`, a field at the end).
+- Tab takes it when nothing is typed at the caret, where the candidates would only be every field name. Once something is typed, Tab completes it as before, and the offer comes back when that clause is done.
+- The clause under the caret is never corrected while it is being typed.
+
+Give the bar `rows`, the rows the query searches, and the offer is checked against them as a search engine checks its own suggestion:
+
+| Case | Offered |
+| --- | --- |
+| near misses equally close | the one whose query keeps more rows: `genre:crime tag:crama` offers `tag:crime`, not the more used `tag:drama`, when no crime row is also drama |
+| a value whose query would keep no rows | nothing |
+| a key whose query would keep no rows | still offered, since its value may be what is wrong |
+| the fix of a reported slip | always offered |
+
+Each candidate costs one parse and one filter, so give it the rows on screen, not a whole database. With three slips, the TypeScript port's `correct` took 0.1 ms without rows, 0.6 ms over 1,000 and 5.1 ms over 10,000 (tinybench, `just bench`, Node 26 on a Ryzen 9 9900X3D). The Python port was not measured.
 
 ### Notices
 
@@ -312,7 +334,17 @@ Typing `Ur` in the author box previews `Ursula K. Le Guin` as a dim tail and Tab
 
 ## TextInput
 
-`TextInput` is Textual's `Input` with two changes. Ctrl+Backspace, Ctrl+H and Alt+Backspace delete the word to the left (Textual binds the first and the last to deleting rightwards). Three chords are bound because the terminal decides which arrives: Ctrl+Backspace only under the kitty keyboard protocol, Ctrl+H on terminals that cannot tell it from a plain Backspace, and Alt+Backspace everywhere. It also scrolls the caret back into view after a paste, which Textual alone leaves out of sight when the pasted text is wider than the field was. `CompletingInput` and so `SearchBar` inherit both.
+`TextInput` is Textual's `Input` with two changes, which `CompletingInput` and so `SearchBar` inherit.
+
+- It deletes the word to the left on Ctrl+Backspace, Ctrl+H and Alt+Backspace (Textual binds the first and the last to deleting rightwards). Three chords are bound because the terminal decides which arrives:
+
+  | Chord | Arrives |
+  | --- | --- |
+  | Ctrl+Backspace | only under the kitty keyboard protocol |
+  | Ctrl+H | on terminals that cannot tell Ctrl+Backspace from a plain Backspace |
+  | Alt+Backspace | everywhere |
+
+- It scrolls the caret back into view after a paste, which Textual alone leaves out of sight when the pasted text is wider than the field was.
 
 ## Cycle
 
