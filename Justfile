@@ -40,8 +40,9 @@ complexity:
     test -z "$(poetry run radon cc -n C src)"
 
 # The Python suite, conformance and differential tests included (needs node)
+[positional-arguments]
 test-py *args:
-    CATSEARCH_REQUIRE_NODE=1 poetry run pytest {{ args }}
+    CATSEARCH_REQUIRE_NODE=1 poetry run pytest "$@"
 
 # The differential test against the TypeScript port with a bigger Hypothesis budget
 test-diff examples="20000":
@@ -75,20 +76,23 @@ typecheck-ts:
     pnpm -C js typecheck
 
 # vitest: spec fixtures, fast-check properties, API tests
+[positional-arguments]
 test-ts *args:
-    pnpm -C js test {{ args }}
+    pnpm -C js test "$@"
 
 # Minified gzip size of the port (fails above its budget)
 size:
     pnpm -C js size
 
 # Playwright tests of the demo in Chromium, Firefox and a Chromium phone
+[positional-arguments]
 e2e *args:
-    pnpm -C js e2e --project chromium --project firefox --project phone-chromium {{ args }}
+    pnpm -C js e2e --project chromium --project firefox --project phone-chromium "$@"
 
 # Every Playwright project, WebKit included (WebKit needs Ubuntu's libraries)
+[positional-arguments]
 e2e-all *args:
-    pnpm -C js e2e {{ args }}
+    pnpm -C js e2e "$@"
 
 # The WebKit projects in Playwright's Docker image, for hosts where WebKit does not run
 e2e-webkit:
