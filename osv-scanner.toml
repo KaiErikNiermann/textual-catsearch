@@ -1,0 +1,35 @@
+# Advisories accepted for now, each with why it cannot reach the package's users and when to look
+# again. Read by osv-scanner for poetry.lock and uv.lock.
+
+# mcp and wcmatch come in only through semgrep, a dev tool, which pins them exactly
+# (mcp==1.29.0, wcmatch~=8.3 in semgrep 1.188.0). The gate runs semgrep over this repository's
+# own files and never starts its MCP client or server.
+[[IgnoredVulns]]
+id = "GHSA-5h93-6whr-6q8j"
+ignoreUntil = 2027-03-08
+reason = "mcp via semgrep (dev only, pinned); the MCP client is never used"
+
+[[IgnoredVulns]]
+id = "GHSA-84m7-p3x7-pcfv"
+ignoreUntil = 2027-03-08
+reason = "mcp via semgrep (dev only, pinned); no MCP server is run"
+
+[[IgnoredVulns]]
+id = "GHSA-qx49-fqc8-xw99"
+ignoreUntil = 2027-03-08
+reason = "mcp via semgrep (dev only, pinned); the MCP client is never used"
+
+[[IgnoredVulns]]
+id = "GHSA-rwrf-2pqf-9j8j"
+ignoreUntil = 2027-03-08
+reason = "mcp via semgrep (dev only, pinned); the MCP client is never used"
+
+[[IgnoredVulns]]
+id = "GHSA-w4fh-qvv9-3v23"
+ignoreUntil = 2027-03-08
+reason = "mcp via semgrep (dev only, pinned); no MCP server is run"
+
+[[IgnoredVulns]]
+id = "GHSA-53pm-wgxf-c6qf"
+ignoreUntil = 2027-03-08
+reason = "wcmatch via semgrep (dev only, pinned ~=8.3); it matches this repository's own paths"

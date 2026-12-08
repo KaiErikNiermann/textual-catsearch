@@ -1,0 +1,14 @@
+# Advisories accepted for now, each with why it cannot reach the package's users and when to look
+# again. Read by osv-scanner for pnpm-lock.yaml.
+
+# minimatch 10 comes in only through typedoc 0.28.20 (the newest, `minimatch: ^10.2.5`), which
+# builds the API docs from this repository's own globs; the other dev tools use minimatch 11.
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-03-08
+reason = "minimatch 10 via typedoc (dev only); escape() is not used, globs are our own"
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-03-08
+reason = "minimatch 10 via typedoc (dev only); globs are our own config, not untrusted input"
