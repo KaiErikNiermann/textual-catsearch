@@ -195,7 +195,8 @@ _version:
 # Internal: write the version everywhere it lives
 _sync-versions version:
     poetry version "{{ version }}" >/dev/null
-    pnpm -C js version "{{ version }}" --no-git-tag-version --allow-same-version >/dev/null
+    # From js/: pnpm hands `version` to npm, and that hand-off does not take -C (pnpm 10.32).
+    cd js && pnpm version "{{ version }}" --no-git-tag-version --allow-same-version >/dev/null
     @echo "Synced every version to {{ version }}"
 
 # Internal: strip an optional leading 'v' and validate X.Y.Z[-pre] (prints it)
