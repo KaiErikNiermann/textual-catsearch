@@ -31,10 +31,10 @@ dev = [
     "pyright (>=1.1.414,<2.0.0)",
     "pytest (>=9.2.0,<10.0.0)",
     "pytest-asyncio (>=1.5.0,<2.0.0)",
-    "hypothesis (>=6.177.0,<7.0.0)",
+    "hypothesis (>=6.177.3,<7.0.0)",
     "radon (>=6.0.1,<7.0.0)",
     "pyrefly (>=1.5.3,<2.0.0)",
-    "semgrep (>=1.189.0,<2.0.0)"
+    "semgrep (>=1.190.0,<2.0.0)"
 ]
 
 # proc-mngr depends on this package by path. uv rebuilds a path dependency only when
@@ -43,7 +43,7 @@ dev = [
 docs = [
     "sphinx (>=9.2.0,<10.0.0)",
     "furo (>=2025.12.19,<2026.0.0)",
-    "myst-parser (>=5.2.0,<6.0.0)",
+    "myst-parser (>=5.2.1,<6.0.0)",
     "sphinx-copybutton (>=0.5.2,<0.6.0)",
     "sphinx-design (>=0.7.0,<0.8.0)"
 ]
